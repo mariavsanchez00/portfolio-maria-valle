@@ -1,0 +1,19 @@
+/* Tonos papel / índigo. initTone (src/scripts/tone.js) cambia estas variables en :root y en #tone-bg al hacer scroll.
+   Sin script quedan los valores de papel. --tone-t: 0 = papel, 1 = índigo. */
+:root{--bg:#FAF8F3;--fg:#29204F;--muted:#4A4358;--accent:#F1997B;--line:rgba(41,32,79,.16);--tone-t:0}
+
+/* Capa de fondo fija: lleva el color del tono vigente por debajo de todo el contenido. */
+#tone-bg{position:fixed;inset:0;z-index:-1;background:var(--bg);pointer-events:none}
+body{background:transparent}
+
+/* Lo que se tiñe con el tono: cabecera, selector de idioma, logo y pie. */
+.nav a{color:var(--fg)}
+.nav a.nav__cv{background:var(--fg);color:var(--bg)}
+.hdr.is-scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);border-color:var(--line)}
+.lang-switch{background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:var(--line)}
+.lang-switch button{color:var(--muted)}
+.lang-switch button.is-active{background:var(--fg);color:var(--bg)}
+/* El logo es indigo y lavanda sobre papel; sobre índigo pasa a una silueta clara (brightness 0 + invert 1). */
+.hdr__logo img,.foot>a img{filter:brightness(calc(1 - var(--tone-t))) invert(var(--tone-t))}
+.foot,.foot a{color:var(--muted)}
+.foot a:hover{color:var(--fg)}

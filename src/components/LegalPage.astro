@@ -13,7 +13,7 @@ const { pagina } = Astro.props;
 const { archivo, tituloEs, tituloEn, descripcion } = paginasLegales[pagina];
 const { es, en } = renderLegal(pagina, negocio);
 
-const inicio = sobreMi.indexOf('<section class="wrap" id="contacto">');
+const inicio = sobreMi.indexOf('<section class="wrap" id="contacto"');
 if (inicio < 0) throw new Error("No se encuentra el bloque de contacto en sobre-mi.html.");
 const contacto = sobreMi.slice(inicio);
 ---
