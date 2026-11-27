@@ -241,3 +241,15 @@ test("los títulos con idiomas dentro (so__title) llevan la máscara en cada idi
   assert.doesNotMatch(html, /<h1 class="so__title"[^>]*data-reveal/);
   assert.match(html, /<h1 class="so__title"><span lang="es" data-reveal="lines">[^<]*<\/span><span lang="en" data-reveal="lines">/);
 });
+
+test("«anterior/siguiente» (.pn) conserva el margen lateral de .wrap: no lo pisa con un padding abreviado", () => {
+  const regla = lista.find((r) => r.selectores.includes(".pn"));
+  assert.ok(regla, "falta la regla .pn");
+  assert.equal(regla.decl.padding, undefined, "padding abreviado: deja el margen lateral a cero y el bloque toca el borde");
+  assert.ok(regla.decl["padding-block"], "el espacio de arriba y abajo va en padding-block");
+});
+
+test("sin JavaScript el logo de la cabecera de la portada se ve (la regla de <noscript> gana a la de la hoja de estilos)", () => {
+  const noscript = leerDist("index").match(/<noscript>\s*<style[^>]*>([\s\S]*?)<\/style>\s*<\/noscript>/)?.[1] ?? "";
+  assert.match(noscript, /^html \.hdr\.is-logo-hidden \.hdr__logo\{opacity:1/, "la regla de noscript debe ser más específica que .hdr.is-logo-hidden .hdr__logo");
+});

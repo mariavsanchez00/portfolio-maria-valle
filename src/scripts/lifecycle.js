@@ -33,6 +33,15 @@ export function onMounted(fn) {
   trasMontar.push(fn);
 }
 
+/** El elemento al que apunta el #ancla de la dirección, si existe (los filtros de Trabajo también viajan en el ancla). */
+function destinoDelAncla() {
+  try {
+    return location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  } catch {
+    return null;
+  }
+}
+
 function montarTodo() {
   if (montado) return;
   montado = true;
@@ -45,10 +54,14 @@ function montarTodo() {
     }
   }
   for (const fn of trasMontar) fn();
-  // Al volver con Atrás, el router restaura el scroll antes de que existan las escenas ancladas: se repite al final.
+  // Las escenas ancladas añaden altura a la página al montarse, así que el scroll que el navegador o el router
+  // ya hicieron (a un #ancla, o a la posición guardada al volver con Atrás) queda desfasado: se repite al final.
   if (alVolver && !primeraCarga) {
     const y = history.state?.scrollY;
     if (typeof y === "number" && y > 0) requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
+  } else {
+    const destino = destinoDelAncla();
+    if (destino) requestAnimationFrame(() => destino.scrollIntoView({ behavior: "instant", block: "start" }));
   }
   primeraCarga = false;
 }
