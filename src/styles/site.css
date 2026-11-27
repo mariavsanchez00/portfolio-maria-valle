@@ -326,9 +326,7 @@ main{padding-top:var(--hdr-h)}
 .hero{position:relative;padding:calc(var(--hdr-h,64px) + clamp(26px,5vh,44px)) 0 clamp(32px,5vh,52px);overflow:hidden}
 .hero__pattern{position:absolute;inset:0;z-index:0;background-image:url("/assets/patterns/pattern-principal-35.webp");background-size:360px auto;opacity:.4;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 78% 30%,#000 0%,transparent 62%);mask-image:radial-gradient(ellipse 75% 65% at 78% 30%,#000 0%,transparent 62%);pointer-events:none;animation:heroPatternIn 1.5s var(--ease-out) both;transition:transform .6s var(--ease-out);will-change:transform}
 @keyframes heroPatternIn{from{opacity:0;background-size:460px auto}to{opacity:.4;background-size:360px auto}}
-.hero__pattern--glow{background-image:url("/assets/patterns/pattern-principal.webp");background-size:360px auto;opacity:0;animation:none;-webkit-mask-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,28%),#000 0%,transparent 72%);mask-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,28%),#000 0%,transparent 72%);transition:opacity .55s var(--ease-out),transform .25s var(--ease-out)}
-.hero.is-hovering .hero__pattern--glow{opacity:.5}
-@media (prefers-reduced-motion:reduce){.hero__pattern{animation:none;opacity:.4;transition:none}.hero__pattern--glow{display:none}}
+@media (prefers-reduced-motion:reduce){.hero__pattern{animation:none;opacity:.4;transition:none}}
 .hero__inner{position:relative;z-index:2}
 .hero__h1{margin:0;font:inherit;letter-spacing:inherit;line-height:inherit}
 .hero__wordmark{width:min(58vw,500px);margin:0 0 4px -3px}

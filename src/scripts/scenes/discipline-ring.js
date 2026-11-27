@@ -225,14 +225,16 @@ export function initDisciplineRing(gsap, ScrollTrigger) {
 
   montar();
   const alCambiarModo = () => (completo() ? montar() : desmontar());
-  document.addEventListener("mv:motion", alCambiarModo);
-  window.addEventListener("resize", () => {
+  const alRedimensionar = () => {
     if (!montado && completo()) montar();
     else if (montado && window.innerHeight < MIN_ALTO) desmontar();
-  });
+  };
+  document.addEventListener("mv:motion", alCambiarModo);
+  window.addEventListener("resize", alRedimensionar);
 
   return () => {
     document.removeEventListener("mv:motion", alCambiarModo);
+    window.removeEventListener("resize", alRedimensionar);
     desmontar();
   };
 }

@@ -71,6 +71,7 @@ export function dockLogo(gsap, ScrollTrigger) {
     disparador.kill();
     gsap.set(palabra, { clearProps: "transform" });
     palabra.style.visibility = "";
-    cabecera.classList.add("is-logo-hidden");
+    // Al salir de la portada el logo de la cabecera se queda a la vista (la cabecera persiste entre páginas).
+    cabecera.classList.remove("is-logo-hidden");
   };
 }

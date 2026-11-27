@@ -174,3 +174,8 @@ test("la etiqueta que seguía al ratón sobre las tarjetas («ver caso») ya no 
   assert.ok(!/\.hover-tag/.test(css), "el CSS todavía declara .hover-tag");
   assert.ok(!/hover-tag|hoverTag/.test(readFileSync(join(raiz, "public", "site.js"), "utf8")), "site.js todavía crea la etiqueta");
 });
+
+test("el brillo del patrón que seguía al ratón en la portada ya no existe: la lente lo sustituye", () => {
+  assert.ok(!/pattern--glow|is-hovering/.test(css), "el CSS todavía declara el brillo del patrón");
+  assert.doesNotMatch(leerDist("index"), /pattern--glow/);
+});

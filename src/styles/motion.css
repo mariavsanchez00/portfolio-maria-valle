@@ -4,7 +4,6 @@
 html[data-motion="reduced"]{scroll-behavior:auto!important}
 html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html[data-motion="reduced"] .reveal{opacity:1!important;transform:none!important}
-html[data-motion="reduced"] .hero__pattern--glow{display:none}
 /* Sin la cinta en marcha, las herramientas se recorren con el scroll horizontal. */
 html[data-motion="reduced"] .marquee{overflow-x:auto}
 
@@ -26,3 +25,8 @@ html[data-motion="reduced"] .marquee{overflow-x:auto}
 html[data-motion="reduced"] [data-reveal],html.mv-failed [data-reveal]{opacity:1!important;clip-path:none!important;transform:none!important}
 /* Un texto que se parte en líneas necesita ser un bloque. */
 .hero__sub>[data-reveal]{display:block}
+
+/* Transición entre páginas (src/scripts/transitions.js): el velo es un círculo recortable que se abre desde el punto
+   pulsado. El fundido por defecto de la transición de vista del navegador se apaga: el movimiento lo pone el velo. */
+#veil{position:fixed;inset:0;z-index:900;background:var(--mv-indigo);pointer-events:none;visibility:hidden;clip-path:circle(0px at 50% 50%)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}

@@ -20,29 +20,4 @@
 <h2 lang="es">las que uso cada día.</h2><h2 lang="en">the ones I use every day.</h2></div>
 <div class="marquee" aria-hidden="true"><div class="marquee__track" id="tools-track"></div></div>
 </section>
-<script>
-(function () {
-  var tools = [
-    { n: "Illustrator", bg: "#1A0A00", fg: "#FF9A00", mk: "Ai" },
-    { n: "Photoshop",   bg: "#001E36", fg: "#31A8FF", mk: "Ps" },
-    { n: "InDesign",    bg: "#49021F", fg: "#FF3366", mk: "Id" },
-    { n: "Figma",       bg: "#1E1E1E", fg: "#FFFFFF", mk: "Fi" },
-    { n: "WordPress",   bg: "#21759B", fg: "#FFFFFF", mk: "W" },
-    { n: "Lovable",     bg: "#FF4F87", fg: "#1A1535", mk: "L" },
-    { n: "Claude",      bg: "#D97757", fg: "#1A1535", mk: "Cl" },
-    { n: "Metricool",   bg: "#1B2A4A", fg: "#FFFFFF", mk: "M" },
-    { n: "Mailchimp",   bg: "#FFE01B", fg: "#1A1A1A", mk: "Mc" },
-    { n: "GitHub",      bg: "#181717", fg: "#FFFFFF", mk: "Gh" },
-    { n: "Vercel",      bg: "#000000", fg: "#FFFFFF", mk: "\u25B2" }
-  ];
-  var track = document.getElementById("tools-track");
-  if (!track) return;
-  function tile(t) {
-    var ico = '<span class="tool-ico" style="background:' + t.bg + '"><em style="color:' + t.fg + '">' + t.mk + '</em></span>';
-    return '<span class="tool-pill">' + ico + t.n + '</span>';
-  }
-  var html = "";
-  for (var rep = 0; rep < 2; rep++) tools.forEach(function (t) { html += tile(t); });
-  track.innerHTML = html;
-})();
-</script><section class="wrap" id="contacto" data-tone="ink"><div class="contact"><div class="contact__pattern" aria-hidden="true"></div><div class="contact__in"><h2 class="contact__title" data-reveal="lines" lang="es">¿Buscas diseñadora para tu equipo? <em>Hablemos.</em></h2><h2 class="contact__title" data-reveal="lines" lang="en">Looking for a designer for your team? <em>Let’s talk.</em></h2><div class="contact__actions" data-reveal="fade"><a class="btn btn--coral" href="assets/CV-Maria-Valle-Diseno-y-Branding.pdf" download><span lang="es">Descargar CV</span><span lang="en">Download CV</span> <span class="arr">↓</span></a><a class="btn btn--ghost" href="https://linkedin.com/in/maria-valle-sanchez" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a><a class="btn btn--ghost" href="mailto:maria.vsanchez00@gmail.com">Email <span class="arr">→</span></a></div><a class="contact__mail" data-reveal="fade" href="mailto:maria.vsanchez00@gmail.com">maria.vsanchez00@gmail.com</a></div></div></section>
+<section class="wrap" id="contacto" data-tone="ink"><div class="contact"><div class="contact__pattern" aria-hidden="true"></div><div class="contact__in"><h2 class="contact__title" data-reveal="lines" lang="es">¿Buscas diseñadora para tu equipo? <em>Hablemos.</em></h2><h2 class="contact__title" data-reveal="lines" lang="en">Looking for a designer for your team? <em>Let’s talk.</em></h2><div class="contact__actions" data-reveal="fade"><a class="btn btn--coral" href="assets/CV-Maria-Valle-Diseno-y-Branding.pdf" download><span lang="es">Descargar CV</span><span lang="en">Download CV</span> <span class="arr">↓</span></a><a class="btn btn--ghost" href="https://linkedin.com/in/maria-valle-sanchez" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a><a class="btn btn--ghost" href="mailto:maria.vsanchez00@gmail.com">Email <span class="arr">→</span></a></div><a class="contact__mail" data-reveal="fade" href="mailto:maria.vsanchez00@gmail.com">maria.vsanchez00@gmail.com</a></div></div></section>
