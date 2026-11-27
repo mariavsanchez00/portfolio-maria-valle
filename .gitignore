@@ -19,3 +19,6 @@ dist/
 # Astro y Node
 node_modules/
 .astro/
+
+# Notas de licencias: el repositorio es público, no se sube mientras María no lo decida
+LICENCIAS.md

@@ -1,6 +1,16 @@
 # CLAUDE.md — Portfolio de María Valle
 
-Web estática bilingüe (ES/EN) de María Valle, diseñadora de marca y digital. Páginas HTML en la raíz, sin compilación ni dependencias. Se publica en Vercel (`https://maria-valle-portfolio.vercel.app/`) desde la rama `main` del repositorio `mariavsanchez00/portfolio-maria-valle`: todo lo que entra en `main` se publica.
+Web estática bilingüe (ES/EN) de María Valle, diseñadora de marca y digital, hecha con Astro (salida estática). Las únicas dependencias son `astro`, `gsap` y `lenis`, alojadas en la propia web (nada de CDN). Se publica en Vercel (`https://maria-valle-portfolio.vercel.app/`) desde la rama `main` del repositorio `mariavsanchez00/portfolio-maria-valle`: todo lo que entra en `main` se publica.
+
+## Estructura y flujo
+
+- `src/pages/*.astro`: una por URL pública. Las URLs conservan el `.html` (`build.format: "file"`) y las redirecciones están en `vercel.json`.
+- `src/content/pages/<nombre>.html`: el `<main>` de cada página, en bruto. Aquí se editan los textos y el marcado.
+- `src/layouts/Base.astro` (cabeza, cuerpo, `site.js`) y `src/components/` (`Header`, `Footer`, `LegalPage`): lo común a todas las páginas. `src/styles/`: las hojas de estilo.
+- `public/`: lo que se copia tal cual a `dist/` (`assets/`, `fonts/`, `melendo-web/`, `site.js`). Las notas del proyecto (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `LICENCIAS.md`), los scripts y los datos legales en bruto no se publican porque no están ahí.
+- `npm run dev` para trabajar, `npm run preview` para ver `dist/` y `npm test` para compilar y pasar las pruebas (`node --test`): paridad con la web anterior (`tests/legacy/`), URLs con `.html`, referencias a archivos que existen y textos legales.
+- Vercel compila con `npm run build` y publica `dist/`. El trabajo de la nueva experiencia va en la rama `experiencia-astro`.
+- `scripts/migracion/` guarda los scripts de un solo uso de la migración a Astro; no forman parte de la web.
 
 ## Cómo trabajamos aquí
 
@@ -52,16 +62,16 @@ Pautas generales para reducir errores habituales al programar (adaptadas de `for
 Se aplican a todo cambio en esta web. Marco: España y UE (LSSI-CE, RGPD y LOPDGDD, guía de cookies de la AEPD, Ley de Competencia Desleal, Ley General para la Defensa de los Consumidores, WCAG 2.2 AA). Los textos legales son un borrador cuidado, no asesoramiento jurídico: los cambios de fondo se revisan con una asesoría.
 
 ## Datos del negocio
-- Los datos legales viven en un solo archivo, `legal/negocio.json`. `scripts/generar-legal.mjs` genera de ahí `aviso-legal.html`, `privacidad.html` y `cookies.html`. Nunca se inventan datos.
-- Mientras quede un `[PENDIENTE: …]` en `legal/negocio.json`, la compilación de producción de Vercel falla a propósito (`VERCEL_ENV=production`). No se quita ese bloqueo para publicar.
-- Cada página enlaza al aviso legal, la privacidad y las cookies; la comprobación de compilación falla si alguna página no los enlaza.
-- Las tres páginas legales toman su cabecera, pie, bloque de contacto y versiones de CSS/JS de `sobre-mi.html`. Si cambias esas partes (o `legal/negocio.json`), vuelve a ejecutar `node scripts/generar-legal.mjs`; si no, `node scripts/generar-legal.mjs --comprobar` falla.
-- Vercel publica `dist/`, que genera `scripts/construir.mjs` con una lista de lo que forma parte de la web (páginas, CSS, `site.js`, `fonts/`, `assets/`, `melendo-web/`). Las notas del proyecto (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `LICENCIAS.md`) y las carpetas de herramientas no se publican. Si añades una carpeta o un tipo de archivo nuevo a la web, añádelo a esa lista.
+- Los datos legales viven en un solo archivo, `legal/negocio.json`. `src/lib/legal.js` escribe de ahí los textos y `aviso-legal`, `privacidad` y `cookies` (`src/pages/`) los muestran con el componente `LegalPage`. Nunca se inventan datos.
+- Mientras quede un `[PENDIENTE: …]` en `legal/negocio.json`, la compilación de producción de Vercel falla a propósito (`VERCEL_ENV=production`, integración `guardiaLegal` de `astro.config.mjs`). No se quita ese bloqueo para publicar.
+- Cada página enlaza al aviso legal, la privacidad y las cookies; `tests/legal.test.mjs` falla si alguna página no los enlaza.
+- Las tres páginas legales toman su bloque de contacto de `src/content/pages/sobre-mi.html`, así que siempre van con él.
+- Todo lo que forma parte de la web vive en `public/` o lo generan las páginas. Si añades una carpeta o un tipo de archivo nuevo, va en `public/`; `tests/refs.test.mjs` falla si una página o una hoja de estilo enlaza a algo que no existe en `dist/` (las rutas ya rotas desde antes, `fonts/tan-pearl.otf` y las de `melendo-web/`, solo avisan).
 - El repositorio es público: `LICENCIAS.md` no se sube a git mientras María no lo decida.
 
 ## Cookies, analítica y servicios externos
 - Antes de añadir cualquier script, widget, fuente o servicio externo (Google Fonts o Maps, YouTube, píxeles de Meta o Google, chats, formularios de terceros), comprobar en el navegador si instala cookies o guarda datos en el dispositivo. Si lo hace y no es técnicamente imprescindible: banner de consentimiento previo con «Aceptar» y «Rechazar» igual de fáciles, nada se carga antes de aceptar, y se actualizan las políticas de cookies y de privacidad (incluidos proveedor, país y transferencias).
-- Las fuentes se alojan en la propia web (`fonts/`), nunca desde servidores de terceros.
+- Las fuentes se alojan en la propia web (`public/fonts/`), nunca desde servidores de terceros.
 
 ## Formularios
 - Pedir solo los datos necesarios.
