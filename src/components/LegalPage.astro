@@ -1,0 +1,31 @@
+---
+// Marco común de las tres páginas legales: cabecera de página, texto en los dos idiomas y el mismo bloque
+// de contacto que «Sobre mí» (se toma de su contenido para que nunca se desincronicen).
+import Base from "../layouts/Base.astro";
+import sobreMi from "../content/pages/sobre-mi.html?raw";
+import negocio from "../../legal/negocio.json";
+import { paginasLegales, renderLegal } from "../lib/legal.js";
+
+interface Props {
+  pagina: keyof typeof paginasLegales;
+}
+const { pagina } = Astro.props;
+const { archivo, tituloEs, tituloEn, descripcion } = paginasLegales[pagina];
+const { es, en } = renderLegal(pagina, negocio);
+
+const inicio = sobreMi.indexOf('<section class="wrap" id="contacto">');
+if (inicio < 0) throw new Error("No se encuentra el bloque de contacto en sobre-mi.html.");
+const contacto = sobreMi.slice(inicio);
+---
+<Base title={`${tituloEs} — María Valle`} description={descripcion} canonical={`${negocio.web}${archivo}`}>
+  <section class="phead"><div class="wrap">
+    <p class="eyebrow"><span lang="es">información legal</span><span lang="en">legal information</span></p>
+    <h1 class="phead__title" lang="es">{tituloEs}</h1>
+    <h1 class="phead__title" lang="en">{tituloEn}</h1>
+  </div></section>
+  <section class="sec sec--tight"><div class="wrap">
+    <div class="legal" lang="es" set:html={es}></div>
+    <div class="legal" lang="en" set:html={en}></div>
+  </div></section>
+  <Fragment set:html={contacto} />
+</Base>

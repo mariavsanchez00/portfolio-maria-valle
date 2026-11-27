@@ -1,38 +1,62 @@
-// Genera aviso-legal.html, privacidad.html y cookies.html a partir de legal/negocio.json.
-//
-//   node scripts/generar-legal.mjs              escribe las tres páginas
-//   node scripts/generar-legal.mjs --comprobar  comprueba que están al día y que todas las páginas las enlazan;
-//                                               en producción de Vercel (VERCEL_ENV=production) falla mientras
-//                                               quede algún [PENDIENTE: …] en legal/negocio.json
-//
-// El marco (cabecera, pie y contacto) se toma de sobre-mi.html para que las tres páginas sigan el resto de la web.
-
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
-const d = JSON.parse(readFileSync(join(raiz, "legal", "negocio.json"), "utf8"));
-const comprobar = process.argv.includes("--comprobar");
-const produccion = process.env.VERCEL_ENV === "production" || process.argv.includes("--produccion");
+// Textos legales de la web (aviso legal, privacidad y cookies) a partir de legal/negocio.json.
+// Son un borrador cuidado, no asesoramiento jurídico: los cambios de fondo se revisan con una asesoría.
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const esPendiente = (s) => /\[PENDIENTE/.test(String(s));
 const v = (s) => (esPendiente(s) ? `<mark class="todo">${esc(s)}</mark>` : esc(s));
 
-const pendientes = [];
-(function recorrer(o, ruta) {
-  for (const [k, val] of Object.entries(o)) {
-    if (val && typeof val === "object") recorrer(val, ruta + k + ".");
-    else if (esPendiente(val)) pendientes.push(ruta + k);
+/** Rutas (`a.b`) de los campos de `datos` que contienen `[PENDIENTE`. */
+export function pendientes(datos, ruta = "") {
+  const fuera = [];
+  for (const [k, val] of Object.entries(datos)) {
+    if (val && typeof val === "object") fuera.push(...pendientes(val, `${ruta}${k}.`));
+    else if (esPendiente(val)) fuera.push(ruta + k);
   }
-})(d, "");
+  return fuera;
+}
 
-const fecha = (loc) => new Intl.DateTimeFormat(loc, { dateStyle: "long", timeZone: "UTC" }).format(new Date(d.fecha_actualizacion + "T00:00:00Z"));
-const fechaEs = fecha("es-ES");
-const fechaEn = fecha("en-GB");
+/**
+ * Guardia de la compilación: en producción de Vercel (`VERCEL_ENV=production`) lanza un error mientras quede
+ * algún `[PENDIENTE: …]` en `legal/negocio.json`. Fuera de producción devuelve la lista para avisar.
+ */
+export function comprobarLegal(datos, env = process.env) {
+  const faltan = pendientes(datos);
+  if (env.VERCEL_ENV === "production" && faltan.length) {
+    throw new Error(
+      `Faltan datos legales en legal/negocio.json: ${faltan.join(", ")}. La compilación de producción se detiene hasta completarlos.`,
+    );
+  }
+  return faltan;
+}
 
-const titular = (en) => `<dl>
+/** `"2026-11-27"` → «27 de noviembre de 2026» / «27 November 2026». */
+export function fechaLarga(iso, locale) {
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+/** Título, descripción y archivo público de cada página legal. */
+export const paginasLegales = {
+  "aviso-legal": {
+    archivo: "aviso-legal.html",
+    tituloEs: "Aviso legal",
+    tituloEn: "Legal notice",
+    descripcion: "Aviso legal de María Valle: titular, condiciones de uso, propiedad intelectual y legislación aplicable.",
+  },
+  privacidad: {
+    archivo: "privacidad.html",
+    tituloEs: "Política de privacidad",
+    tituloEn: "Privacy policy",
+    descripcion: "Política de privacidad de María Valle: responsable, datos que se tratan, finalidades, destinatarios y derechos.",
+  },
+  cookies: {
+    archivo: "cookies.html",
+    tituloEs: "Política de cookies",
+    tituloEn: "Cookie policy",
+    descripcion: "Política de cookies de María Valle: esta web no instala cookies; solo recuerda tu idioma en tu navegador.",
+  },
+};
+
+const titular = (d, en) => `<dl>
 <dt>${en ? "Owner" : "Titular"}</dt><dd>${v(d.titular)}</dd>
 <dt>${en ? "Tax ID (NIF)" : "NIF"}</dt><dd>${v(d.nif)}</dd>
 <dt>${en ? "Address" : "Domicilio"}</dt><dd>${v(d.domicilio)}</dd>
@@ -40,13 +64,10 @@ const titular = (en) => `<dl>
 <dt>${en ? "Website" : "Sitio web"}</dt><dd><a href="${esc(d.web)}">${esc(d.web)}</a></dd>
 </dl>`;
 
-const paginas = [
-  {
-    archivo: "aviso-legal.html",
-    tituloEs: "Aviso legal", tituloEn: "Legal notice",
-    descripcion: "Aviso legal de María Valle: titular, condiciones de uso, propiedad intelectual y legislación aplicable.",
-    es: () => `<h2>Titular del sitio web</h2>
-${titular(false)}
+const textos = {
+  "aviso-legal": {
+    es: (d, fecha) => `<h2>Titular del sitio web</h2>
+${titular(d, false)}
 <h2>Objeto</h2>
 <p>Este sitio web es el portfolio profesional de ${v(d.titular)}. Muestra trabajos de ${esc(d.actividad_es)} y permite contactar con la titular. Usarlo implica aceptar este aviso legal.</p>
 <h2>Propiedad intelectual e industrial</h2>
@@ -57,9 +78,9 @@ ${titular(false)}
 <p>El tratamiento de datos personales se explica en la <a href="privacidad.html">política de privacidad</a> y el uso de almacenamiento en el dispositivo, en la <a href="cookies.html">política de cookies</a>.</p>
 <h2>Legislación aplicable</h2>
 <p>Este aviso se rige por la ley española.</p>
-<p class="legal__upd">Última actualización: ${fechaEs}.</p>`,
-    en: () => `<h2>Website owner</h2>
-${titular(true)}
+<p class="legal__upd">Última actualización: ${fecha}.</p>`,
+    en: (d, fecha) => `<h2>Website owner</h2>
+${titular(d, true)}
 <h2>Purpose</h2>
 <p>This website is the professional portfolio of ${v(d.titular)}. It shows work in ${esc(d.actividad_en)} and lets you contact the owner. Using it means accepting this legal notice.</p>
 <h2>Intellectual and industrial property</h2>
@@ -70,14 +91,11 @@ ${titular(true)}
 <p>How personal data is processed is explained in the <a href="privacidad.html">privacy policy</a>, and the use of storage on your device in the <a href="cookies.html">cookie policy</a>.</p>
 <h2>Applicable law</h2>
 <p>This notice is governed by Spanish law.</p>
-<p class="legal__upd">Last updated: ${fechaEn}.</p>`,
+<p class="legal__upd">Last updated: ${fecha}.</p>`,
   },
-  {
-    archivo: "privacidad.html",
-    tituloEs: "Política de privacidad", tituloEn: "Privacy policy",
-    descripcion: "Política de privacidad de María Valle: responsable, datos que se tratan, finalidades, destinatarios y derechos.",
-    es: () => `<h2>Responsable del tratamiento</h2>
-${titular(false)}
+  privacidad: {
+    es: (d, fecha) => `<h2>Responsable del tratamiento</h2>
+${titular(d, false)}
 <h2>Qué datos trato y para qué</h2>
 <ul>
 <li><strong>Si me escribes</strong> por correo electrónico o por LinkedIn: tu nombre, tu dirección de correo o tu perfil y el contenido de tu mensaje. Los uso para responderte y, si procede, hablar de una colaboración o de una oferta de trabajo. Base legal: tu consentimiento al escribirme y las medidas precontractuales que me pidas.</li>
@@ -92,9 +110,9 @@ ${titular(false)}
 <p>${esc(d.hosting.proveedor)} está en ${esc(d.hosting.pais_es)}. La transferencia se apoya en: ${v(d.transferencias_garantia)}.</p>
 <h2>Tus derechos</h2>
 <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>. Si no estás conforme con el tratamiento, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
-<p class="legal__upd">Última actualización: ${fechaEs}.</p>`,
-    en: () => `<h2>Data controller</h2>
-${titular(true)}
+<p class="legal__upd">Última actualización: ${fecha}.</p>`,
+    en: (d, fecha) => `<h2>Data controller</h2>
+${titular(d, true)}
 <h2>What data I process and why</h2>
 <ul>
 <li><strong>If you write to me</strong> by email or on LinkedIn: your name, your email address or profile and the content of your message. I use them to reply and, where relevant, to talk about a collaboration or a job offer. Legal basis: your consent when you write to me and any pre-contractual steps you ask for.</li>
@@ -109,13 +127,10 @@ ${titular(true)}
 <p>${esc(d.hosting.proveedor)} is based in the ${esc(d.hosting.pais_en)}. The transfer relies on: ${v(d.transferencias_garantia)}.</p>
 <h2>Your rights</h2>
 <p>You can exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>. If you are not happy with how your data is processed, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
-<p class="legal__upd">Last updated: ${fechaEn}.</p>`,
+<p class="legal__upd">Last updated: ${fecha}.</p>`,
   },
-  {
-    archivo: "cookies.html",
-    tituloEs: "Política de cookies", tituloEn: "Cookie policy",
-    descripcion: "Política de cookies de María Valle: esta web no instala cookies; solo recuerda tu idioma en tu navegador.",
-    es: () => `<h2>Qué usa esta web</h2>
+  cookies: {
+    es: (_d, fecha) => `<h2>Qué usa esta web</h2>
 <ul>
 <li><strong>Cookies</strong>: ninguna. Esta web no instala cookies propias ni de terceros.</li>
 <li><strong>Almacenamiento local</strong>: una sola entrada, <code>mv-lang</code>, que guarda en tu navegador el idioma que eliges (ES o EN) para recordarlo en tu próxima visita. Es una preferencia que pides tú al pulsar el selector de idioma: no sirve para identificarte ni para publicidad y no requiere consentimiento. Puedes borrarla desde los ajustes de tu navegador.</li>
@@ -126,8 +141,8 @@ ${titular(true)}
 <p>Desde los ajustes de tu navegador puedes ver y borrar los datos que un sitio guarda en tu dispositivo y bloquear las cookies de cualquier web.</p>
 <h2>Cambios</h2>
 <p>Si en el futuro se añade un servicio que use cookies no exentas, se pedirá tu consentimiento antes de cargarlo y se actualizará esta política. Más información sobre tus datos en la <a href="privacidad.html">política de privacidad</a>.</p>
-<p class="legal__upd">Última actualización: ${fechaEs}.</p>`,
-    en: () => `<h2>What this website uses</h2>
+<p class="legal__upd">Última actualización: ${fecha}.</p>`,
+    en: (_d, fecha) => `<h2>What this website uses</h2>
 <ul>
 <li><strong>Cookies</strong>: none. This website does not set its own or third-party cookies.</li>
 <li><strong>Local storage</strong>: a single entry, <code>mv-lang</code>, which saves the language you choose (ES or EN) in your browser so it is remembered on your next visit. It is a preference you ask for by pressing the language switch: it is not used to identify you or for advertising and does not require consent. You can delete it from your browser settings.</li>
@@ -138,82 +153,16 @@ ${titular(true)}
 <p>From your browser settings you can see and delete the data a site stores on your device and block cookies from any website.</p>
 <h2>Changes</h2>
 <p>If a service that uses non-exempt cookies is added in the future, your consent will be requested before it loads and this policy will be updated. More about your data in the <a href="privacidad.html">privacy policy</a>.</p>
-<p class="legal__upd">Last updated: ${fechaEn}.</p>`,
+<p class="legal__upd">Last updated: ${fecha}.</p>`,
   },
-];
+};
 
-// ---- marco tomado de sobre-mi.html
-const marco = readFileSync(join(raiz, "sobre-mi.html"), "utf8").replace(/\r\n/g, "\n");
-const iMain = marco.indexOf("<main");
-const iFin = marco.indexOf("</main>");
-if (iMain < 0 || iFin < 0) throw new Error("sobre-mi.html no tiene <main>.");
-const inicio = marco.slice(0, iMain).replace('<a href="sobre-mi.html" class="is-active">', '<a href="sobre-mi.html">');
-const final = marco.slice(iFin + "</main>".length);
-const iContacto = marco.indexOf('<section class="wrap" id="contacto">', iMain);
-if (iContacto < 0 || iContacto > iFin) throw new Error("No se encuentra el bloque de contacto en sobre-mi.html.");
-const contacto = marco.slice(iContacto, iFin);
-
-const reemplazarAttr = (html, selector, valor) => html.replace(selector, (_m, a, b) => a + esc(valor) + b);
-
-function construir(p) {
-  const url = d.web + p.archivo;
-  let head = inicio.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(p.tituloEs)} — María Valle</title>`);
-  head = reemplazarAttr(head, /(<meta name="description" content=")[^"]*(")/, p.descripcion);
-  head = reemplazarAttr(head, /(<link rel="canonical" href=")[^"]*(")/, url);
-  head = reemplazarAttr(head, /(<meta property="og:url" content=")[^"]*(")/, url);
-  head = reemplazarAttr(head, /(<meta property="og:title" content=")[^"]*(")/, `${p.tituloEs} — María Valle`);
-  head = reemplazarAttr(head, /(<meta property="og:description" content=")[^"]*(")/, p.descripcion);
-  head = reemplazarAttr(head, /(<meta name="twitter:title" content=")[^"]*(")/, `${p.tituloEs} — María Valle`);
-  head = reemplazarAttr(head, /(<meta name="twitter:description" content=")[^"]*(")/, p.descripcion);
-  const cuerpo = `<main>
-<section class="phead"><div class="wrap">
-<p class="eyebrow"><span lang="es">información legal</span><span lang="en">legal information</span></p>
-<h1 class="phead__title" lang="es">${esc(p.tituloEs)}</h1>
-<h1 class="phead__title" lang="en">${esc(p.tituloEn)}</h1>
-</div></section>
-<section class="sec sec--tight"><div class="wrap">
-<div class="legal" lang="es">
-${p.es()}
-</div>
-<div class="legal" lang="en">
-${p.en()}
-</div>
-</div></section>
-${contacto}</main>`;
-  return head + cuerpo + final;
+/** HTML del cuerpo de una página legal, en español y en inglés, listo para meter en `<div class="legal">`. */
+export function renderLegal(pagina, datos) {
+  const t = textos[pagina];
+  if (!t) throw new Error(`Página legal desconocida: ${pagina}`);
+  return {
+    es: t.es(datos, fechaLarga(datos.fecha_actualizacion, "es-ES")),
+    en: t.en(datos, fechaLarga(datos.fecha_actualizacion, "en-GB")),
+  };
 }
-
-const salidas = paginas.map((p) => ({ archivo: p.archivo, html: construir(p) }));
-
-if (!comprobar) {
-  for (const s of salidas) {
-    writeFileSync(join(raiz, s.archivo), s.html, "utf8");
-    console.log("escrito", s.archivo);
-  }
-  if (pendientes.length) console.log("Faltan datos en legal/negocio.json:", pendientes.join(", "));
-  process.exit(0);
-}
-
-// ---- modo --comprobar
-const errores = [];
-for (const s of salidas) {
-  let actual = "";
-  try { actual = readFileSync(join(raiz, s.archivo), "utf8").replace(/\r\n/g, "\n"); } catch { /* no existe */ }
-  if (actual !== s.html) errores.push(`${s.archivo} no está al día con legal/negocio.json: ejecuta «node scripts/generar-legal.mjs».`);
-}
-const enlaces = ["aviso-legal.html", "privacidad.html", "cookies.html"];
-for (const f of readdirSync(raiz).filter((n) => n.endsWith(".html"))) {
-  const html = readFileSync(join(raiz, f), "utf8");
-  const faltan = enlaces.filter((e) => !html.includes(`href="${e}"`));
-  if (faltan.length) errores.push(`${f} no enlaza a: ${faltan.join(", ")}.`);
-}
-if (pendientes.length) {
-  const msg = `Faltan datos legales en legal/negocio.json: ${pendientes.join(", ")}.`;
-  if (produccion) errores.push(msg + " La compilación de producción se detiene hasta completarlos.");
-  else console.warn("AVISO (vista previa): " + msg);
-}
-if (errores.length) {
-  for (const e of errores) console.error("ERROR: " + e);
-  process.exit(1);
-}
-console.log("Textos legales al día" + (pendientes.length ? " (con datos pendientes; solo se permite fuera de producción)." : "."));
