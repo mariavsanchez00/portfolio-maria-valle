@@ -15,3 +15,7 @@ dist/
 
 # Maquetas de la sesión de diseño (se generan en local)
 .superpowers/
+
+# Astro y Node
+node_modules/
+.astro/
