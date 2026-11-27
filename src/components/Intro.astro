@@ -1,0 +1,19 @@
+---
+// Capa de la entrada de la portada (la anima src/scripts/intro.js). Está oculta salvo que <html> lleve `mv-intro`,
+// que solo pone el script de la cabecera cuando hay JavaScript y toca la entrada: sin script, nada tapa la web.
+const largo = 2 * Math.PI * 70;
+---
+<mv-intro id="intro" aria-hidden="true">
+  <div class="intro__paper"></div>
+  <svg class="intro__ring" viewBox="0 0 200 200" focusable="false">
+    <defs><path id="intro-path" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0" /></defs>
+    <circle class="intro__track" cx="100" cy="100" r="70" />
+    <circle class="intro__arc" cx="100" cy="100" r="70" stroke-dasharray={largo} stroke-dashoffset={largo} />
+    <g class="intro__text">
+      <text lang="es" textLength="538" lengthAdjust="spacing"><textPath href="#intro-path">María Valle · diseñadora de marca y digital · portfolio ·</textPath></text>
+      <text lang="en" textLength="538" lengthAdjust="spacing"><textPath href="#intro-path">María Valle · brand &amp; digital designer · portfolio ·</textPath></text>
+    </g>
+  </svg>
+  <span class="intro__count">000</span>
+  <img class="intro__logo" src="assets/logos/logo-principal.webp" alt="" />
+</mv-intro>

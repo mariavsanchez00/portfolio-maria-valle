@@ -17,6 +17,8 @@ export const EXCEPCIONES = {
   soloAhora: [
     // Enlace «saltar al contenido» (accesibilidad).
     /<a class="skip-link"[^>]*>[\s\S]*?<\/a>/g,
+    // Capa de la entrada de la portada (decorativa, aria-hidden).
+    /<mv-intro[\s\S]*?<\/mv-intro>/g,
     // Interruptor «Pausar movimiento» del pie (accesibilidad, WCAG 2.2.2).
     /<button class="motion-toggle"[^>]*>[\s\S]*?<\/button>/g,
   ],

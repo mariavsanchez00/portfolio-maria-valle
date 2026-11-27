@@ -1,0 +1,24 @@
+/* Entrada de la portada (src/scripts/intro.js, src/components/Intro.astro). Todo esto solo existe con <html class="mv-intro">,
+   que añade un script de la cabecera cuando hay JavaScript y toca la entrada. */
+mv-intro{display:none}
+html[data-motion="reduced"] mv-intro{display:none!important}
+
+html.mv-intro{overflow:hidden}
+html.mv-intro mv-intro{display:block;position:fixed;inset:0;z-index:1000;overflow:hidden;background:var(--mv-indigo);color:var(--mv-paper);--ring:min(64vw,340px);--intro-t:1}
+.intro__paper{position:absolute;inset:0;background:var(--mv-paper);clip-path:circle(0px at 50% 50%)}
+.intro__ring{position:absolute;left:50%;top:50%;width:var(--ring);height:var(--ring);overflow:visible}
+.intro__track,.intro__arc{fill:none;stroke-width:1.4}
+.intro__track{stroke:var(--mv-paper);opacity:.16}
+.intro__arc{stroke:var(--mv-paper);stroke-linecap:round;transform:rotate(-90deg);transform-origin:100px 100px}
+.intro__text text{font:600 6.4px var(--font-body);letter-spacing:.04em;fill:var(--mv-paper);opacity:.85}
+.intro__count{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 calc(var(--ring) * .2)/1 var(--font-display);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+/* El logo es indigo y lavanda; sobre índigo se ve como silueta clara y pasa a su color al abrirse el papel. */
+.intro__logo{position:absolute;left:50%;top:50%;width:calc(var(--ring) * .66);height:auto;filter:brightness(calc(1 - var(--intro-t))) invert(var(--intro-t))}
+
+/* Hasta que entran, menú y portada esperan ocultos; el wordmark real espera a que el logo llegue. */
+html.mv-intro .hdr,html.mv-intro .hero__sub,html.mv-intro .hero__tag,html.mv-intro .hero__role,html.mv-intro .hero__wordmark{opacity:0}
+html.mv-intro .reveal{transition:none}
+
+/* El wordmark se acopla a la cabecera con el scroll (src/scripts/header-logo.js): solo anima su opacidad, no su transform. */
+.hero__wordmark{transform-origin:0 0;will-change:transform}
+.hero__wordmark.reveal{transition-property:opacity}

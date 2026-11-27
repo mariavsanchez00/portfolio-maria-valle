@@ -23,7 +23,7 @@
     function onScroll() { if (hdr) hdr.classList.toggle("is-scrolled", window.scrollY > 8); }
     function setH() { if (hdr) document.documentElement.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", setH); onScroll(); setH();
-    reveal(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); if (reduced) applyVideoMode(); document.addEventListener("mv:motion", function () { reduced = document.documentElement.dataset.motion === "reduced"; applyVideoMode(); }); try { headerLogo(); } catch (e) { var h0 = document.querySelector(".hdr"); if (h0) h0.classList.remove("is-logo-hidden"); } fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
+    reveal(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); if (reduced) applyVideoMode(); document.addEventListener("mv:motion", function () { reduced = document.documentElement.dataset.motion === "reduced"; applyVideoMode(); }); fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
   }
 
   function lazyVideos() {
@@ -112,19 +112,6 @@
     update();
   }
 
-  function headerLogo() {
-    var hdr = document.querySelector(".hdr"), mark = document.querySelector(".hero__wordmark");
-    if (!hdr) return;
-    if (!mark || !("IntersectionObserver" in window)) { hdr.classList.remove("is-logo-hidden"); return; }
-    var io;
-    function start() {
-      if (io) io.disconnect();
-      io = new IntersectionObserver(function (en) { en.forEach(function (e) { hdr.classList.toggle("is-logo-hidden", e.isIntersecting); }); },
-        { rootMargin: "-" + hdr.offsetHeight + "px 0px 0px 0px", threshold: 0 });
-      io.observe(mark);
-    }
-    start(); window.addEventListener("resize", start);
-  }
   function fitFigures() {
     [].slice.call(document.querySelectorAll(".results")).forEach(function (g) {
       [false, true].forEach(function (text) {
