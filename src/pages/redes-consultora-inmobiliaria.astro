@@ -1,3 +1,15 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/redes-consultora-inmobiliaria.html?raw";
+import "../styles/social.css";
+const meta = {
+  "title": "Consultora inmobiliaria · redes — María Valle",
+  "description": "Instagram y LinkedIn de una consultora inmobiliaria con más de 30 años de experiencia.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/redes-consultora-inmobiliaria.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>redes-consultora-inmobiliaria</title></head><body><main>redes-consultora-inmobiliaria</main></body></html>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

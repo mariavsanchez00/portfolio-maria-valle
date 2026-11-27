@@ -1,3 +1,14 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/residencial-gregal.html?raw";
+const meta = {
+  "title": "Residencial Gregal — María Valle",
+  "description": "Landing en WordPress y campañas de captación en Google Ads y Meta para una promoción de obra nueva.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/residencial-gregal.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>residencial-gregal</title></head><body><main>residencial-gregal</main></body></html>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

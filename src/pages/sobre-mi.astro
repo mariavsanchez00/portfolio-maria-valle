@@ -1,4 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/sobre-mi.html?raw";
+const meta = {
+  "title": "Sobre mí — María Valle",
+  "description": "María Valle, diseñadora de marca y digital: identidad de marca, web, campañas y redes para más de 15 clientes.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/sobre-mi.html",
+  "headerActive": "sobre-mi",
+  "home": false
+};
 ---
-<Base title="Sobre mí" description="Sobre mí" canonical="https://maria-valle-portfolio.vercel.app/sobre-mi.html"  headerActive="sobre-mi" home={false}></Base>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

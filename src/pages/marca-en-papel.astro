@@ -1,3 +1,14 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/marca-en-papel.html?raw";
+const meta = {
+  "title": "Marca en papel — María Valle",
+  "description": "Dossieres, periódico de lanzamiento, revista interna, cartelería y artes finales para una consultora inmobiliaria y sus marcas.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/marca-en-papel.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>marca-en-papel</title></head><body><main>marca-en-papel</main></body></html>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

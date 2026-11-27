@@ -1,3 +1,14 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/valldaura-66.html?raw";
+const meta = {
+  "title": "Valldaura 66 — María Valle",
+  "description": "Campañas para Meta y Google Ads y flyers para Valldaura 66, en Barcelona.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/valldaura-66.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>valldaura-66</title></head><body><main>valldaura-66</main></body></html>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

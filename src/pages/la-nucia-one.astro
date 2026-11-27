@@ -1,3 +1,18 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/la-nucia-one.html?raw";
+import "../styles/brandboard.css";
+import "../styles/brand-fonts.css";
+import cabecera from "../content/pages/la-nucia-one.head.css?raw";
+const meta = {
+  "title": "La Nucía ONE — María Valle",
+  "description": "Diseño UX/UI y desarrollo de la web de La Nucía ONE: 107 viviendas de obra nueva a diez minutos de Benidorm.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/la-nucia-one.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>la-nucia-one</title></head><body><main>la-nucia-one</main></body></html>
+<Base {...meta}>
+  <style is:inline slot="head" set:html={cabecera}></style>
+  <Fragment set:html={contenido} />
+</Base>

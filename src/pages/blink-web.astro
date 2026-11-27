@@ -1,3 +1,14 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/blink-web.html?raw";
+const meta = {
+  "title": "Blink Málaga · web — María Valle",
+  "description": "Diseño de blinkmalaga.com en Figma y desarrollo en WordPress.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/blink-web.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>blink-web</title></head><body><main>blink-web</main></body></html>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

@@ -1,4 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/kroma-living.html?raw";
+import "../styles/brandboard.css";
+import "../styles/brand-fonts.css";
+const meta = {
+  "title": "Kroma Living — María Valle",
+  "description": "Identidad completa, landing y redes para Kroma Living, una marca de emotional living.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/kroma-living.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<Base title="Kroma Living" description="Kroma Living" canonical="https://maria-valle-portfolio.vercel.app/kroma-living.html"  headerActive="trabajo" home={false}></Base>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

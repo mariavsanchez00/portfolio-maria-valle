@@ -1,3 +1,15 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/arraygo.html?raw";
+import "../styles/brandboard.css";
+const meta = {
+  "title": "ArrayGo — María Valle",
+  "description": "Identidad completa, papelería, merch y landing para ArrayGo Campus.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/arraygo.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>arraygo</title></head><body><main>arraygo</main></body></html>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>

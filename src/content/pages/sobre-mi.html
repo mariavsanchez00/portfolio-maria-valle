@@ -1,0 +1,53 @@
+<section class="phead"><div class="wrap">
+<p class="eyebrow"><span lang="es">hola, soy maría</span><span lang="en">hi, I’m maría</span></p>
+<h1 class="phead__title" lang="es">Vengo del <em>periodismo</em>: primero entiendo la historia, luego la diseño.</h1>
+<h1 class="phead__title" lang="en">I come from <em>journalism</em>: I understand the story first, then I design it.</h1>
+</div></section>
+<section class="sec sec--tight"><div class="wrap">
+<div class="bio">
+<img src="assets/about/foto-maria.webp" alt="María Valle" loading="lazy">
+<div class="bio__text">
+<p lang="es">Antes de abrir el Illustrator, busco la historia que una marca quiere contar. Después la convierto en identidad, web, campañas y redes, y cuido que todo hable con la misma voz. He trabajado con más de 15 clientes a la vez, con varias campañas en marcha y proyectos que van de la primera idea a la pieza publicada.</p>
+<p lang="en">Before I open Illustrator, I look for the story a brand wants to tell. Then I turn it into identity, website, campaigns and social media, making sure everything speaks with one voice. I’ve worked with 15+ clients at once, with several campaigns running and projects that go from first idea to published piece.</p>
+<div class="steps">
+<div><b lang="es">Escucho</b><b lang="en">I listen</b><p lang="es">Entender el problema real, no el aparente. Cada marca llega con una historia distinta.</p><p lang="en">Understand the real problem, not the obvious one. Every brand arrives with a different story.</p></div>
+<div><b lang="es">Doy forma</b><b lang="en">I shape it</b><p lang="es">Explorar y decidir con criterio: cada color y cada tipografía tiene un porqué.</p><p lang="en">Explore and decide with intent: every colour and typeface has a reason.</p></div>
+<div><b lang="es">Cuido</b><b lang="en">I care</b><p lang="es">Los detalles pequeños son los que hacen que una marca se sienta cuidada.</p><p lang="en">The small details are what make a brand feel looked after.</p></div>
+</div>
+<p style="margin-top:32px"><a class="btn-visit btn-visit--solid" href="assets/CV-Maria-Valle-Diseno-y-Branding.pdf" target="_blank" rel="noopener" download><span lang="es">Descargar CV</span><span lang="en">Download CV</span><span class="btn-visit__arrow">↓</span></a></p>
+</div></div></div></section>
+<section class="sec sec--tight"><div class="wrap"><dl class="aboutfacts reveal"><div><dt><span lang="es">Formación</span><span lang="en">Education</span></dt><dd><span lang="es">Grado en Periodismo y Comunicación Audiovisual (UC3M), con Erasmus en University of Central Lancashire (UK) · Máster en Diseño Gráfico y Máster en Diseño UX/UI (Aula Creactiva, 2024)</span><span lang="en">Degree in Journalism and Audiovisual Communication (UC3M), with an Erasmus exchange at the University of Central Lancashire (UK) · Master’s in Graphic Design and Master’s in UX/UI Design (Aula Creactiva, 2024)</span></dd></div><div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español (nativo) · Inglés C1 (Cambridge C1 Advanced) · Francés B1</span><span lang="en">Spanish (native) · English C1 (Cambridge C1 Advanced) · French B1</span></dd></div><div><dt><span lang="es">Qué busco</span><span lang="en">What I’m looking for</span></dt><dd><span lang="es">Incorporarme a un equipo de diseño o a una agencia, en un puesto de marca, web, UX/UI o diseño digital.</span><span lang="en">To join a design team or an agency, in a brand, web, UX/UI or digital design role.</span></dd></div></dl></div></section><section class="tools">
+<div class="mascot mascot--mini" aria-hidden="true" style="position:absolute;right:7%;top:6%;width:clamp(50px,5.5vw,78px);z-index:4">
+<img loading="lazy" src="assets/mini-maria/mini-maria-invertido.webp" alt="Mini María">
+<span class="mascot-eyes mascot-eyes--l" style="--lid:var(--mv-indigo)"></span><span class="mascot-eyes mascot-eyes--r" style="--lid:var(--mv-indigo)"></span></div>
+<div class="tools__head wrap">
+<span class="eyebrow" style="justify-content:center"><span lang="es">mis herramientas</span><span lang="en">my toolkit</span></span>
+<h3 lang="es">las que uso cada día.</h3><h3 lang="en">the ones I use every day.</h3></div>
+<div class="marquee" aria-hidden="true"><div class="marquee__track" id="tools-track"></div></div>
+</section>
+<script>
+(function () {
+  var tools = [
+    { n: "Illustrator", bg: "#1A0A00", fg: "#FF9A00", mk: "Ai" },
+    { n: "Photoshop",   bg: "#001E36", fg: "#31A8FF", mk: "Ps" },
+    { n: "InDesign",    bg: "#49021F", fg: "#FF3366", mk: "Id" },
+    { n: "Figma",       bg: "#1E1E1E", fg: "#FFFFFF", mk: "Fi" },
+    { n: "WordPress",   bg: "#21759B", fg: "#FFFFFF", mk: "W" },
+    { n: "Lovable",     bg: "#FF4F87", fg: "#FFFFFF", mk: "L" },
+    { n: "Claude",      bg: "#D97757", fg: "#FFFFFF", mk: "Cl" },
+    { n: "Metricool",   bg: "#1B2A4A", fg: "#FFFFFF", mk: "M" },
+    { n: "Mailchimp",   bg: "#FFE01B", fg: "#1A1A1A", mk: "Mc" },
+    { n: "GitHub",      bg: "#181717", fg: "#FFFFFF", mk: "Gh" },
+    { n: "Vercel",      bg: "#000000", fg: "#FFFFFF", mk: "\u25B2" }
+  ];
+  var track = document.getElementById("tools-track");
+  if (!track) return;
+  function tile(t) {
+    var ico = '<span class="tool-ico" style="background:' + t.bg + '"><em style="color:' + t.fg + '">' + t.mk + '</em></span>';
+    return '<span class="tool-pill">' + ico + t.n + '</span>';
+  }
+  var html = "";
+  for (var rep = 0; rep < 2; rep++) tools.forEach(function (t) { html += tile(t); });
+  track.innerHTML = html;
+})();
+</script><section class="wrap" id="contacto"><div class="contact reveal"><div class="contact__pattern" aria-hidden="true"></div><div class="mascot " aria-hidden="true" title="háblame"><img src="assets/mini-maria/mini-maria-naranja.webp" alt=""><span class="mascot-eyes mascot-eyes--l" style="--lid:var(--mv-sand)"></span><span class="mascot-eyes mascot-eyes--r" style="--lid:var(--mv-sand)"></span></div><div class="contact__in"><p class="eyebrow"><span lang="es">contacto</span><span lang="en">contact</span></p><h2 class="contact__title" lang="es">¿Buscas diseñadora para tu equipo? <em>Hablemos.</em></h2><h2 class="contact__title" lang="en">Looking for a designer for your team? <em>Let’s talk.</em></h2><div class="contact__actions"><a class="btn btn--coral" href="assets/CV-Maria-Valle-Diseno-y-Branding.pdf" download><span lang="es">Descargar CV</span><span lang="en">Download CV</span> <span class="arr">↓</span></a><a class="btn btn--ghost" href="https://linkedin.com/in/maria-valle-sanchez" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a><a class="btn btn--ghost" href="mailto:maria.vsanchez00@gmail.com">Email <span class="arr">→</span></a></div><a class="contact__mail" href="mailto:maria.vsanchez00@gmail.com">maria.vsanchez00@gmail.com</a></div></div></section>

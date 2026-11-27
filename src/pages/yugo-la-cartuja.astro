@@ -1,3 +1,14 @@
 ---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/yugo-la-cartuja.html?raw";
+const meta = {
+  "title": "Yugo La Cartuja — María Valle",
+  "description": "Campaña de paid media en Google Ads y Meta para una residencia universitaria en Sevilla: creatividades, vídeo, email y landing.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/yugo-la-cartuja.html",
+  "headerActive": "trabajo",
+  "home": false
+};
 ---
-<html lang="es"><head><meta charset="utf-8"><title>yugo-la-cartuja</title></head><body><main>yugo-la-cartuja</main></body></html>
+<Base {...meta}>
+  <Fragment set:html={contenido} />
+</Base>
