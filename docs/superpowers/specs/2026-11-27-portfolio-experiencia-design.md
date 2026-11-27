@@ -1,6 +1,6 @@
 # Portfolio de María Valle: de web de páginas a experiencia
 
-Diseño aprobado en conversación el 27 de noviembre de 2026. Escrito para que quien construya pueda planificar sin volver a preguntar. Lo que María decidió está marcado como **decidido por María**; lo que he decidido yo, como **mi decisión**.
+Diseño **aprobado por María el 27 de noviembre de 2026**. Escrito para que quien construya pueda planificar sin volver a preguntar. Lo que María decidió está marcado como **decidido por María**; lo que he decidido yo, como **mi decisión**.
 
 ## 1. Intención
 
@@ -86,8 +86,9 @@ Referencia: `referencias/intro-opciones-v4.html`, opción B, más el desplazamie
 0,0 s  fondo índigo: un anillo se dibuja, el contador sube 000 → 100,
        un texto con el nombre gira alrededor
 2,5 s  el anillo sale y se abre un círculo de papel que descubre la web
-3,2 s  el logo, en el centro, viaja hasta su sitio en la cabecera
-3,6 s  entran el menú y la portada, escalonados
+3,2 s  el logo, en el centro, viaja hasta su sitio de wordmark en la portada
+3,6 s  entran el menú y el resto de la portada, escalonados
+       (al bajar, el wordmark se acopla a la esquina de la cabecera)
 ```
 - Texto del anillo: «María Valle · diseñadora de marca y digital · portfolio» (bilingüe).
 - Mis decisiones: solo en la portada y la primera vez de cada visita (`sessionStorage`); se salta con clic o Esc; ~4 s en total; con «reducir movimiento» o JavaScript desactivado no hay entrada y la web aparece directamente; el contenido nunca queda oculto si falla el script.
@@ -97,7 +98,7 @@ Referencia: `referencias/cursor-opciones.html`, opción 3. Un círculo (22 px) q
 
 ### 5.6 Escenas de la portada (decididas por María; detalles, míos)
 Referencias: `referencias/anillo-con-preview.html` y la escena de la galería del recorrido de scroll.
-1. **Portada**: titular «Marcas que se sienten en casa.», rol, dos accesos (ver trabajo, descargar CV). Líneas que suben con máscara. Papel. `[PENDIENTE de María: ¿la portada conserva el wordmark grande «María Valle» y el juego de desvelar el patrón con el ratón, que ella pidió recuperar en octubre? Mi propuesta: el wordmark viaja a la cabecera con la entrada y la portada la protagoniza el titular; el patrón se sustituye por la lente.]`
+1. **Portada** (**decidido por María: conserva el wordmark**): el wordmark grande «María Valle» sigue siendo protagonista de la portada, con el titular «Marcas que se sienten en casa.», el rol y dos accesos (ver trabajo, descargar CV). Líneas que suben con máscara. Papel. Mi decisión sobre cómo encaja con la entrada: el logo de la entrada es el **mismo elemento** que luego es el wordmark de la portada (viaja del centro a su sitio en la portada) y, al bajar, **se encoge y se acopla a la esquina de la cabecera de forma ligada al scroll**; así no hay dos logos y se cumple el «logo que viaja a la esquina». El juego de desvelar el patrón con el ratón se **sustituye por la lente** (María no pidió conservarlo al responder; si lo quiere, se añade como detalle sobre el wordmark).
 2. **Trabajo seleccionado** (se queda como destacado, **decidido por María**): galería **horizontal anclada**. La pantalla se fija y, al bajar, los casos pasan de lado a lado; las imágenes se mueven un poco más lento que su marco (profundidad); contador 01/06 y barra de progreso. Los 6 casos y su orden actuales. Papel.
 3. **Por disciplina**: **anillo giratorio** (**decidido por María**) sobre índigo. Las cinco disciplinas giran con el scroll; la que queda a la izquierda se ilumina y muestra su número de proyectos. De su título sale una **ventanita** (**decidido por María**) con 2 o 3 ejemplos que van pasando uno a uno (aprox. cada 1,7 s; si María prefiere fijos, es un cambio pequeño) con imagen, nombre del caso, línea de resultado y puntos de progreso. Pulsar la ventanita abre el caso; pulsar el título va a `trabajo.html` con ese filtro. En móvil la ventanita se muestra al llegar cada categoría al centro. Ejemplos por categoría: ver la referencia y `trabajo.html`.
 4. **Sobre mí (figuras)**: las tres cifras cuentan al entrar; el titular de la sección se ilumina palabra a palabra con el scroll (mi decisión). Papel.
