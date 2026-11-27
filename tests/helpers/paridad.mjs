@@ -1,0 +1,38 @@
+import { recorrer } from "./dom.mjs";
+
+/**
+ * Lo que se quitó o añadió a propósito respecto a la web anterior. Cada entrada es una excepción explícita
+ * del test de paridad: si algo más cambia en los textos, enlaces, imágenes o etiquetas de la web, el test falla.
+ */
+export const EXCEPCIONES = {
+  // Solo existen en la web anterior (se quitan de tests/legacy/ antes de comparar).
+  soloAntes: [
+    // Eyebrows: textos pequeños en mayúsculas sobre los títulos. Decidido por María.
+    /<p class="eyebrow[^"]*"[^>]*>[\s\S]*?<\/p>/g,
+    /<span class="eyebrow[^"]*"[^>]*>(?:<span[^>]*>[^<]*<\/span>)+<\/span>/g,
+    // Mini María, la mascota animada. Retirada de la interfaz (diseño aprobado, 5.2).
+    /<div class="mascot[^"]*"[^>]*>[\s\S]*?<\/div>/g,
+  ],
+  // Solo existen en la web nueva (se quitan de dist/ antes de comparar).
+  soloAhora: [
+    // Enlace «saltar al contenido» (accesibilidad).
+    /<a class="skip-link"[^>]*>[\s\S]*?<\/a>/g,
+  ],
+};
+
+const ATRIBUTOS = ["alt", "data-alt-es", "data-alt-en", "aria-label", "href", "src", "poster", "data-src", "lang", "title"];
+
+// Excepción: los niveles de encabezado (h1–h6) se arreglaron a propósito; su orden lo vigila design-rules.test.mjs.
+/** Texto visible (en orden) y atributos que importan (textos alternativos, enlaces, medios) de un documento. Los `<script>` se comparan aparte. */
+export function firma(html, { legacy }) {
+  let cuerpo = html.match(/<body[\s\S]*<\/body>/i)?.[0];
+  if (!cuerpo) throw new Error("sin <body>");
+  for (const re of legacy ? EXCEPCIONES.soloAntes : EXCEPCIONES.soloAhora) cuerpo = cuerpo.replace(re, "");
+  const texto = [];
+  const atributos = [];
+  for (const t of recorrer(cuerpo)) {
+    if (t.tipo === "texto") texto.push(t.texto);
+    else if (t.tipo === "abre" && t.nombre !== "script") for (const a of ATRIBUTOS) if (a in t.attrs) atributos.push(`${/^h[1-6]$/.test(t.nombre) ? "h" : t.nombre}[${a}]=${t.attrs[a]}`);
+  }
+  return { texto: texto.join(" ").replace(/\s+/g, " ").trim(), atributos };
+}

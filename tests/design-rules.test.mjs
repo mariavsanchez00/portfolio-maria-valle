@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { raiz, leerDist } from "./helpers/html.mjs";
+import { clases, encabezados, nombraClase, reglas, resolver, variablesRaiz } from "./helpers/dom.mjs";
+import { cssDeDist, todas } from "./helpers/paginas.mjs";
+import { contraste, mezclar } from "./helpers/contraste.mjs";
+
+const css = cssDeDist();
+const lista = reglas(css);
+const vars = variablesRaiz(lista);
+
+test("ninguna página lleva eyebrows ni la mascota, y su CSS y JS ya no existen", () => {
+  for (const p of todas) {
+    const usadas = [...clases(leerDist(p))].filter((c) => c === "eyebrow" || c.startsWith("eyebrow") || c.startsWith("hero__eyebrow") || c.startsWith("mascot"));
+    assert.deepEqual(usadas, [], `${p} todavía usa ${usadas.join(", ")}`);
+  }
+  assert.ok(!/\.eyebrow|\.mascot/.test(css), "el CSS todavía declara .eyebrow o .mascot");
+  assert.ok(!/mascot/i.test(readFileSync(join(raiz, "public", "site.js"), "utf8")), "site.js todavía habla de la mascota");
+});
+
+test("esquinas de 4 px como máximo en botones, chips, selector de idioma, tarjetas, medios y resultados", () => {
+  const objetivos = ["btn", "chip", "lang-switch", "card__media", "m", "res"];
+  // Solo cuentan las longitudes con unidad (px, rem, em); los porcentajes (círculos) y los vw no son esquinas.
+  const radiosEnPx = (valor) => [...resolver(valor, vars).matchAll(/(-?\d*\.?\d+)(px|rem|em)\b/g)].map((m) => parseFloat(m[1]) * (m[2] === "px" ? 1 : 16));
+  const fallos = [];
+  for (const regla of lista) {
+    const valor = regla.decl["border-radius"];
+    if (!valor) continue;
+    for (const clase of objetivos.filter((c) => nombraClase(regla.selectores, c))) {
+      if (radiosEnPx(valor).some((px) => px > 4)) fallos.push(`.${clase}: ${regla.selectores.join(", ")} { border-radius: ${valor} }`);
+    }
+  }
+  assert.deepEqual([...new Set(fallos)], []);
+});
+
+test("un solo h1 visible por idioma, empezando en h1 y sin saltos de nivel", () => {
+  const problemas = [];
+  for (const p of todas) {
+    const hs = encabezados(leerDist(p));
+    for (const lang of ["es", "en"]) {
+      const visibles = hs.filter((h) => h.lang === null || h.lang === lang);
+      const h1 = visibles.filter((h) => h.nivel === 1);
+      if (h1.length !== 1) problemas.push(`${p} (${lang}): ${h1.length} h1`);
+      let previo = 0;
+      for (const h of visibles) {
+        if (h.nivel > previo + 1) problemas.push(`${p} (${lang}): salto de h${previo || "-"} a h${h.nivel} en «${h.texto.slice(0, 40)}»`);
+        previo = h.nivel;
+      }
+    }
+  }
+  assert.deepEqual(problemas, []);
+});
+
+test("cada página tiene «saltar al contenido» y un main con id=main", () => {
+  for (const p of todas) {
+    const html = leerDist(p);
+    assert.match(html, /<a[^>]*\bhref="#main"/, `${p} sin enlace a #main`);
+    assert.match(html, /<main[^>]*\bid="main"/, `${p} sin main id=main`);
+    assert.ok(html.indexOf('href="#main"') < html.indexOf("<header"), `${p}: el enlace de saltar va antes de la cabecera`);
+  }
+});
+
+test("el foco visible usa un anillo de 3 px lavanda separado 2 px", () => {
+  const foco = lista.filter((r) => r.selectores.some((s) => s.includes(":focus-visible")));
+  assert.ok(foco.length > 0, "no hay regla :focus-visible");
+  const salida = foco.map((r) => `${resolver(r.decl.outline ?? "", vars)} / ${resolver(r.decl["outline-offset"] ?? "", vars)}`);
+  assert.ok(salida.some((s) => /3px/.test(s) && /#7775b5/i.test(s) && /\/ 2px/.test(s)), `anillos: ${salida.join(" | ")}`);
+});
+
+test("los resultados (.res) son cajas de línea fina, sin relleno", () => {
+  const rellenos = [];
+  for (const r of lista) {
+    if (!nombraClase(r.selectores, "res")) continue;
+    for (const k of ["background", "background-color"]) {
+      const v = r.decl[k] && resolver(r.decl[k], vars);
+      if (v && !/^(none|transparent)$/i.test(v)) rellenos.push(`${r.selectores.join(", ")} { ${k}: ${r.decl[k]} }`);
+    }
+  }
+  assert.deepEqual(rellenos, []);
+  const caja = lista.find((r) => r.selectores.includes(".res"));
+  assert.match(resolver(caja?.decl.border ?? "", vars), /^1px solid/);
+});
+
+test("--muted-text llega a 4,5:1 sobre papel, blanco, lila y niebla", () => {
+  const muted = vars["--muted-text"];
+  assert.match(muted ?? "", /^#[0-9a-f]{6}$/i, "falta --muted-text");
+  for (const [nombre, fondo] of [["papel", "#FAF8F3"], ["blanco", "#FFFFFF"], ["lila", "#EEEDF6"], ["niebla", "#F2EFEA"]]) {
+    assert.ok(contraste(muted, fondo) >= 4.5, `--muted-text sobre ${nombre}: ${contraste(muted, fondo).toFixed(2)}`);
+  }
+});
+
+test("el lavanda de marca no se usa como color de texto: para eso está --muted-text", () => {
+  const permitidos = new Set();
+  const usos = [];
+  for (const r of lista) {
+    const v = r.decl.color && resolver(r.decl.color, vars);
+    if (!v || v.toLowerCase() !== "#7775b5") continue;
+    if (r.selectores.every((s) => permitidos.has(s))) continue;
+    usos.push(r.selectores.join(", "));
+  }
+  assert.deepEqual(usos, []);
+});
+
+test("el color de acento de cada caso, mezclado con su tinta como en el CSS (45 / 55), llega a 4,5:1 como texto", () => {
+  const malos = [];
+  let casos = 0;
+  for (const p of todas) {
+    const m = leerDist(p).match(/<article class="case (bb|so)"[^>]*style="([^"]*)"/);
+    if (!m) continue;
+    const v = Object.fromEntries([...m[2].matchAll(/(--[\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((x) => [x[1], x[2]]));
+    const [acento, tinta] = m[1] === "bb" ? [v["--b-sage"] ?? v["--b-acc"], v["--b-ink"]] : [v["--so-acc"], v["--so-ink"]];
+    const acentos = m[1] === "bb" ? [v["--b-acc"], acento] : [acento];
+    for (const a of acentos) {
+      const texto = mezclar(a, tinta, 0.55);
+      for (const [nombre, fondo] of [["papel", "#FAF8F3"], ["blanco", "#FFFFFF"]]) {
+        if (contraste(texto, fondo) < 4.5) malos.push(`${p}: ${a} sobre ${nombre} → ${contraste(texto, fondo).toFixed(2)}`);
+      }
+    }
+    casos++;
+  }
+  assert.ok(casos >= 8, `solo ${casos} casos con acento`);
+  assert.deepEqual(malos, []);
+});

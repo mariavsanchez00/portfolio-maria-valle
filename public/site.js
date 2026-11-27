@@ -19,10 +19,7 @@
     function onScroll() { if (hdr) hdr.classList.toggle("is-scrolled", window.scrollY > 8); }
     function setH() { if (hdr) document.documentElement.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", setH); onScroll(); setH();
-    reveal(); blink(); hoverTag(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); try { headerLogo(); } catch (e) { var h0 = document.querySelector(".hdr"); if (h0) h0.classList.remove("is-logo-hidden"); } fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
-    document.querySelectorAll(".mascot").forEach(function (m) {
-      m.addEventListener("click", function () { var c = document.getElementById("contacto"); if (c) window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - 90, behavior: reduced ? "auto" : "smooth" }); });
-    });
+    reveal(); hoverTag(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); try { headerLogo(); } catch (e) { var h0 = document.querySelector(".hdr"); if (h0) h0.classList.remove("is-logo-hidden"); } fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
   }
 
   function lazyVideos() {
@@ -130,11 +127,6 @@
     var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (e) { io.observe(e); });
     setTimeout(function () { els.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight) e.classList.add("is-in"); }); }, 60);
-  }
-  function blink() {
-    if (reduced) return;
-    var lids = document.querySelectorAll(".mascot-eyes"); if (!lids.length) return;
-    (function b() { lids.forEach(function (l) { l.classList.add("is-blink"); setTimeout(function () { l.classList.remove("is-blink"); }, 150); }); setTimeout(b, 2600 + Math.random() * 3000); })();
   }
   function hoverTag() {
     if (!window.matchMedia("(pointer: fine)").matches) return;

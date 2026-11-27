@@ -49,6 +49,10 @@
   --fg-inverse:       var(--mv-paper);      /* text on dark surfaces */
   --fg-accent:        var(--mv-coral);
   --fg-brand:         var(--mv-lavender);
+  /* Texto secundario pequeño: lavanda más oscura que llega a 4,5:1 sobre papel, blanco, lila y niebla;
+     sobre índigo, lavanda clara (7,5:1). El lavanda de marca queda para titulares grandes y líneas. */
+  --muted-text:       #645FA0;
+  --muted-text-on-ink: #B7B5DD;
 
   /* ─────────── SEMANTIC BACKGROUND ─────────── */
   --bg-page:          var(--mv-paper);
@@ -123,12 +127,14 @@
   --space-10:         128px;
 
   /* ─────────── RADII ─────────── */
+  /* Una sola geometría: esquinas de 4 px como máximo. Los nombres se conservan para no tocar cada regla;
+     --r-pill ya no es una píldora. Los círculos (puntos, botones redondos) usan 50 %. */
   --r-none:           0;
-  --r-sm:             6px;
-  --r-md:             12px;
-  --r-lg:             20px;
-  --r-xl:             32px;
-  --r-pill:           999px;
+  --r-sm:             3px;
+  --r-md:             4px;
+  --r-lg:             4px;
+  --r-xl:             4px;
+  --r-pill:           4px;
 
   /* ─────────── SHADOWS ─────────── */
   --shadow-xs:        0 1px 2px rgba(41, 32, 79, 0.06);
@@ -188,7 +194,7 @@ a {
   text-underline-offset: 4px;
   transition: color var(--dur-fast) var(--ease-out);
 }
-a:hover { color: var(--mv-coral); text-decoration-color: var(--mv-coral); }
+a:hover { color: var(--mv-indigo-500); text-decoration-color: var(--mv-coral); }
 
 small, .small { font-size: var(--fs-small); color: var(--fg-2); }
 
@@ -207,15 +213,6 @@ code, pre {
 .mv-display-xl { font-family: var(--font-display); font-size: var(--fs-display-xl); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); font-weight: var(--w-medium); font-style: italic; }
 .mv-display-lg { font-family: var(--font-display); font-size: var(--fs-display-lg); line-height: var(--lh-display); letter-spacing: var(--tracking-tight); font-weight: var(--w-semibold); }
 .mv-display-md { font-family: var(--font-display); font-size: var(--fs-display-md); line-height: var(--lh-display); letter-spacing: var(--tracking-tight); font-weight: var(--w-semibold); }
-
-.mv-eyebrow {
-  font-family: var(--font-body);
-  font-size: var(--fs-micro);
-  font-weight: var(--w-semibold);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--mv-lavender);
-}
 
 .mv-script {
   font-family: var(--font-display);
