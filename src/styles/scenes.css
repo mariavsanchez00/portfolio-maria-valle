@@ -1,0 +1,23 @@
+/* Escenas de la portada. Cada una funciona sin JavaScript; el script solo la mejora. */
+
+/* ---- Trabajo seleccionado: galería horizontal (src/scripts/scenes/work-gallery.js) ----
+   Por defecto (sin JS, en móvil, con puntero táctil o con movimiento reducido): fila con scroll horizontal y snap.
+   Con JS y pantalla ancha el script añade .is-pinned y la sección se ancla mientras los casos pasan de lado a lado. */
+.work{padding:0}
+.work__pin{padding:clamp(40px,7vh,72px) 0 clamp(24px,4vh,40px)}
+.work__viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 clamp(20px,4vw,48px) 12px;scrollbar-width:thin}
+.work__track{display:flex;gap:clamp(16px,2.4vw,32px);width:max-content;--card-w:min(78vw,520px)}
+.work__track>.card{flex:0 0 var(--card-w);scroll-snap-align:start}
+.work__track .card__media>.m{transition:none}
+.work__meter{display:flex;align-items:center;gap:20px;padding-top:clamp(14px,2vh,24px)}
+.work__count{font:600 14px/1 var(--font-body);font-variant-numeric:tabular-nums;color:var(--muted)}
+.work__now{color:var(--fg)}
+.work__bar{position:relative;flex:1;height:1px;background:var(--line);overflow:hidden}
+.work__fill{position:absolute;inset:0;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+
+.work.is-pinned .work__pin{box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,24px);padding-top:calc(var(--hdr-h) + 8px);padding-bottom:clamp(16px,3vh,32px)}
+.work.is-pinned .work__pin>.wrap{width:100%;box-sizing:border-box}
+.work.is-pinned .work__viewport{overflow:hidden;scroll-snap-type:none;padding-bottom:0}
+.work.is-pinned .work__track{--card-w:min(38vw,56vh);will-change:transform}
+.work.is-pinned .card__media>.m{will-change:transform}
+.work.is-pinned .work__meter{padding-top:0}
