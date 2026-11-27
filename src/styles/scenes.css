@@ -72,3 +72,10 @@
 .ring.is-compact .ring__item{font-size:13px;gap:7px}
 .ring.is-compact .ring__title{top:calc(var(--hdr-h) + 3vh);max-width:12ch}
 .ring.is-compact .ring__peek{width:min(210px,56vw)}
+
+/* ---- «Sobre mí» de la portada: el titular se ilumina palabra a palabra (src/scripts/scenes/about.js) ----
+   Solo con JS: el script añade .is-lit-ready y trocea el titular. Las palabras sin iluminar y las iluminadas
+   se leen las dos (más de 4,5:1 sobre papel); la palabra en cursiva conserva su color de acento. */
+.about__title.is-lit-ready .lit-word{color:var(--muted-text);transition:color .3s var(--ease-in-out)}
+.about__title.is-lit-ready .lit-word.is-lit{color:var(--fg)}
+.about__title.is-lit-ready em .lit-word,.about__title.is-lit-ready em .lit-word.is-lit{color:var(--muted-text)}

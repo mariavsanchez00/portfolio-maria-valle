@@ -118,9 +118,9 @@ main{padding-top:var(--hdr-h)}
 
 /* contact */
 .contact{position:relative;overflow:hidden;background:var(--mv-indigo);color:var(--mv-paper);border-radius:var(--r-xl);padding:clamp(48px,7vw,96px) clamp(26px,5vw,72px);margin-bottom:clamp(30px,6vh,64px)}
-.contact__pattern{position:absolute;inset:0;background:url("/assets/patterns/pattern-principal-35.webp") 0 0/260px auto;opacity:.14;pointer-events:none}
-.contact__in{position:relative;z-index:2;max-width:760px}
-.contact__title{font-family:var(--font-display);font-weight:600;font-size:clamp(36px,5.6vw,76px);line-height:1;letter-spacing:-.025em;color:var(--mv-paper);margin:18px 0 18px;text-wrap:balance}
+.contact__pattern{display:none}
+.contact__in{position:relative;z-index:2;max-width:1040px}
+.contact__title{font-family:var(--font-display);font-weight:600;font-size:clamp(40px,7.4vw,112px);line-height:.98;letter-spacing:-.035em;color:var(--mv-paper);margin:18px 0 18px;text-wrap:balance}
 .contact__title em{color:var(--mv-coral-300)}
 .contact__body{font-size:var(--fs-body-lg);color:var(--mv-paper);opacity:.92;max-width:48ch;margin:0 0 32px;line-height:1.6}
 .contact__actions{display:flex;flex-wrap:wrap;gap:12px}
