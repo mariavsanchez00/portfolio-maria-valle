@@ -23,7 +23,7 @@
     function onScroll() { if (hdr) hdr.classList.toggle("is-scrolled", window.scrollY > 8); }
     function setH() { if (hdr) document.documentElement.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", setH); onScroll(); setH();
-    reveal(); hoverTag(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); if (reduced) applyVideoMode(); document.addEventListener("mv:motion", function () { reduced = document.documentElement.dataset.motion === "reduced"; applyVideoMode(); }); try { headerLogo(); } catch (e) { var h0 = document.querySelector(".hdr"); if (h0) h0.classList.remove("is-logo-hidden"); } fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
+    reveal(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); if (reduced) applyVideoMode(); document.addEventListener("mv:motion", function () { reduced = document.documentElement.dataset.motion === "reduced"; applyVideoMode(); }); try { headerLogo(); } catch (e) { var h0 = document.querySelector(".hdr"); if (h0) h0.classList.remove("is-logo-hidden"); } fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
   }
 
   function lazyVideos() {
@@ -146,15 +146,6 @@
     var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (e) { io.observe(e); });
     setTimeout(function () { els.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight) e.classList.add("is-in"); }); }, 60);
-  }
-  function hoverTag() {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    var tag = document.createElement("div"); tag.className = "hover-tag"; document.body.appendChild(tag);
-    document.querySelectorAll("[data-tag]").forEach(function (el) {
-      el.addEventListener("mouseenter", function () { tag.textContent = el.getAttribute(lang === "en" ? "data-tag-en" : "data-tag") || el.getAttribute("data-tag"); tag.classList.add("is-on"); });
-      el.addEventListener("mouseleave", function () { tag.classList.remove("is-on"); });
-      el.addEventListener("mousemove", function (e) { tag.style.left = e.clientX + "px"; tag.style.top = e.clientY + "px"; });
-    });
   }
   function filters() {
     var bar = document.querySelector(".filters"); if (!bar) return;

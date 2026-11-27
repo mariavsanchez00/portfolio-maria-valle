@@ -1,0 +1,9 @@
+/* Cursor «Lente» (src/scripts/cursor.js). Solo existe con puntero fino y movimiento completo; initCursor pone
+   .has-lens en <html> y mueve #lens. mix-blend-mode: difference invierte los colores de lo que tiene debajo. */
+#lens{position:fixed;left:0;top:0;z-index:9999;width:var(--lens-size,22px);height:var(--lens-size,22px);border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;will-change:transform;transition:width .3s var(--ease-in-out),height .3s var(--ease-in-out),opacity .2s var(--ease-in-out)}
+#lens.is-on{opacity:1}
+@media (pointer:coarse),(hover:none){#lens{display:none}}
+
+/* Con la lente activa se oculta el cursor del sistema, menos en campos de texto y vídeos con controles. */
+.has-lens,.has-lens *{cursor:none}
+.has-lens :is(input,textarea,select,[contenteditable="true"],video[controls],iframe){cursor:auto}

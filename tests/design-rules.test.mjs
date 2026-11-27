@@ -144,3 +144,33 @@ test("data-motion=reduced apaga animaciones y transiciones y deja todo visible",
   assert.ok(declara("transition", "^none"), "sin transition:none");
   assert.ok(reducido.some((r) => r.selectores.some((s) => /\.reveal/.test(s)) && /^1/.test(r.decl.opacity ?? "")), "los .reveal deben quedar visibles");
 });
+
+test("cada página tiene #lens (oculto a lectores de pantalla) y las tarjetas y portadas de caso lo marcan como «card»", () => {
+  for (const p of todas) {
+    const html = leerDist(p);
+    assert.match(html, /<div[^>]*\bid="lens"[^>]*\baria-hidden="true"/, `${p} sin #lens`);
+    for (const m of html.matchAll(/<a[^>]*\bclass="card[\s"][^>]*>/g)) assert.match(m[0], /data-lens="card"/, `${p}: tarjeta sin data-lens`);
+    for (const m of html.matchAll(/<div[^>]*\bclass="case__cover[\s"][^>]*>/g)) assert.match(m[0], /data-lens="card"/, `${p}: portada sin data-lens`);
+  }
+});
+
+test("la lente es un círculo con mix-blend-mode: difference y no existe en pantallas táctiles", () => {
+  const lente = lista.filter((r) => r.selectores.includes("#lens"));
+  assert.ok(lente.some((r) => /difference/.test(r.decl["mix-blend-mode"] ?? "")), "falta mix-blend-mode: difference");
+  assert.ok(lente.some((r) => r.decl["border-radius"] === "50%"), "la lente debe ser un círculo");
+  assert.ok(lente.some((r) => r.decl["pointer-events"] === "none"), "la lente no puede capturar el ratón");
+  const tactil = lista.find((r) => r.selectores.includes("#lens") && r.decl.display === "none");
+  assert.ok(tactil, "sin regla que oculte la lente con puntero táctil");
+});
+
+test("el cursor del sistema solo se oculta con la lente activa y sigue en campos y vídeos con controles", () => {
+  const oculta = lista.filter((r) => r.selectores.some((s) => /\.has-lens/.test(s)) && r.decl.cursor === "none");
+  assert.ok(oculta.length > 0, "sin regla .has-lens { cursor: none }");
+  const visible = lista.filter((r) => r.selectores.some((s) => /\.has-lens/.test(s) && /input/.test(s)) && r.decl.cursor === "auto");
+  assert.ok(visible.length > 0, "campos de texto sin cursor del sistema");
+});
+
+test("la etiqueta que seguía al ratón sobre las tarjetas («ver caso») ya no existe: la lente ocupa su lugar", () => {
+  assert.ok(!/\.hover-tag/.test(css), "el CSS todavía declara .hover-tag");
+  assert.ok(!/hover-tag|hoverTag/.test(readFileSync(join(raiz, "public", "site.js"), "utf8")), "site.js todavía crea la etiqueta");
+});

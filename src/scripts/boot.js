@@ -7,8 +7,12 @@ import { CustomEase } from "gsap/CustomEase";
 import { registerEases } from "./motion.js";
 import { initTone } from "./tone.js";
 import { initMotionToggle } from "./motion-toggle.js";
+import { initCursor } from "./cursor.js";
+import { initLenis } from "./lenis.js";
 
 gsap.registerPlugin(ScrollTrigger);
 registerEases(gsap, CustomEase);
 initMotionToggle();
+initLenis(gsap, ScrollTrigger);
+initCursor();
 initTone(gsap, ScrollTrigger);

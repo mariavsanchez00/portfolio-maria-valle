@@ -13,3 +13,6 @@ html[data-motion="reduced"] .marquee{overflow-x:auto}
 .motion-toggle:hover{color:var(--fg);border-color:var(--fg)}
 .motion-toggle[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .motion-toggle:disabled{opacity:.7;cursor:default}
+
+/* Lenis lleva el scroll suave: el CSS no puede suavizarlo también. */
+.lenis.lenis-smooth{scroll-behavior:auto!important}
