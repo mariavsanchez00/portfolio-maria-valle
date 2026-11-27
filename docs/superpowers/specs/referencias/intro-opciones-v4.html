@@ -1,0 +1,152 @@
+<style>
+@font-face{font-family:"SyneMock";src:url(./syne.ttf) format("truetype");font-weight:400 800}
+.mvx .card-image{display:block!important;height:auto!important;padding:0!important;background:none!important}
+.mvx .stage{width:100%}
+.mvx .stage{container-type:inline-size}
+.mvx .tg{white-space:nowrap;font-size:3cqw!important}
+.mvC .big{font-size:11cqw!important;white-space:nowrap}
+.mvx .nav{font-size:3cqw!important}
+.mvx-note{font-size:14px;opacity:.8;margin:0 0 14px}
+.mvx .stage{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#FAF8F3;font-family:"SyneMock",system-ui,sans-serif}
+.mvx .stage *{box-sizing:border-box}
+.mvx .stage img{display:block}
+.mvx .nav{position:absolute;right:5%;top:7%;display:flex;gap:10px;font-size:8px;letter-spacing:.08em;color:#29204F;opacity:0}
+.mvx .cardsrow{position:absolute;left:6%;right:6%;bottom:8%;display:flex;gap:8px}
+.mvx .cardsrow i{flex:1;aspect-ratio:4/3;border-radius:6px;background:#EEEDF6;opacity:0;transform:translateY(18px)}
+.mvx .tg{margin:6px 0 0;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:#7775B5;text-align:center;opacity:0;transform:translateY(8px)}
+
+/* A · Trazo */
+.mvA .lock{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);transform-origin:top left;width:46%}
+.mvA .lock img{width:100%;clip-path:inset(0 100% 0 0)}
+.mvA.play .lock img{animation:mvWrite 1.5s cubic-bezier(.65,0,.35,1) .3s forwards}
+.mvA.play .tg{animation:mvUp .7s ease 1.7s forwards}
+.mvA.play .lock{animation:mvDock 1s cubic-bezier(.77,0,.18,1) 2.9s forwards}
+.mvA.play .nav{animation:mvFade .6s ease 3.6s forwards}
+.mvA.play .cardsrow i{animation:mvRise .8s cubic-bezier(.22,1,.36,1) forwards}
+.mvA.play .cardsrow i:nth-child(1){animation-delay:3.6s}.mvA.play .cardsrow i:nth-child(2){animation-delay:3.72s}.mvA.play .cardsrow i:nth-child(3){animation-delay:3.84s}
+@keyframes mvWrite{to{clip-path:inset(0 0 0 0)}}
+@keyframes mvUp{to{opacity:1;transform:none}}
+@keyframes mvFade{to{opacity:1}}
+@keyframes mvRise{to{opacity:1;transform:none}}
+@keyframes mvDock{to{left:6%;top:8%;transform:translate(0,0) scale(.42)}}
+
+/* B · Anillo */
+.mvx .stage.mvB{background:#29204F}
+.mvB .ring{position:absolute;inset:0;display:grid;place-items:center}
+.mvB svg{width:46%;overflow:visible}
+.mvB .trk{fill:none;stroke:rgba(168,166,210,.3);stroke-width:1}
+.mvB .prg{fill:none;stroke:#F1997B;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:439.8;stroke-dashoffset:439.8;transform:rotate(-90deg);transform-origin:100px 100px}
+.mvB .spin{transform-origin:100px 100px;animation:mvSpin 14s linear infinite}
+.mvB text{fill:#DCDBEC;font-size:7px;letter-spacing:2.2px;font-family:"SyneMock",sans-serif;text-transform:uppercase}
+.mvB .num{fill:#FAF8F3;font-size:22px;font-weight:700;letter-spacing:0;text-anchor:middle}
+.mvB .pg{position:absolute;inset:0;background:#FAF8F3;clip-path:circle(0% at 50% 50%);display:grid;place-items:center}
+.mvB .pg img{width:46%}
+.mvB .pg .tg{position:absolute;left:0;right:0;top:62%;opacity:1;transform:none}
+.mvB.play .prg{animation:mvDraw 2.2s cubic-bezier(.65,0,.35,1) .2s forwards}
+.mvB.play .ring{animation:mvRingOut .7s cubic-bezier(.77,0,.18,1) 2.55s forwards}
+.mvB.play .pg{animation:mvIris 1.2s cubic-bezier(.77,0,.18,1) 2.6s forwards}
+@keyframes mvSpin{to{transform:rotate(360deg)}}
+@keyframes mvDraw{to{stroke-dashoffset:0}}
+@keyframes mvRingOut{to{opacity:0;transform:scale(1.25)}}
+@keyframes mvIris{to{clip-path:circle(80% at 50% 50%)}}
+
+/* C · Persianas */
+.mvC .strips{position:absolute;inset:0;display:flex}
+.mvC .strips i{flex:1;transform:translateY(0)}
+.mvC.play .strips i{animation:mvStrip .95s cubic-bezier(.76,0,.24,1) forwards;animation-delay:calc(1.7s + var(--i)*.08s)}
+.mvC .big{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#FAF8F3;font-weight:800;font-size:clamp(22px,4.2vw,48px);letter-spacing:-.03em;z-index:2;opacity:0;transform:scale(.94)}
+.mvC.play .big{animation:mvBig .9s cubic-bezier(.22,1,.36,1) .2s forwards,mvFade0 .5s ease 1.9s forwards}
+.mvC .pg{position:absolute;inset:0;display:grid;place-items:center}
+.mvC .pg>div{width:46%;margin-top:-4%}
+.mvC .pg img{width:100%;opacity:0;transform:translateY(14px)}
+.mvC.play .pg img{animation:mvRise 1s cubic-bezier(.22,1,.36,1) 2.5s forwards}
+.mvC.play .tg{animation:mvUp .7s ease 3s forwards}
+@keyframes mvStrip{to{transform:translateY(-101%)}}
+@keyframes mvBig{to{opacity:1;transform:none}}
+@keyframes mvFade0{to{opacity:0}}
+
+.mvx .card-body h3{margin:0 0 4px}
+.mvx .card-body p{margin:0 0 8px}
+.mvx button.rep{cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:4px 12px;font-size:12px}
+</style>
+
+<div class="mvx">
+<h2>¿Cuál de estas entradas se parece más a lo que imaginas?</h2>
+<p class="subtitle">Las tres duran unos 3-4 segundos, se pueden saltar y solo salen la primera vez que entras en cada visita. Pulsa «Repetir» para volver a verlas; elige la que te guste más y dime qué cambiarías.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a-trazo" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="stage mvA" data-demo>
+        <div class="lock"><img src="./logo-principal.webp" alt=""><p class="tg">diseñadora de marca y digital</p></div>
+        <div class="nav"><span>TRABAJO</span><span>SOBRE MÍ</span><span>CONTACTO</span></div>
+        <div class="cardsrow"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Trazo</h3>
+      <p>Tu logo se «escribe» de izquierda a derecha sobre el papel, aparece la frase y el logo sube a la cabecera mientras entra la web. Es la más serena y firma de autora.</p>
+      <button class="rep" onclick="event.stopPropagation();mvReplay(this)">↻ Repetir</button>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b-anillo" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="stage mvB" data-demo>
+        <div class="ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="mvring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+            <g class="spin"><text><textPath href="#mvring">María Valle · diseñadora de marca y digital · portfolio · </textPath></text></g>
+            <circle class="trk" cx="100" cy="100" r="70"/>
+            <circle class="prg" cx="100" cy="100" r="70"/>
+            <text class="num" x="100" y="108">000</text>
+          </svg>
+        </div>
+        <div class="pg"><img src="./logo-principal.webp" alt=""><p class="tg">diseñadora de marca y digital</p></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Anillo</h3>
+      <p>Un anillo se dibuja con un contador y un texto que gira; al llegar a 100 se abre un círculo que descubre la web. Es la más circular y la más «de estudio», con un punto tecnológico.</p>
+      <button class="rep" onclick="event.stopPropagation();mvReplay(this)">↻ Repetir</button>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c-persianas" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="stage mvC" data-demo>
+        <div class="pg"><div><img src="./logo-principal.webp" alt=""><p class="tg">diseñadora de marca y digital</p></div></div>
+        <div class="strips"><i style="--i:0;background:#29204F"></i><i style="--i:1;background:#3A2F6E"></i><i style="--i:2;background:#7775B5"></i><i style="--i:3;background:#F1997B"></i><i style="--i:4;background:#D4D2C7"></i><i style="--i:5;background:#29204F"></i></div>
+        <h4 class="big">María Valle</h4>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Persianas</h3>
+      <p>Seis tiras con tus colores cubren la pantalla con tu nombre en Syne y se retiran una tras otra hacia arriba, dejando ver el logo. Es la más gráfica y con más energía, sin dibujos.</p>
+      <button class="rep" onclick="event.stopPropagation();mvReplay(this)">↻ Repetir</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  function runCounter(stage) {
+    var t = stage.querySelector('.num'); if (!t) return;
+    var t0 = performance.now() + 200, d = 2200;
+    (function f(now) {
+      var p = Math.min(1, Math.max(0, (now - t0) / d));
+      var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      t.textContent = String(Math.round(e * 100)).padStart(3, '0');
+      if (p < 1) requestAnimationFrame(f);
+    })(performance.now());
+  }
+  window.mvPlay = function (stage) {
+    stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play');
+    if (stage.classList.contains('mvB')) runCounter(stage);
+  };
+  window.mvReplay = function (btn) { mvPlay(btn.closest('.card').querySelector('.stage')); };
+  var stages = document.querySelectorAll('.mvx [data-demo]');
+  stages.forEach(function (s, i) { setTimeout(function () { mvPlay(s); }, 400 + i * 120); });
+})();
+</script>

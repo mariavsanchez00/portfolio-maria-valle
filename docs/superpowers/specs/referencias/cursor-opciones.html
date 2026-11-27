@@ -1,0 +1,104 @@
+<style>
+@font-face{font-family:"SyneMock";src:url(./syne.ttf) format("truetype");font-weight:400 800}
+.cx .card-image{display:block!important;height:auto!important;padding:0!important;background:none!important}
+.cx .cstage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#FAF8F3;cursor:none;font-family:"SyneMock",system-ui,sans-serif;container-type:inline-size;isolation:isolate}
+.cx .cstage *{box-sizing:border-box}
+.cx .cs-title{position:absolute;left:7%;top:12%;margin:0;font-weight:800;font-size:9cqw;letter-spacing:-.03em;line-height:.95;color:#29204F}
+.cx .cs-sub{position:absolute;left:7%;top:42%;margin:0;font-size:3cqw;letter-spacing:.14em;text-transform:uppercase;color:#7775B5}
+.cx .cs-card{position:absolute;right:7%;top:14%;width:36%;aspect-ratio:4/3;border-radius:5cqw;background:#7775B5;display:flex;align-items:flex-end;padding:4cqw;color:#FAF8F3;font-size:3.2cqw;font-weight:700;letter-spacing:-.01em}
+.cx .cs-link{position:absolute;left:7%;bottom:12%;font-size:4cqw;font-weight:700;color:#29204F;text-decoration:underline;text-decoration-color:#F1997B;text-underline-offset:.5cqw}
+.cx .cur-dot,.cx .cur-ring{position:absolute;left:0;top:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .25s}
+.cx .cstage.on .cur-dot,.cx .cstage.on .cur-ring{opacity:1}
+.cx .cur-ring{display:grid;place-items:center;border-radius:50%;transition:width .4s cubic-bezier(.22,1,.36,1),height .4s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s,opacity .25s}
+.cx .cur-ring span{font-size:2.6cqw;font-weight:700;color:#1A1535;opacity:0;transition:opacity .25s;white-space:nowrap}
+.cx .cur-ring img{width:62%;height:62%;object-fit:contain;transition:filter .3s}
+
+/* 1 · punto + anillo */
+.cx [data-cur="ring"] .cur-dot{width:6px;height:6px;border-radius:50%;background:#29204F}
+.cx [data-cur="ring"] .cur-ring{width:34px;height:34px;border:1px solid #29204F}
+.cx [data-cur="ring"][data-mode="card"] .cur-ring{width:20cqw;height:20cqw;background:#F1997B;border-color:#F1997B}
+.cx [data-cur="ring"][data-mode="card"] .cur-ring span{opacity:1}
+.cx [data-cur="ring"][data-mode="card"] .cur-dot{opacity:0}
+.cx [data-cur="ring"][data-mode="link"] .cur-ring{width:52px;height:52px;border-color:#F1997B}
+.cx [data-cur="ring"][data-mode="link"] .cur-dot{opacity:0}
+
+/* 2 · isotipo */
+.cx [data-cur="iso"] .cur-dot{display:none}
+.cx [data-cur="iso"] .cur-ring{width:34px;height:34px}
+.cx [data-cur="iso"][data-mode="card"] .cur-ring{width:16cqw;height:16cqw;background:#29204F}
+.cx [data-cur="iso"][data-mode="card"] .cur-ring img{filter:brightness(0) invert(1)}
+.cx [data-cur="iso"][data-mode="link"] .cur-ring{width:48px;height:48px}
+
+/* 3 · lente */
+.cx [data-cur="lens"] .cur-dot{display:none}
+.cx [data-cur="lens"] .cur-ring{width:22px;height:22px;background:#fff;mix-blend-mode:difference}
+.cx [data-cur="lens"][data-mode="card"] .cur-ring{width:24cqw;height:24cqw}
+.cx [data-cur="lens"][data-mode="link"] .cur-ring{width:46px;height:46px}
+.cx .cur-ring.hasimg{background:transparent}
+.cx .card-body h3{margin:0 0 4px}.cx .card-body p{margin:0}
+</style>
+
+<div class="cx">
+<h2>El cursor: mueve el ratón por cada recuadro</h2>
+<p class="subtitle">Pasa por encima de la tarjeta morada (cuando enseñas un caso) y del enlace de abajo, para ver cómo cambia. En móvil y tableta no habría cursor propio.</p>
+
+<div class="cards">
+  <div class="card" data-choice="cursor-1-punto-anillo" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="cstage" data-cur="ring">
+        <h4 class="cs-title">Kroma<br>Living</h4><p class="cs-sub">Branding · 2026</p>
+        <div class="cs-card" data-hover="card">Identidad y web</div>
+        <a class="cs-link" data-hover="link">Contacto →</a>
+        <div class="cur-dot"></div><div class="cur-ring"><span>Ver caso</span></div>
+      </div>
+    </div>
+    <div class="card-body"><h3>1 · Punto y anillo</h3><p>Un punto exacto y un anillo que lo sigue con retraso. Sobre un caso se llena de coral y dice «Ver caso»; sobre un enlace se agranda. Es el más clásico y limpio.</p></div>
+  </div>
+
+  <div class="card" data-choice="cursor-2-isotipo" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="cstage" data-cur="iso">
+        <h4 class="cs-title">Kroma<br>Living</h4><p class="cs-sub">Branding · 2026</p>
+        <div class="cs-card" data-hover="card">Identidad y web</div>
+        <a class="cs-link" data-hover="link">Contacto →</a>
+        <div class="cur-dot"></div><div class="cur-ring"><img src="./isotipo-principal.webp" alt=""></div>
+      </div>
+    </div>
+    <div class="card-body"><h3>2 · Tu isotipo</h3><p>El cursor es tu isotipo «mv», que se inclina al moverlo. Sobre un caso se convierte en un disco índigo con el isotipo en blanco. Es el más de marca.</p></div>
+  </div>
+
+  <div class="card" data-choice="cursor-3-lente" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="cstage" data-cur="lens">
+        <h4 class="cs-title">Kroma<br>Living</h4><p class="cs-sub">Branding · 2026</p>
+        <div class="cs-card" data-hover="card">Identidad y web</div>
+        <a class="cs-link" data-hover="link">Contacto →</a>
+        <div class="cur-dot"></div><div class="cur-ring"></div>
+      </div>
+    </div>
+    <div class="card-body"><h3>3 · Lente</h3><p>Un círculo que invierte los colores de lo que tiene debajo y crece sobre los casos. No lleva texto. Es el más moderno y editorial.</p></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.cx .cstage').forEach(function (stage) {
+    var type = stage.dataset.cur, dot = stage.querySelector('.cur-dot'), ring = stage.querySelector('.cur-ring');
+    var x = 0, y = 0, rx = 0, ry = 0;
+    stage.addEventListener('pointerenter', function (e) { var r = stage.getBoundingClientRect(); x = rx = e.clientX - r.left; y = ry = e.clientY - r.top; stage.classList.add('on'); });
+    stage.addEventListener('pointerleave', function () { stage.classList.remove('on'); stage.removeAttribute('data-mode'); });
+    stage.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top;
+      var t = e.target.closest('[data-hover]'); if (t) stage.setAttribute('data-mode', t.dataset.hover); else stage.removeAttribute('data-mode');
+    });
+    (function loop() {
+      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+      dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+      var tilt = type === 'iso' ? Math.max(-40, Math.min(40, (x - rx) * 1.6)) : 0;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%) rotate(' + tilt + 'deg)';
+      requestAnimationFrame(loop);
+    })();
+  });
+})();
+</script>

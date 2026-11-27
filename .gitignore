@@ -12,3 +12,6 @@ _privado/
 
 # Salida de la compilación de Vercel (se genera con scripts/construir.mjs)
 dist/
+
+# Maquetas de la sesión de diseño (se generan en local)
+.superpowers/
