@@ -15,10 +15,8 @@ html.mv-intro mv-intro{display:block;position:fixed;inset:0;z-index:1000;overflo
 /* El logo es indigo y lavanda; sobre índigo se ve como silueta clara y pasa a su color al abrirse el papel. */
 .intro__logo{position:absolute;left:50%;top:50%;width:calc(var(--ring) * .66);height:auto;filter:brightness(calc(1 - var(--intro-t))) invert(var(--intro-t))}
 
-/* Hasta que entran, menú y portada esperan ocultos; el wordmark real espera a que el logo llegue. */
-html.mv-intro .hdr,html.mv-intro .hero__sub,html.mv-intro .hero__tag,html.mv-intro .hero__role,html.mv-intro .hero__wordmark{opacity:0}
-html.mv-intro .reveal{transition:none}
+/* Hasta que entran, el menú y el wordmark real esperan ocultos (el texto de la portada espera por su cuenta, ver motion.css). */
+html.mv-intro .hdr,html.mv-intro .hero__wordmark{opacity:0}
 
-/* El wordmark se acopla a la cabecera con el scroll (src/scripts/header-logo.js): solo anima su opacidad, no su transform. */
+/* El wordmark se acopla a la cabecera con el scroll (src/scripts/header-logo.js). */
 .hero__wordmark{transform-origin:0 0;will-change:transform}
-.hero__wordmark.reveal{transition-property:opacity}

@@ -16,3 +16,13 @@ html[data-motion="reduced"] .marquee{overflow-x:auto}
 
 /* Lenis lleva el scroll suave: el CSS no puede suavizarlo también. */
 .lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* Apariciones (src/scripts/reveal.js). Lo que aún no ha entrado espera oculto solo si hay JavaScript (.mvjs);
+   al entrar, reveal.js pone data-revealed. Con movimiento reducido, o si el script no llega a arrancar
+   (site.js pone html.mv-failed), todo se ve. */
+.mvjs [data-reveal]:not([data-revealed]){opacity:0}
+.mvjs [data-reveal="clip"]:not([data-revealed]){clip-path:inset(0 0 100% 0)}
+[data-reveal][data-revealed]{opacity:1;clip-path:none}
+html[data-motion="reduced"] [data-reveal],html.mv-failed [data-reveal]{opacity:1!important;clip-path:none!important;transform:none!important}
+/* Un texto que se parte en líneas necesita ser un bloque. */
+.hero__sub>[data-reveal]{display:block}

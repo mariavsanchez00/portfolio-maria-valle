@@ -1,6 +1,8 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("mvjs");
+  // Red de seguridad: si el script de módulos no llega a arrancar (mv-ready), nada se queda oculto esperando una animación.
+  setTimeout(function () { var h = document.documentElement; if (!h.classList.contains("mv-ready")) h.classList.add("mv-failed"); }, 5000);
   // Modo de movimiento: reducido si el sistema lo pide o si la visitante pulsó «Pausar movimiento» (mv-motion = pause).
   // Misma regla que src/scripts/motion.js; el resultado vive en <html data-motion="reduced|full">.
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

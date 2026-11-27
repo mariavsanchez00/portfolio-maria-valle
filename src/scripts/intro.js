@@ -29,11 +29,17 @@ export function playIntro(gsap, { onDone }) {
 
   const q = (s) => capa.querySelector(s);
   const [arco, cuenta, logo, papel, anillo, texto] = [".intro__arc", ".intro__count", ".intro__logo", ".intro__paper", ".intro__ring", ".intro__text"].map(q);
-  // Lo que entra al final: menú y portada.
-  const entradas = [...document.querySelectorAll(".hdr, .hero__sub, .hero__tag, .hero__role")];
+  // El menú entra a mano; el texto de la portada, con el sistema de apariciones (reveal.js) al oír `mv:intro-reveal`.
+  const menu = document.querySelector(".hdr");
   const largo = arco.getTotalLength?.() ?? 440;
   const contador = { n: 0 };
   let terminada = false;
+  let textoAvisado = false;
+  const avisarTexto = () => {
+    if (textoAvisado) return;
+    textoAvisado = true;
+    document.dispatchEvent(new Event("mv:intro-reveal"));
+  };
 
   try {
     sessionStorage.setItem("mv-intro", "1");
@@ -70,7 +76,7 @@ export function playIntro(gsap, { onDone }) {
     terminada = true;
     tl.kill();
     girar.kill();
-    gsap.killTweensOf([arco, anillo, cuenta, logo, papel, capa, contador, ...entradas, palabra]);
+    gsap.killTweensOf([arco, anillo, cuenta, logo, papel, capa, contador, menu, palabra]);
     window.removeEventListener("wheel", bloquear);
     window.removeEventListener("touchmove", bloquear);
     window.removeEventListener("keydown", bloquearTeclas);
@@ -78,8 +84,10 @@ export function playIntro(gsap, { onDone }) {
     capa.removeEventListener("pointerdown", terminar);
     // Primero se suelta la clase (todo vuelve a verse) y luego se limpian los estilos que puso la entrada.
     raiz.classList.remove("mv-intro");
-    gsap.set([...entradas, palabra], { clearProps: "opacity,transform,visibility" });
+    gsap.set([menu, palabra], { clearProps: "opacity,transform,visibility" });
+    palabra.setAttribute("data-revealed", "");
     capa.remove();
+    avisarTexto();
     onDone();
   }
 
@@ -112,11 +120,13 @@ export function playIntro(gsap, { onDone }) {
     duration: 0.7,
     immediateRender: false,
   }, 3.2);
-  // 3,6 s: entran el menú y el resto de la portada, escalonados.
-  tl.fromTo(entradas, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: DUR.enter, stagger: DUR.stagger, immediateRender: false }, 3.6);
+  // 3,6 s: entran el menú y el texto de la portada, escalonados.
+  tl.fromTo(menu, { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: DUR.enter, immediateRender: false }, 3.6);
+  tl.add(avisarTexto, 3.6);
   // 3,9 s: el logo llega; el wordmark de la portada toma el relevo sin que se note.
   tl.add(() => {
     gsap.set(palabra, { opacity: 1 });
+    palabra.setAttribute("data-revealed", "");
     gsap.set(logo, { autoAlpha: 0 });
   }, 3.9);
   tl.to({}, { duration: 0.05 }, 4.5);
