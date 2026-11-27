@@ -1,7 +1,11 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("mvjs");
+  // Modo de movimiento: reducido si el sistema lo pide o si la visitante pulsó «Pausar movimiento» (mv-motion = pause).
+  // Misma regla que src/scripts/motion.js; el resultado vive en <html data-motion="reduced|full">.
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { if (localStorage.getItem("mv-motion") === "pause") reduced = true; } catch (e) {}
+  document.documentElement.dataset.motion = reduced ? "reduced" : "full";
   var lang = "es";
   try { lang = localStorage.getItem("mv-lang") || "es"; } catch (e) {}
   function setLang(l) {
@@ -19,13 +23,13 @@
     function onScroll() { if (hdr) hdr.classList.toggle("is-scrolled", window.scrollY > 8); }
     function setH() { if (hdr) document.documentElement.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", setH); onScroll(); setH();
-    reveal(); hoverTag(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); try { headerLogo(); } catch (e) { var h0 = document.querySelector(".hdr"); if (h0) h0.classList.remove("is-logo-hidden"); } fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
+    reveal(); hoverTag(); filters(); lazyVideos(); playInView(); heroPattern(); parallax(); if (reduced) applyVideoMode(); document.addEventListener("mv:motion", function () { reduced = document.documentElement.dataset.motion === "reduced"; applyVideoMode(); }); try { headerLogo(); } catch (e) { var h0 = document.querySelector(".hdr"); if (h0) h0.classList.remove("is-logo-hidden"); } fitFigures(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFigures); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fitFigures, 120); });
   }
 
   function lazyVideos() {
     var vids = [].slice.call(document.querySelectorAll("video[data-src]"));
     if (!vids.length) return;
-    function play(v) { if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src")); var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); }
+    function play(v) { if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src")); if (reduced) return; var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); }
     if (!("IntersectionObserver" in window)) { vids.forEach(play); return; }
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { var v = e.target; if (e.isIntersecting) play(v); else if (v.getAttribute("src") && v.pause) v.pause(); });
@@ -33,14 +37,29 @@
     vids.forEach(function (v) { io.observe(v); });
   }
 
+  // Con movimiento reducido los vídeos no arrancan solos: enseñan el póster y llevan controles para quien quiera verlos.
+  function applyVideoMode() {
+    [].slice.call(document.querySelectorAll("video")).forEach(function (v) {
+      if (reduced) {
+        if (v.getAttribute("data-src") && !v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
+        v.pause(); v.removeAttribute("autoplay");
+        if (!v.controls) { v.controls = true; v.setAttribute("data-mv-controls", ""); }
+      } else {
+        if (v.hasAttribute("data-mv-controls")) { v.controls = false; v.removeAttribute("data-mv-controls"); }
+        var r = v.getBoundingClientRect();
+        if (v.getAttribute("src") && r.bottom > 0 && r.top < window.innerHeight) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      }
+    });
+  }
+
   function playInView() {
     var vids = [].slice.call(document.querySelectorAll("video.pv"));
     if (!vids.length) return;
-    if (reduced || !("IntersectionObserver" in window)) { vids.forEach(function (v) { v.controls = true; }); return; }
+    if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { v.controls = true; }); return; }
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        if (e.isIntersecting) { if (reduced) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         else v.pause();
       });
     }, { threshold: 0.35 });

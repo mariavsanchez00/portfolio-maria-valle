@@ -123,3 +123,24 @@ test("el color de acento de cada caso, mezclado con su tinta como en el CSS (45 
   assert.ok(casos >= 8, `solo ${casos} casos con acento`);
   assert.deepEqual(malos, []);
 });
+
+test("cada página tiene el interruptor «Pausar movimiento» en el pie, bilingüe y con aria-pressed", () => {
+  for (const p of todas) {
+    const html = leerDist(p);
+    const m = html.match(/<button[^>]*class="motion-toggle"[^>]*>([\s\S]*?)<\/button>/);
+    assert.ok(m, `${p} sin interruptor`);
+    assert.match(m[0], /type="button"/);
+    assert.match(m[0], /aria-pressed="false"/);
+    assert.match(m[1], /<span lang="es">Pausar movimiento<\/span><span lang="en">Pause motion<\/span>/);
+    assert.ok(html.indexOf('class="motion-toggle"') > html.indexOf("<footer"), `${p}: el interruptor va en el pie`);
+  }
+});
+
+test("data-motion=reduced apaga animaciones y transiciones y deja todo visible", () => {
+  const reducido = lista.filter((r) => r.selectores.some((s) => /\[data-motion=["']?reduced["']?\]/.test(s)));
+  assert.ok(reducido.length > 0, "no hay reglas para data-motion=reduced");
+  const declara = (propiedad, valor) => reducido.some((r) => new RegExp(valor, "i").test(r.decl[propiedad] ?? ""));
+  assert.ok(declara("animation", "^none"), "sin animation:none");
+  assert.ok(declara("transition", "^none"), "sin transition:none");
+  assert.ok(reducido.some((r) => r.selectores.some((s) => /\.reveal/.test(s)) && /^1/.test(r.decl.opacity ?? "")), "los .reveal deben quedar visibles");
+});

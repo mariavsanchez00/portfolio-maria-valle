@@ -61,7 +61,8 @@ export function toneVars(from, to, t) {
 export function initTone(gsap, ScrollTrigger) {
   const raiz = document.documentElement;
   const capa = document.getElementById("tone-bg");
-  const reducido = readMotionMode() === "reduced";
+  // El modo se lee en vivo: el interruptor «Pausar movimiento» puede cambiarlo con la página abierta.
+  const reducido = () => (raiz.dataset.motion ?? readMotionMode()) === "reduced";
 
   const bordes = [];
   let previo = "paper";
@@ -99,7 +100,7 @@ export function initTone(gsap, ScrollTrigger) {
   // `inicial`: al cargar (o recargar a mitad de página) se pinta ya el tono que toca, sin fundido.
   const sincronizar = (inicial = false) => {
     const { from, to, t } = estadoActual();
-    if (!reducido) {
+    if (!reducido()) {
       aplicar(from, to, t);
       tonoMostrado = t >= 0.5 ? to : from;
       return;

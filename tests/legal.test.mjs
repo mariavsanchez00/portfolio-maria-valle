@@ -21,6 +21,16 @@ test("la política de cookies nombra mv-lang en los dos idiomas", () => {
   assert.match(en, /mv-lang/);
 });
 
+test("la política de cookies nombra mv-motion y mv-intro, además de mv-lang, en los dos idiomas", () => {
+  const { es, en } = renderLegal("cookies", datos);
+  for (const texto of [es, en]) {
+    for (const clave of ["mv-lang", "mv-motion", "mv-intro"]) assert.match(texto, new RegExp(clave), `falta ${clave}`);
+    assert.doesNotMatch(texto, /una sola entrada|a single entry/, "ya no es una sola entrada");
+  }
+  assert.match(es, /sessionStorage|sesión/);
+  assert.match(en, /sessionStorage|session/);
+});
+
 test("las tres páginas legales dan texto en español e inglés y se enlazan entre sí", () => {
   for (const pagina of ["aviso-legal", "privacidad", "cookies"]) {
     const { es, en } = renderLegal(pagina, datos);

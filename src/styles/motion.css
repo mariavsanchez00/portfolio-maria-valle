@@ -1,0 +1,15 @@
+/* Modo «movimiento reducido»: <html data-motion="reduced">, que ponen site.js y el interruptor «Pausar movimiento»
+   cuando el sistema pide reducir el movimiento o la visitante lo pausa. Sin animaciones ni transiciones y con todo
+   el contenido visible; los vídeos pasan a llevar póster y controles (site.js). */
+html[data-motion="reduced"]{scroll-behavior:auto!important}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-motion="reduced"] .reveal{opacity:1!important;transform:none!important}
+html[data-motion="reduced"] .hero__pattern--glow{display:none}
+/* Sin la cinta en marcha, las herramientas se recorren con el scroll horizontal. */
+html[data-motion="reduced"] .marquee{overflow-x:auto}
+
+/* Interruptor del pie */
+.motion-toggle{font:600 13px/1 var(--font-body);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;cursor:pointer}
+.motion-toggle:hover{color:var(--fg);border-color:var(--fg)}
+.motion-toggle[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.motion-toggle:disabled{opacity:.7;cursor:default}

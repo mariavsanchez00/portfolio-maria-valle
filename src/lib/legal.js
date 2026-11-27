@@ -133,7 +133,13 @@ ${titular(d, true)}
     es: (_d, fecha) => `<h2>Qué usa esta web</h2>
 <ul>
 <li><strong>Cookies</strong>: ninguna. Esta web no instala cookies propias ni de terceros.</li>
-<li><strong>Almacenamiento local</strong>: una sola entrada, <code>mv-lang</code>, que guarda en tu navegador el idioma que eliges (ES o EN) para recordarlo en tu próxima visita. Es una preferencia que pides tú al pulsar el selector de idioma: no sirve para identificarte ni para publicidad y no requiere consentimiento. Puedes borrarla desde los ajustes de tu navegador.</li>
+<li><strong>Almacenamiento en tu dispositivo</strong>: tres entradas pequeñas que guardan en tu navegador cosas que eliges tú, para recordarlas:
+<ul>
+<li><code>mv-lang</code> (almacenamiento local): el idioma que eliges (ES o EN), para recordarlo en tu próxima visita.</li>
+<li><code>mv-motion</code> (almacenamiento local): si pulsas «Pausar movimiento», que la web siga sin animaciones cuando vuelvas.</li>
+<li><code>mv-intro</code> (almacenamiento de sesión, <code>sessionStorage</code>): que ya has visto la animación de entrada durante esta visita, para no repetirla; se borra al cerrar la pestaña.</li>
+</ul>
+Son preferencias que pides tú al usar la web: no sirven para identificarte ni para publicidad y no requieren consentimiento. Puedes borrarlas desde los ajustes de tu navegador.</li>
 <li><strong>Estadísticas</strong>: las visitas se miden con Vercel Web Analytics, sin cookies y sin guardar nada en tu dispositivo.</li>
 <li><strong>Contenido de terceros</strong>: la web no incrusta mapas, vídeos ni redes sociales de otros sitios. Los enlaces a LinkedIn u otras webs llevan a páginas externas, con sus propias políticas.</li>
 </ul>
@@ -145,7 +151,13 @@ ${titular(d, true)}
     en: (_d, fecha) => `<h2>What this website uses</h2>
 <ul>
 <li><strong>Cookies</strong>: none. This website does not set its own or third-party cookies.</li>
-<li><strong>Local storage</strong>: a single entry, <code>mv-lang</code>, which saves the language you choose (ES or EN) in your browser so it is remembered on your next visit. It is a preference you ask for by pressing the language switch: it is not used to identify you or for advertising and does not require consent. You can delete it from your browser settings.</li>
+<li><strong>Storage on your device</strong>: three small entries that save things you choose in your browser, so they are remembered:
+<ul>
+<li><code>mv-lang</code> (local storage): the language you choose (ES or EN), remembered on your next visit.</li>
+<li><code>mv-motion</code> (local storage): if you press “Pause motion”, so the site stays free of animation when you come back.</li>
+<li><code>mv-intro</code> (session storage, <code>sessionStorage</code>): that you have already seen the entry animation during this visit, so it is not repeated; it is deleted when you close the tab.</li>
+</ul>
+They are preferences you ask for by using the site: they are not used to identify you or for advertising and do not require consent. You can delete them from your browser settings.</li>
 <li><strong>Statistics</strong>: visits are measured with Vercel Web Analytics, without cookies and without storing anything on your device.</li>
 <li><strong>Third-party content</strong>: the site does not embed maps, videos or social networks from other sites. Links to LinkedIn or other sites lead to external pages with their own policies.</li>
 </ul>

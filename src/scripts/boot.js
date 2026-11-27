@@ -6,7 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import { registerEases } from "./motion.js";
 import { initTone } from "./tone.js";
+import { initMotionToggle } from "./motion-toggle.js";
 
 gsap.registerPlugin(ScrollTrigger);
 registerEases(gsap, CustomEase);
+initMotionToggle();
 initTone(gsap, ScrollTrigger);
