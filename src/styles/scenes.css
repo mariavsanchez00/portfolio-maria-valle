@@ -21,3 +21,54 @@
 .work.is-pinned .work__track{--card-w:min(38vw,56vh);will-change:transform}
 .work.is-pinned .card__media>.m{will-change:transform}
 .work.is-pinned .work__meter{padding-top:0}
+
+/* ---- Por disciplina: anillo giratorio con ventanita (src/scripts/scenes/discipline-ring.js) ----
+   Por defecto (sin JS, movimiento reducido o pantalla baja) es una lista de enlaces; con JS el script añade .is-ring. */
+.ring{padding:clamp(56px,9vh,110px) 0}
+.ring__pin{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.ring__title{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em;line-height:1;color:var(--fg);margin:0 0 clamp(24px,4vh,40px);text-wrap:balance}
+.ring__stage{position:relative}
+.ring__circle,.ring__mid,.ring__peek,.ring__short{display:none}
+.ring__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ring__item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(16px,2.6vh,24px) 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font:600 clamp(20px,2.6vw,30px)/1.1 var(--font-display);letter-spacing:-.02em}
+.ring__item:hover{color:var(--accent)}
+.ring__count{font:500 14px/1.2 var(--font-body);color:var(--muted);white-space:nowrap}
+
+.ring.is-ring{padding:0}
+.ring.is-ring .ring__pin{box-sizing:border-box;position:relative;max-width:none;padding:0;height:100vh;height:100svh;overflow:hidden}
+.ring.is-ring .ring__title{position:absolute;left:clamp(20px,5vw,64px);top:calc(var(--hdr-h) + 6vh);z-index:3;margin:0;max-width:9ch;font-size:clamp(26px,4.4vw,60px);line-height:.95;letter-spacing:-.03em}
+.ring.is-ring .ring__stage{position:absolute;inset:0}
+.ring.is-ring .ring__circle{display:block;position:absolute;border:1px solid var(--muted);border-radius:50%;opacity:.35;pointer-events:none}
+.ring.is-ring .ring__circle--in{opacity:.15}
+.ring.is-ring .ring__list{display:block;border:0}
+.ring.is-ring .ring__list li{display:contents}
+.ring.is-ring .ring__item{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0;border:0;white-space:nowrap;font-size:clamp(14px,1.7vw,24px);opacity:.62;will-change:transform;transition:opacity .35s var(--ease-in-out)}
+.ring.is-ring .ring__item::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .3s var(--ease-in-out)}
+.ring.is-ring .ring__item.is-on{opacity:1;color:var(--fg)}
+.ring.is-ring .ring__item.is-on::before{opacity:1}
+.ring.is-ring .ring__count{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ring.is-ring .ring__mid{display:block;position:absolute;transform:translate(-50%,-50%);text-align:center;font:500 14px/1.2 var(--font-body);color:var(--muted)}
+.ring__n{display:block;font:600 clamp(40px,6vw,84px)/1 var(--font-display);letter-spacing:-.04em;color:var(--fg)}
+
+/* ventanita: sale del título activo y enseña los ejemplos uno a uno */
+.ring.is-ring .ring__peek{display:block;position:absolute;left:0;top:0;z-index:4;width:min(260px,30vw);text-decoration:none;pointer-events:none;will-change:transform}
+.ring.is-ring .ring__peek.is-show{pointer-events:auto}
+.ring__peek-card{background:var(--mv-paper);color:var(--mv-indigo);border-radius:4px;padding:8px;box-shadow:0 22px 56px rgba(0,0,0,.4);opacity:0;transform:scale(.82) translateY(-10px);transform-origin:var(--origen,0%) 0%;transition:opacity .35s var(--ease-in-out),transform .6s var(--ease-out)}
+.ring__peek.is-show .ring__peek-card{opacity:1;transform:none}
+.ring__peek-media{position:relative;aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:var(--mv-lilac-tint)}
+.ring__peek-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(26px) scale(1.05);transition:opacity .55s var(--ease-in-out),transform .8s var(--ease-out)}
+.ring__peek-media img.on{opacity:1;transform:none}
+.ring__peek-media img.out{opacity:0;transform:translateX(-26px) scale(1.05)}
+.ring__peek-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 6px 4px}
+.ring__peek-name{display:block;font:600 14px/1.15 var(--font-display);letter-spacing:-.01em}
+.ring__peek-line{display:block;margin-top:3px;font:500 11px/1.3 var(--font-body);color:var(--mv-shadow)}
+.ring__peek-dots{display:flex;gap:4px;padding-top:5px}
+.ring__peek-dots i{width:6px;height:6px;border-radius:50%;background:var(--mv-sand);transition:background .3s var(--ease-in-out)}
+.ring__peek-dots i.on{background:var(--mv-coral)}
+
+/* pantallas estrechas: etiquetas cortas y un anillo más pequeño (el nombre completo sigue disponible para lectores de pantalla) */
+.ring.is-compact .ring__long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ring.is-compact .ring__short{display:inline}
+.ring.is-compact .ring__item{font-size:13px;gap:7px}
+.ring.is-compact .ring__title{top:calc(var(--hdr-h) + 3vh);max-width:12ch}
+.ring.is-compact .ring__peek{width:min(210px,56vw)}

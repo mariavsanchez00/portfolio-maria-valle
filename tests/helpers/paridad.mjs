@@ -7,6 +7,9 @@ import { recorrer } from "./dom.mjs";
 export const EXCEPCIONES = {
   // Solo existen en la web anterior (se quitan de tests/legacy/ antes de comparar).
   soloAntes: [
+    // «Explora por categoría»: la fila de cinco tarjetas con miniaturas pasa a ser el anillo de disciplinas (los nombres y
+    // recuentos se comprueban contra esta misma sección en ring.test.mjs).
+    /<section class="sec"><div class="wrap"><div class="sec__head"><div>(?:<p class="eyebrow">[\s\S]*?<\/p>)?<h2 class="sec__title" lang="es">Explora por categoría[\s\S]*?<\/section>/g,
     // Eyebrows: textos pequeños en mayúsculas sobre los títulos. Decidido por María.
     /<p class="eyebrow[^"]*"[^>]*>[\s\S]*?<\/p>/g,
     /<span class="eyebrow[^"]*"[^>]*>(?:<span[^>]*>[^<]*<\/span>)+<\/span>/g,
@@ -15,6 +18,8 @@ export const EXCEPCIONES = {
   ],
   // Solo existen en la web nueva (se quitan de dist/ antes de comparar).
   soloAhora: [
+    // El anillo de disciplinas (sustituye a la fila de categorías de arriba).
+    /<section[^>]*class="[^"]*\bring\b[^"]*"[\s\S]*?<\/section>/g,
     // Enlace «saltar al contenido» (accesibilidad).
     /<a class="skip-link"[^>]*>[\s\S]*?<\/a>/g,
     // Contador y barra de la galería «Trabajo seleccionado» (decorativos, aria-hidden).

@@ -13,6 +13,7 @@ import { playIntro, shouldPlayIntro } from "./intro.js";
 import { dockLogo } from "./header-logo.js";
 import { initReveals } from "./reveal.js";
 import { initWorkGallery } from "./scenes/work-gallery.js";
+import { initDisciplineRing } from "./scenes/discipline-ring.js";
 
 gsap.registerPlugin(ScrollTrigger);
 registerEases(gsap, CustomEase);
@@ -22,6 +23,7 @@ initCursor();
 initTone(gsap, ScrollTrigger);
 initReveals(gsap, ScrollTrigger); // antes de la entrada: así oye su aviso
 initWorkGallery(gsap, ScrollTrigger);
+initDisciplineRing(gsap, ScrollTrigger);
 
 // Entrada de la portada: el script de la cabecera ya puso `mv-intro` si tocaba; aquí se confirma con la misma regla.
 const raiz = document.documentElement;
