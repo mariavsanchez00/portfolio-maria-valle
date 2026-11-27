@@ -2,3 +2,13 @@
 Thumbs.db
 .vercel
 _privado/
+
+# Impeccable: archivos locales de cada ordenador
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
+# Claude Code: ajustes personales de cada ordenador (aquí están los hooks de impeccable)
+.claude/settings.local.json
+
+# Salida de la compilación de Vercel (se genera con scripts/construir.mjs)
+dist/

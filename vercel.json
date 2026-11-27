@@ -1,4 +1,7 @@
 {
+  "framework": null,
+  "buildCommand": "node scripts/generar-legal.mjs --comprobar && node scripts/construir.mjs",
+  "outputDirectory": "dist",
   "redirects": [
     { "source": "/proyectos/ride-the-wave.html",    "destination": "/ride-the-wave.html",    "permanent": false },
     { "source": "/proyectos/residencial-bora.html", "destination": "/residencial-bora.html", "permanent": false },

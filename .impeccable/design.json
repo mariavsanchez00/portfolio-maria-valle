@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T11:10:07Z",
+  "title": "Design System: María Valle — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "indigo-ink": {
+        "role": "primary",
+        "displayName": "Tinta índigo",
+        "canonical": "#29204F",
+        "tonalRamp": [
+          "#1E1933",
+          "#342B5C",
+          "#493A87",
+          "#5D49B3",
+          "#8273C3",
+          "#A89ED2",
+          "#CCC7E4",
+          "#F0EEF6"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Lavanda",
+        "canonical": "#7775B5",
+        "tonalRamp": [
+          "#1E1D30",
+          "#333255",
+          "#47457C",
+          "#5A58A3",
+          "#807EB7",
+          "#A6A5CB",
+          "#CBCBDF",
+          "#F0EFF5"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Coral",
+        "canonical": "#F1997B",
+        "tonalRamp": [
+          "#3F1A0D",
+          "#732C14",
+          "#A93D18",
+          "#E34C19",
+          "#E7754F",
+          "#EA9F86",
+          "#F1C8BA",
+          "#FAEEEA"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#FAF8F3",
+        "tonalRamp": [
+          "#332C1A",
+          "#5C4E2B",
+          "#86703B",
+          "#B1944A",
+          "#C2AB74",
+          "#D2C39E",
+          "#E3DBC7",
+          "#F6F4EE"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Niebla",
+        "canonical": "#F2EFEA",
+        "tonalRamp": [
+          "#2E281F",
+          "#514736",
+          "#76664B",
+          "#9B8560",
+          "#B1A085",
+          "#C7BCA9",
+          "#DDD7CD",
+          "#F5F3F0"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Arena",
+        "canonical": "#D4D2C7",
+        "tonalRamp": [
+          "#2A2922",
+          "#4B493C",
+          "#6C6955",
+          "#8E896D",
+          "#A7A38E",
+          "#C0BEB0",
+          "#DAD8D1",
+          "#F4F3F1"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Tinta noche",
+        "canonical": "#1A1535",
+        "tonalRamp": [
+          "#1D1934",
+          "#322A5D",
+          "#463A87",
+          "#5848B4",
+          "#7F72C4",
+          "#A59DD3",
+          "#CBC6E4",
+          "#EFEEF6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de cada caso y wordmark de la portada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombre de cada tarjeta de proyecto."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido y entradillas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrows, etiquetas de ficha y números de bloque."
+      }
+    },
+    "shadows": [
+      {
+        "name": "apenas",
+        "value": "0 1px 2px rgba(41,32,79,.06)",
+        "purpose": "Cabecera al hacer scroll y selector de idioma."
+      },
+      {
+        "name": "reposo",
+        "value": "0 2px 6px rgba(41,32,79,.08)",
+        "purpose": "Tarjetas en reposo."
+      },
+      {
+        "name": "flotante",
+        "value": "0 8px 24px rgba(41,32,79,.10)",
+        "purpose": "Paneles y teléfonos de mockup."
+      },
+      {
+        "name": "brillo-coral",
+        "value": "0 12px 32px rgba(241,153,123,.35)",
+        "purpose": "Botón coral del contacto."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Entradas y transiciones de estado."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(.34,1.56,.64,1)",
+        "purpose": "Flechas y mascota."
+      },
+      {
+        "name": "dur-base",
+        "value": "240ms",
+        "purpose": "Duración mínima de transiciones de estado."
+      },
+      {
+        "name": "dur-slow",
+        "value": "420ms",
+        "purpose": "Transiciones de portada y bloques grandes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "movil",
+        "value": "620px"
+      },
+      {
+        "name": "bloques",
+        "value": "820px"
+      },
+      {
+        "name": "tarjetas",
+        "value": "980px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón sólido",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Acción principal: CV, enlaces de caso.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">Descargar CV <span class=\"ds-arr\">↓</span></a>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:999px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid transparent;background:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3)}.ds-btn-solid:hover{background:var(--mv-lavender,#7775B5);color:#fff}.ds-btn-solid:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-btn-solid:active{transform:scale(.97)}.ds-btn-solid .ds-arr{transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-btn-solid:hover .ds-arr{transform:translateX(3px)}"
+    },
+    {
+      "name": "Botón de contorno",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Acción secundaria: «Todo el trabajo», LinkedIn.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Todo el trabajo <span>→</span></a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:999px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid var(--border-default,#CFCABE);background:#fff;color:var(--mv-indigo,#29204F)}.ds-btn-line:hover{border-color:var(--mv-indigo,#29204F)}.ds-btn-line:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-btn-line:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Botón coral",
+      "kind": "button",
+      "refersTo": "button-coral",
+      "description": "Único botón cálido: bloque de contacto.",
+      "html": "<a class=\"ds-btn-coral\" href=\"#\">Descargar CV <span>↓</span></a>",
+      "css": ".ds-btn-coral{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:999px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid transparent;background:var(--mv-coral,#F1997B);color:var(--mv-ink,#1A1535);box-shadow:0 12px 32px rgba(241,153,123,.35)}.ds-btn-coral:hover{background:var(--mv-paper,#FAF8F3);color:var(--mv-indigo,#29204F)}.ds-btn-coral:focus-visible{outline:3px solid var(--mv-indigo,#29204F);outline-offset:2px}.ds-btn-coral:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Chip de filtro",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro por disciplina en Trabajo.",
+      "html": "<button class=\"ds-chip is-active\">Todo <small>16</small></button> <button class=\"ds-chip\">Branding <small>5</small></button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font-body,'DM Sans',sans-serif);color:var(--mv-indigo,#29204F);background:#fff;border:1px solid var(--border-default,#CFCABE);padding:11px 16px;border-radius:999px;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1)}.ds-chip small{font-size:12px;color:var(--fg-2,#4A4358);font-weight:600}.ds-chip:hover{border-color:var(--mv-indigo,#29204F)}.ds-chip:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-chip.is-active{background:var(--mv-indigo,#29204F);border-color:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3)}.ds-chip.is-active small{color:var(--mv-lavender-100,#DCDBEC)}"
+    },
+    {
+      "name": "Tarjeta de proyecto",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Cada caso en la rejilla de trabajo: imagen 4:3, nombre, meta y línea de resultado.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card__media\"></div><div class=\"ds-card__body\"><h3 class=\"ds-card__name\">Kroma Living</h3><span class=\"ds-card__arrow\">→</span></div><p class=\"ds-card__meta\"><span>Branding · Web · Redes</span><span>2026</span></p><p class=\"ds-card__stat\">Marca, web y redes en unos 2 meses</p></a>",
+      "css": ".ds-card{display:block;width:320px;text-decoration:none;color:inherit}.ds-card__media{aspect-ratio:4/3;border-radius:20px;background:var(--bg-sunken,#F2EFEA)}.ds-card__body{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}.ds-card__name{font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:24px;letter-spacing:-.015em;line-height:1.1;margin:0;color:var(--mv-indigo,#29204F)}.ds-card__arrow{font-size:20px;color:var(--mv-indigo,#29204F);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-card:hover .ds-card__arrow{transform:translateX(5px)}.ds-card:hover .ds-card__name{color:var(--mv-lavender,#7775B5)}.ds-card:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:4px;border-radius:8px}.ds-card__meta{display:flex;gap:6px 14px;margin:6px 0 0;font-size:14px;color:var(--fg-2,#4A4358)}.ds-card__meta span+span::before{content:'·';margin-right:14px;color:var(--fg-3,#B6B1A6)}.ds-card__stat{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mv-ink,#1A1535);display:flex;gap:10px;align-items:center}.ds-card__stat::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mv-coral,#F1997B);flex-shrink:0}"
+    },
+    {
+      "name": "Cifra de resultado",
+      "kind": "custom",
+      "refersTo": "result-tile",
+      "description": "Resultado de un caso: cifra en Syne y etiqueta.",
+      "html": "<div class=\"ds-res\"><span class=\"ds-res__n\">173</span><span class=\"ds-res__l\">seguidores en 10 meses</span></div>",
+      "css": ".ds-res{background:var(--bg-tint,#EEEDF6);border-radius:20px;padding:28px;width:220px}.ds-res__n{display:block;font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:48px;line-height:1;letter-spacing:-.025em;color:var(--mv-indigo,#29204F);white-space:nowrap}.ds-res__l{display:block;margin-top:10px;font-size:15px;line-height:1.45;color:var(--mv-ink,#1A1535)}"
+    },
+    {
+      "name": "Navegación de cabecera",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Enlaces con subrayado coral y CV en píldora.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Trabajo</a><a href=\"#\">Sobre mí</a><a href=\"#\" class=\"ds-nav__cv\">CV ↓</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:26px}.ds-nav a{font:600 15px/1 var(--font-body,'DM Sans',sans-serif);color:var(--mv-indigo,#29204F);text-decoration:none;position:relative;padding:6px 0}.ds-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--mv-coral,#F1997B);transform:scaleX(0);transition:transform 240ms cubic-bezier(.22,1,.36,1)}.ds-nav a:hover::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:3px;border-radius:4px}.ds-nav a.ds-nav__cv{background:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3);padding:9px 18px;border-radius:999px}.ds-nav a.ds-nav__cv::after{display:none}.ds-nav a.ds-nav__cv:hover{background:var(--mv-lavender,#7775B5);color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El cuaderno de una periodista que diseña",
+    "overview": "La web se lee como las páginas de un cuaderno bien llevado: primero la historia, luego la forma. Papel cálido de fondo, titulares grandes en Syne con el interlineado casi pegado, texto corrido en DM Sans y mucho aire entre bloques. Cada caso sigue el mismo orden (qué es, qué hice, qué resultó). El tono visual es editorial y cuidado, con un toque de juego medido: Mini María y el patrón de letras son los únicos elementos lúdicos.",
+    "keyCharacteristics": [
+      "Papel crudo (#FAF8F3) como lienzo; nunca blanco puro de fondo de página.",
+      "Titulares en Syne 600 con tracking negativo; texto en DM Sans 16 px.",
+      "Píldoras y radios generosos (20–32 px); hairlines de 1 px, nunca bordes pesados.",
+      "Coral como único acento cálido; lavanda para estados y secundarios.",
+      "Cifras de resultado grandes, en una sola fila, siempre con su etiqueta.",
+      "Bilingüe: cada bloque de texto existe en ES y EN con la misma jerarquía."
+    ],
+    "rules": [
+      {
+        "name": "The One Warm Accent Rule",
+        "body": "El coral aparece en pequeñas dosis (subrayados, puntos, un botón por pantalla). Si un bloque necesita dos acentos cálidos, sobra uno.",
+        "section": "colors"
+      },
+      {
+        "name": "The Case Palette Rule",
+        "body": "Cada ficha puede definir su propia paleta para reflejar la marca del caso; esos colores no salen de su ficha ni sustituyen a los de María en cabecera, pie o contacto.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Los titulares de Syne llevan tracking negativo y interlineado menor de 1,1; el cuerpo de texto nunca baja de 1,5.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tinted Shadow Rule",
+        "body": "Ninguna sombra es gris neutro: siempre rgba(41, 32, 79, …) o coral.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do mantener el papel #FAF8F3 como fondo de página y reservar el blanco para superficies de tarjeta.",
+      "Do usar Syne 600 con tracking negativo en titulares y DM Sans en el resto.",
+      "Do dar a cada ficha la misma estructura: título, línea de resumen, ficha técnica, bloques numerados y resultado.",
+      "Do mantener las cifras de resultado en una sola fila y con etiqueta.",
+      "Do alojar las fuentes en fonts/ y respetar prefers-reduced-motion en toda animación.",
+      "Do escribir cada texto en ES y EN, con alt bilingüe en las imágenes informativas."
+    ],
+    "donts": [
+      "Don't usar gradientes de marca, degradados de texto ni sombras grises neutras.",
+      "Don't mezclar morado y coral como colores co-protagonistas en la misma composición.",
+      "Don't poner el patrón de letras como fondo repetido de página completa.",
+      "Don't usar emoji como icono de interfaz.",
+      "Don't cargar fuentes ni scripts de servidores de terceros.",
+      "Don't usar efecto cristal (backdrop-filter) en superficies nuevas."
+    ]
+  }
+}
