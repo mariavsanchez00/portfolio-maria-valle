@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { raiz, leerDist } from "./helpers/html.mjs";
 import { clases, encabezados, nombraClase, reglas, resolver, variablesRaiz } from "./helpers/dom.mjs";
@@ -142,7 +142,7 @@ test("data-motion=reduced apaga animaciones y transiciones y deja todo visible",
   const declara = (propiedad, valor) => reducido.some((r) => new RegExp(valor, "i").test(r.decl[propiedad] ?? ""));
   assert.ok(declara("animation", "^none"), "sin animation:none");
   assert.ok(declara("transition", "^none"), "sin transition:none");
-  assert.ok(reducido.some((r) => r.selectores.some((s) => /\.reveal/.test(s)) && /^1/.test(r.decl.opacity ?? "")), "los .reveal deben quedar visibles");
+  assert.ok(reducido.some((r) => r.selectores.some((s) => /\[data-reveal\]/.test(s)) && /^1/.test(r.decl.opacity ?? "")), "los [data-reveal] deben quedar visibles");
 });
 
 test("cada página tiene #lens (oculto a lectores de pantalla) y las tarjetas y portadas de caso lo marcan como «card»", () => {
@@ -178,4 +178,66 @@ test("la etiqueta que seguía al ratón sobre las tarjetas («ver caso») ya no 
 test("el brillo del patrón que seguía al ratón en la portada ya no existe: la lente lo sustituye", () => {
   assert.ok(!/pattern--glow|is-hovering/.test(css), "el CSS todavía declara el brillo del patrón");
   assert.doesNotMatch(leerDist("index"), /pattern--glow/);
+});
+
+// ---- lenguaje común de aparición en fichas, Trabajo, Sobre mí y páginas legales
+import { fichas, legales } from "./helpers/paginas.mjs";
+
+const tagsConReveal = (html, tipo) => [...html.matchAll(/<(\w+)\b[^>]*\bdata-reveal="([^"]*)"[^>]*>/g)].filter((m) => !tipo || m[2] === tipo);
+
+test("la aparición antigua (.reveal) ya no existe en ninguna página: una sola forma de aparecer", () => {
+  for (const p of todas) assert.doesNotMatch(leerDist(p), /class="[^"]*\breveal\b/, `${p} todavía usa la clase reveal`);
+  assert.ok(!/\.reveal\b/.test(css), "el CSS todavía declara .reveal");
+  assert.ok(!existsSync(join(raiz, "src", "scripts", "legacy-reveal.js")), "legacy-reveal.js debería haberse retirado");
+});
+
+test("cada ficha: título con máscara o destapado, medios que se destapan, cifras que cuentan y «anterior/siguiente» que entran", () => {
+  let fichasConCifras = 0;
+  for (const p of fichas) {
+    const html = leerDist(p);
+    const titulo = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? "";
+    assert.match(titulo, /data-reveal="(lines|clip)"/, `${p}: el título no entra con el sistema común`);
+    assert.ok(tagsConReveal(html, "clip").length >= 2, `${p}: pocas imágenes que se destapan`);
+    const pn = html.match(/<nav[^>]*class="[^"]*\bpn\b[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    assert.equal((pn.match(/<a[^>]*data-reveal="fade"/g) ?? []).length, 2, `${p}: anterior/siguiente sin aparición`);
+    if (/class="results\b/.test(html)) {
+      for (const m of html.matchAll(/<span class="res__n( is-text)?"[^>]*>([\s\S]*?)<\/span>(?=<span class="res__l")/g)) {
+        if (m[1] || !/\d/.test(m[2])) continue;
+        assert.match(m[0], /data-reveal="count"/, `${p}: una cifra de resultado no cuenta`);
+      }
+      if (/res__n[^>]*data-reveal="count"|res__n[^>]*><span[^>]*data-reveal="count"/.test(html)) fichasConCifras++;
+    }
+  }
+  assert.ok(fichasConCifras >= 10, `solo ${fichasConCifras} fichas con cifras que cuentan`);
+});
+
+test("Trabajo: título con máscara, y las 16 tarjetas entran escalonadas sin la aparición antigua", () => {
+  const html = leerDist("trabajo");
+  assert.equal((html.match(/<h1[^>]*data-reveal="lines"/g) ?? []).length, 2);
+  const tarjetas = [...html.matchAll(/<a[^>]*class="card[\s"][^>]*>/g)].map((m) => m[0]);
+  assert.equal(tarjetas.length, 16);
+  for (const t of tarjetas) assert.match(t, /data-reveal="fade"/);
+});
+
+test("Sobre mí: título y entradilla con máscara, foto que se destapa y textos del cuerpo con máscara", () => {
+  const html = leerDist("sobre-mi");
+  assert.equal((html.match(/<h1[^>]*data-reveal="lines"/g) ?? []).length, 2);
+  assert.match(html, /<img[^>]*src="assets\/about\/foto-maria\.webp"[^>]*data-reveal="clip"/);
+  const bio = html.match(/<div class="bio__text">[\s\S]*?<\/div>/)?.[0] ?? "";
+  assert.ok((bio.match(/<p[^>]*data-reveal="lines"/g) ?? []).length >= 4, "los párrafos de la biografía deben entrar con máscara");
+});
+
+test("páginas legales: solo el título entra con máscara, el texto legal queda quieto", () => {
+  for (const p of legales) {
+    const html = leerDist(p);
+    assert.equal((html.match(/<h1[^>]*data-reveal="lines"/g) ?? []).length, 2, `${p}: título`);
+    const legal = html.match(/<div class="legal"[\s\S]*?<\/div>/)?.[0] ?? "";
+    assert.doesNotMatch(legal, /data-reveal/, `${p}: el texto legal no debe animarse`);
+  }
+});
+
+test("los títulos con idiomas dentro (so__title) llevan la máscara en cada idioma, nunca en el h1", () => {
+  const html = leerDist("lavidda");
+  assert.doesNotMatch(html, /<h1 class="so__title"[^>]*data-reveal/);
+  assert.match(html, /<h1 class="so__title"><span lang="es" data-reveal="lines">[^<]*<\/span><span lang="en" data-reveal="lines">/);
 });

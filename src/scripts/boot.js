@@ -15,7 +15,6 @@ import { initCursor } from "./cursor.js";
 import { initMotionToggle } from "./motion-toggle.js";
 import { initTone } from "./tone.js";
 import { initReveals } from "./reveal.js";
-import { initLegacyReveal } from "./legacy-reveal.js";
 import { initFilters } from "./filters.js";
 import { initVideos } from "./videos.js";
 import { initFitFigures } from "./fit-figures.js";
@@ -48,7 +47,6 @@ initCursor();
 mount(() => initMotionToggle());
 mount(() => initTone(gsap, ScrollTrigger));
 mount(() => initReveals(gsap, ScrollTrigger)); // antes de la entrada: así oye su aviso
-mount(() => initLegacyReveal());
 mount(() => initFilters());
 mount(() => initVideos());
 mount(() => initFitFigures());

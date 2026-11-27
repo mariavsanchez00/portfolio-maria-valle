@@ -3,7 +3,6 @@
    el contenido visible; los vídeos pasan a llevar póster y controles (site.js). */
 html[data-motion="reduced"]{scroll-behavior:auto!important}
 html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-html[data-motion="reduced"] .reveal{opacity:1!important;transform:none!important}
 /* Sin la cinta en marcha, las herramientas se recorren con el scroll horizontal. */
 html[data-motion="reduced"] .marquee{overflow-x:auto}
 
@@ -24,7 +23,7 @@ html[data-motion="reduced"] .marquee{overflow-x:auto}
 [data-reveal][data-revealed]{opacity:1;clip-path:none}
 html[data-motion="reduced"] [data-reveal],html.mv-failed [data-reveal]{opacity:1!important;clip-path:none!important;transform:none!important}
 /* Un texto que se parte en líneas necesita ser un bloque. */
-.hero__sub>[data-reveal]{display:block}
+.hero__sub>[data-reveal],h1>[data-reveal="lines"],p>[data-reveal="lines"]{display:block}
 
 /* Transición entre páginas (src/scripts/transitions.js): el velo es un círculo recortable que se abre desde el punto
    pulsado. El fundido por defecto de la transición de vista del navegador se apaga: el movimiento lo pone el velo. */

@@ -14,9 +14,6 @@ body[data-lang="es"] [lang="en"]{display:none!important}
 body[data-lang="en"] [lang="es"]{display:none!important}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
 .todo{background:var(--mv-coral-100);color:var(--mv-ink);outline:1.5px dashed var(--mv-coral);outline-offset:1px;border-radius:4px;padding:0 .25em;font-style:normal}
-.mvjs .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
-.reveal.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.mvjs .reveal{opacity:1;transform:none;transition:none}}
 
 /* header (María's header: fixed, transparent over the hero until scrolled) */
 :root{--hdr-h:64px}
@@ -319,10 +316,6 @@ main{padding-top:var(--hdr-h)}
 /* ---- hero: the original start of the page (wordmark + pattern that reveals under the cursor) ---- */
 .is-home main{padding-top:0}
 .section{position:relative}
-.reveal[data-delay="1"]{transition-delay:.08s}
-.reveal[data-delay="2"]{transition-delay:.16s}
-.reveal[data-delay="3"]{transition-delay:.24s}
-.reveal[data-delay="4"]{transition-delay:.32s}
 .hero{position:relative;padding:calc(var(--hdr-h,64px) + clamp(26px,5vh,44px)) 0 clamp(32px,5vh,52px);overflow:hidden}
 .hero__pattern{position:absolute;inset:0;z-index:0;background-image:url("/assets/patterns/pattern-principal-35.webp");background-size:360px auto;opacity:.4;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 78% 30%,#000 0%,transparent 62%);mask-image:radial-gradient(ellipse 75% 65% at 78% 30%,#000 0%,transparent 62%);pointer-events:none;animation:heroPatternIn 1.5s var(--ease-out) both;transition:transform .6s var(--ease-out);will-change:transform}
 @keyframes heroPatternIn{from{opacity:0;background-size:460px auto}to{opacity:.4;background-size:360px auto}}

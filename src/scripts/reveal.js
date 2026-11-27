@@ -126,6 +126,9 @@ export function initReveals(gsap, ScrollTrigger) {
     [...pendientes].forEach(terminado);
   };
   document.addEventListener("mv:motion", alCambiarModo);
+  // Un filtro cambia la altura de la página: lo que aún no ha entrado vuelve a medirse.
+  const alCambiarLaDisposicion = () => ScrollTrigger.refresh();
+  document.addEventListener("mv:layout", alCambiarLaDisposicion);
 
   raiz.classList.add("mv-ready");
 
@@ -134,5 +137,6 @@ export function initReveals(gsap, ScrollTrigger) {
     clearTimeout(temporizador);
     document.removeEventListener("mv:intro-reveal", alAcabarLaEntrada);
     document.removeEventListener("mv:motion", alCambiarModo);
+    document.removeEventListener("mv:layout", alCambiarLaDisposicion);
   };
 }

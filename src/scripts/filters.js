@@ -23,6 +23,8 @@ export function initFilters() {
     rejilla.classList.remove("is-filtering");
     void rejilla.offsetWidth; // reinicia la animación de entrada
     rejilla.classList.add("is-filtering");
+    // Cambia lo que se ve y por tanto dónde está cada tarjeta: las apariciones recalculan sus puntos de entrada.
+    document.dispatchEvent(new Event("mv:layout"));
     if (desplazar && window.scrollY > barra.offsetTop) window.scrollTo({ top: barra.offsetTop - 10, behavior: reducido() ? "auto" : "smooth" });
   };
 
