@@ -54,7 +54,10 @@ Se aplican a todo cambio en esta web. Marco: España y UE (LSSI-CE, RGPD y LOPDG
 ## Datos del negocio
 - Los datos legales viven en un solo archivo, `legal/negocio.json`. `scripts/generar-legal.mjs` genera de ahí `aviso-legal.html`, `privacidad.html` y `cookies.html`. Nunca se inventan datos.
 - Mientras quede un `[PENDIENTE: …]` en `legal/negocio.json`, la compilación de producción de Vercel falla a propósito (`VERCEL_ENV=production`). No se quita ese bloqueo para publicar.
-- Cada página enlaza al aviso legal, la privacidad y las cookies.
+- Cada página enlaza al aviso legal, la privacidad y las cookies; la comprobación de compilación falla si alguna página no los enlaza.
+- Las tres páginas legales toman su cabecera, pie, bloque de contacto y versiones de CSS/JS de `sobre-mi.html`. Si cambias esas partes (o `legal/negocio.json`), vuelve a ejecutar `node scripts/generar-legal.mjs`; si no, `node scripts/generar-legal.mjs --comprobar` falla.
+- Vercel publica `dist/`, que genera `scripts/construir.mjs` con una lista de lo que forma parte de la web (páginas, CSS, `site.js`, `fonts/`, `assets/`, `melendo-web/`). Las notas del proyecto (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `LICENCIAS.md`) y las carpetas de herramientas no se publican. Si añades una carpeta o un tipo de archivo nuevo a la web, añádelo a esa lista.
+- El repositorio es público: `LICENCIAS.md` no se sube a git mientras María no lo decida.
 
 ## Cookies, analítica y servicios externos
 - Antes de añadir cualquier script, widget, fuente o servicio externo (Google Fonts o Maps, YouTube, píxeles de Meta o Google, chats, formularios de terceros), comprobar en el navegador si instala cookies o guarda datos en el dispositivo. Si lo hace y no es técnicamente imprescindible: banner de consentimiento previo con «Aceptar» y «Rechazar» igual de fáciles, nada se carga antes de aceptar, y se actualizan las políticas de cookies y de privacidad (incluidos proveedor, país y transferencias).
