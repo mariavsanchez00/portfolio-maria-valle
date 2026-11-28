@@ -1,7 +1,8 @@
 // Comprobación a mano de que navegar no deja nada colgado. Se pega entera en la consola del navegador con la
 // vista previa abierta en la portada (`npm run build && npm run preview`, http://localhost:4321/) y se espera el informe.
 //
-// Hace diez veces el recorrido portada → (anillo de disciplinas) → Trabajo con filtro → ficha → portada, pulsando
+// Hace diez veces el recorrido portada → (anillo de disciplinas) → Trabajo con filtro → ficha → (siguiente caso) →
+// portada, pulsando
 // enlaces de verdad (con el círculo de transición), y comprueba que:
 //   - el número de disparadores de ScrollTrigger vuelve al de la portada recién cargada en cada regreso;
 //   - nunca hay más de un temporizador de la ventanita del anillo a la vez, y no queda ninguno al salir;
@@ -82,9 +83,19 @@
 
       // 3) De Trabajo a una ficha.
       document.querySelector(".grid .card:not([hidden])").click();
-      await hasta(() => document.querySelector("article.case"), "llegar a la ficha");
+      await hasta(() => document.querySelector("article.case, article.cs"), "llegar a la ficha");
       const enFicha = await estable();
       const logoFicha = document.querySelector(".hdr")?.classList.contains("is-logo-hidden");
+
+      // 3b) De un caso completo al siguiente («siguiente caso»): la escena anterior no deja disparadores.
+      let enSiguiente = null;
+      const siguiente = document.querySelector(".case-next");
+      if (siguiente) {
+        const destino = new URL(siguiente.href).pathname;
+        siguiente.click();
+        await hasta(() => location.pathname === destino && document.querySelector("article.cs"), "llegar al siguiente caso");
+        enSiguiente = await estable();
+      }
 
       // 4) De la ficha a la portada.
       document.querySelector(".hdr__logo")?.click();
@@ -97,6 +108,7 @@
         filtroOk: filtro === slug,
         temporizadoresTrasSalir,
         triggersFicha: enFicha,
+        triggersSiguiente: enSiguiente,
         triggersPortada: regreso,
         logoOcultoEnFicha: logoFicha,
         logoOcultoEnPortada: document.querySelector(".hdr")?.classList.contains("is-logo-hidden"),
@@ -121,6 +133,7 @@
     informe.vueltas.every(
       (v) =>
         v.triggersPortada === informe.triggersPortada &&
+        v.triggersSiguiente === informe.vueltas[0].triggersSiguiente &&
         v.temporizadoresEnElAnillo === 1 &&
         v.temporizadoresTrasSalir === 0 &&
         v.filtroOk &&

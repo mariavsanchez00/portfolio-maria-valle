@@ -24,6 +24,7 @@ import { initToolsMarquee } from "./tools-marquee.js";
 import { playIntro, shouldPlayIntro } from "./intro.js";
 import { dockLogo } from "./header-logo.js";
 import { initWorkGallery } from "./scenes/work-gallery.js";
+import { initCasePage } from "./scenes/case-page.js";
 import { initDisciplineRing } from "./scenes/discipline-ring.js";
 import { initAbout } from "./scenes/about.js";
 
@@ -54,6 +55,7 @@ mount(() => initLiveFrames());
 mount(() => initCarousels());
 mount(() => initToolsMarquee());
 mount(() => initWorkGallery(gsap, ScrollTrigger));
+mount(() => initCasePage(gsap, ScrollTrigger));
 mount(() => initDisciplineRing(gsap, ScrollTrigger));
 mount(() => initAbout(gsap, ScrollTrigger));
 
