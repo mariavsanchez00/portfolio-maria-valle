@@ -15,6 +15,10 @@ export const EXCEPCIONES = {
     /<span class="eyebrow[^"]*"[^>]*>(?:<span[^>]*>[^<]*<\/span>)+<\/span>/g,
     // Mini María, la mascota animada. Retirada de la interfaz (diseño aprobado, 5.2).
     /<div class="mascot[^"]*"[^>]*>[\s\S]*?<\/div>/g,
+    // Fichas del archivo (casos y recorrido, tarea 8): la miga pasa a «Trabajo / Más trabajo» y anterior/siguiente
+    // recorre solo el archivo (archive-pages.test.mjs lo comprueba).
+    /<nav class="crumbs"[\s\S]*?<\/nav>/g,
+    /<nav class="wrap pn"[\s\S]*?<\/nav>/g,
   ],
   // Solo existen en la web nueva (se quitan de dist/ antes de comparar).
   soloAhora: [
@@ -28,6 +32,9 @@ export const EXCEPCIONES = {
     /<mv-intro[\s\S]*?<\/mv-intro>/g,
     // Interruptor «Pausar movimiento» del pie (accesibilidad, WCAG 2.2.2).
     /<button class="motion-toggle"[^>]*>[\s\S]*?<\/button>/g,
+    // La miga y anterior/siguiente de las fichas del archivo (ver soloAntes).
+    /<nav class="crumbs"[\s\S]*?<\/nav>/g,
+    /<nav class="wrap pn"[\s\S]*?<\/nav>/g,
   ],
 };
 
