@@ -1,0 +1,25 @@
+---
+// «Más trabajo»: los casos del archivo en filas (nombre, disciplinas, año). Con ratón, archive-peek.js enseña una
+// miniatura vertical de la fila que se señala; la miniatura es decorativa porque la fila ya dice el nombre.
+import { archivo } from "../data/casos.js";
+
+const casos = archivo();
+---
+<section class="sec archive" id="mas-trabajo" data-tone="paper">
+  <div class="wrap">
+    <h2 class="archive__title" data-reveal="lines" lang="es">Más trabajo</h2>
+    <h2 class="archive__title" data-reveal="lines" lang="en">More work</h2>
+    <ul class="archive__list">
+      {casos.map((c) => (
+        <li>
+          <a class="archive__row" href={`${c.slug}.html`} data-reveal="fade">
+            <h3 class="archive__name">{c.nombre}</h3>
+            <span class="archive__disc"><span lang="es">{c.disciplinas.es}</span><span lang="en">{c.disciplinas.en}</span></span>
+            <span class="archive__year">{c.anio ?? ""}</span>
+            <img class="archive__peek" src={c.portada.src} alt="" loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

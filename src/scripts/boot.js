@@ -15,7 +15,6 @@ import { initCursor } from "./cursor.js";
 import { initMotionToggle } from "./motion-toggle.js";
 import { initTone } from "./tone.js";
 import { initReveals } from "./reveal.js";
-import { initFilters } from "./filters.js";
 import { initVideos } from "./videos.js";
 import { initFitFigures } from "./fit-figures.js";
 import { initLiveFrames } from "./live-frames.js";
@@ -26,6 +25,7 @@ import { dockLogo } from "./header-logo.js";
 import { initWorkGallery } from "./scenes/work-gallery.js";
 import { initCasePage } from "./scenes/case-page.js";
 import { initBrandChain } from "./scenes/brand-chain.js";
+import { initArchivePeek } from "./scenes/archive-peek.js";
 import { initAbout } from "./scenes/about.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -48,7 +48,7 @@ initCursor();
 mount(() => initMotionToggle());
 mount(() => initTone(gsap, ScrollTrigger));
 mount(() => initReveals(gsap, ScrollTrigger)); // antes de la entrada: así oye su aviso
-mount(() => initFilters());
+mount(() => initArchivePeek());
 mount(() => initVideos());
 mount(() => initFitFigures());
 mount(() => initLiveFrames());

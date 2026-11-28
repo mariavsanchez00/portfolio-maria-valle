@@ -214,11 +214,11 @@ test("cada ficha: título con máscara o destapado, medios que se destapan, cifr
   assert.ok(fichasConCifras >= 5, `solo ${fichasConCifras} fichas con cifras que cuentan`);
 });
 
-test("Trabajo: título con máscara, y las 16 tarjetas entran escalonadas sin la aparición antigua", () => {
+test("Trabajo: título con máscara, y las 6 tarjetas y las 8 filas del archivo entran sin la aparición antigua", () => {
   const html = leerDist("trabajo");
   assert.equal((html.match(/<h1[^>]*data-reveal="lines"/g) ?? []).length, 2);
-  const tarjetas = [...html.matchAll(/<a[^>]*class="card[\s"][^>]*>/g)].map((m) => m[0]);
-  assert.equal(tarjetas.length, 16);
+  const tarjetas = [...html.matchAll(/<a[^>]*class="(?:card[\s"]|archive__row")[^>]*>/g)].map((m) => m[0]);
+  assert.equal(tarjetas.length, 14);
   for (const t of tarjetas) assert.match(t, /data-reveal="fade"/);
 });
 

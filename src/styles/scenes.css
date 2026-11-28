@@ -86,3 +86,16 @@
 .work--v .work__track{--card-w:min(70vw,340px)}
 .work--v.is-pinned .work__track{--card-w:min(30vw,calc(56vh * .75))}
 .grid--v{align-items:start}
+
+/* ---- Más trabajo (src/components/ArchiveList.astro y src/scripts/scenes/archive-peek.js) ---- */
+.archive__title{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,4.2vw,56px);line-height:1;letter-spacing:-.025em;color:var(--fg);margin:0 0 clamp(20px,3vh,32px)}
+.archive__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.archive__row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 88px;gap:16px;align-items:baseline;padding:clamp(14px,2.2vh,20px) 0;min-height:24px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}
+.archive__name{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2.2vw,28px);line-height:1.1;letter-spacing:-.02em;margin:0;color:inherit;transition:transform var(--dur-base) var(--ease-out)}
+.archive__disc,.archive__year{font-size:15px;color:var(--muted)}
+.archive__year{text-align:right;font-variant-numeric:tabular-nums}
+.archive__row:hover .archive__name,.archive__row:focus-visible .archive__name{transform:translateX(8px)}
+.archive__peek{display:none}
+.archive__list.has-peek .archive__peek{display:block;position:fixed;left:auto;right:clamp(120px,16vw,280px);top:0;z-index:30;width:clamp(150px,13vw,210px);aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-md);box-shadow:var(--shadow-lg);pointer-events:none;opacity:0;transform:translateY(var(--py,0)) scale(.94);transition:opacity .3s var(--ease-in-out),transform .45s var(--ease-out)}
+.archive__list.has-peek .archive__row.is-peek .archive__peek{opacity:1;transform:translateY(var(--py,0)) scale(1)}
+@media (max-width:620px){.archive__row{grid-template-columns:1fr auto}.archive__disc{grid-row:2;grid-column:1/-1}}

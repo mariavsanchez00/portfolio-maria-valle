@@ -3,8 +3,9 @@ import Base from "../layouts/Base.astro";
 import contenido from "../content/pages/index.html?raw";
 import FeaturedCards from "../components/FeaturedCards.astro";
 import BrandChain from "../components/BrandChain.astro";
+import ArchiveList from "../components/ArchiveList.astro";
 import { partirPorSlots } from "../lib/slots.js";
-const { antes, slots } = partirPorSlots(contenido, ["destacados", "cadena"]);
+const { antes, slots } = partirPorSlots(contenido, ["destacados", "cadena", "archivo"]);
 const meta = {
   "title": "María Valle — Diseñadora de marca y digital · Portfolio",
   "description": "Portfolio de María Valle, diseñadora de marca y digital: identidades, webs, campañas, redes y print. Trabajo en remoto.",
@@ -20,4 +21,6 @@ const meta = {
   <Fragment set:html={slots.destacados} />
   <BrandChain />
   <Fragment set:html={slots.cadena} />
+  <ArchiveList />
+  <Fragment set:html={slots.archivo} />
 </Base>

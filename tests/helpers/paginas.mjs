@@ -11,7 +11,7 @@ export const legado = [
 /** Fichas que se unieron a otra: ya no existen y redirigen (vercel.json). */
 export const fusionadas = ["blink-web", "marca-en-papel", "redes-consultora-inmobiliaria"];
 /** Páginas rediseñadas: ya no se comparan con la web anterior (las prueban sus propios tests). */
-export const rediseñadas = ["index", "kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"];
+export const rediseñadas = ["index", "trabajo", "kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"];
 /** Las fichas publicadas ahora. */
 export const fichas = [...legado.filter((f) => !fusionadas.includes(f)), "consultora-inmobiliaria"];
 export const paginas = ["index", "trabajo", "sobre-mi", ...fichas];

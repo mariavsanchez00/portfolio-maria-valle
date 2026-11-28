@@ -38,7 +38,7 @@ test("las páginas ya no llevan scripts en línea en su contenido: todo vive en 
     const main = leerDist(p).match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
     assert.doesNotMatch(main, /<script/, `${p}: script en línea dentro del <main>`);
   }
-  for (const f of ["lang", "filters", "videos", "fit-figures", "carousels", "tools-marquee", "live-frames", "header", "lifecycle", "transitions"]) {
+  for (const f of ["lang", "videos", "fit-figures", "carousels", "tools-marquee", "live-frames", "header", "lifecycle", "transitions"]) {
     assert.ok(existsSync(join(raiz, "src", "scripts", `${f}.js`)), `falta src/scripts/${f}.js`);
   }
 });
