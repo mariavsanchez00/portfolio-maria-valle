@@ -1,0 +1,39 @@
+---
+// Los seis casos completos en tarjetas verticales.
+// variante «galeria»: la sección «Marcas, de principio a fin» de la portada (galería horizontal de work-gallery.js).
+// variante «rejilla»: la rejilla de Trabajo.
+import CaseCard from "./CaseCard.astro";
+import { destacados } from "../data/casos.js";
+
+interface Props {
+  variante: "galeria" | "rejilla";
+}
+const { variante } = Astro.props;
+const casos = destacados().map((caso, i) => ({ caso, n: String(i + 1).padStart(2, "0") }));
+const total = String(casos.length).padStart(2, "0");
+---
+{variante === "galeria" ? (
+  <section class="sec work work--v" id="trabajo-destacado">
+    <div class="work__pin">
+      <div class="wrap">
+        <div class="sec__head">
+          <div>
+            <h2 class="sec__title" data-reveal="lines" lang="es">Marcas, de principio a fin</h2>
+            <h2 class="sec__title" data-reveal="lines" lang="en">Brands, start to finish</h2>
+          </div>
+          <a class="link-more" href="trabajo.html"><span lang="es">Ver todo el trabajo</span><span lang="en">See all work</span> →</a>
+        </div>
+      </div>
+      <div class="work__viewport">
+        <div class="work__track">
+          {casos.map(({ caso, n }) => <CaseCard caso={caso} n={n} nivel={3} />)}
+        </div>
+      </div>
+      <div class="wrap work__meter" aria-hidden="true"><span class="work__count"><span class="work__now">01</span> / {total}</span><span class="work__bar"><span class="work__fill"></span></span></div>
+    </div>
+  </section>
+) : (
+  <div class="grid grid--3 grid--v">
+    {casos.map(({ caso, n }) => <CaseCard caso={caso} n={n} nivel={2} reveal />)}
+  </div>
+)}

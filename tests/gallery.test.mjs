@@ -30,7 +30,7 @@ test("galleryIndex: de 1 a n según el progreso", () => {
   assert.equal(galleryIndex(0.5, 1), 1);
 });
 
-const CASOS = ["kroma-living", "yugo-la-cartuja", "la-nucia-one", "melendo", "arraygo", "consultora-inmobiliaria"];
+const CASOS = ["kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"];
 
 test("la portada lleva los 6 casos destacados, en su orden de siempre, dentro de la galería", () => {
   const html = leerDist("index");

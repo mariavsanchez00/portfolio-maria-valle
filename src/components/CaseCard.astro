@@ -1,0 +1,32 @@
+---
+// Tarjeta vertical (3:4) de un caso completo: fondo de la marca, portada, logo, número, nombre y disciplinas.
+// Al pasar el ratón cambia a `portadaHover` si existe (case.css / scenes.css).
+import { colorTexto } from "../data/casos.js";
+
+interface Props {
+  caso: any;
+  n: string;
+  nivel: 2 | 3;
+  reveal?: boolean;
+}
+const { caso, n, nivel, reveal = false } = Astro.props;
+const Titulo = `h${nivel}`;
+const texto = colorTexto(caso.colores.fondo);
+const nombre = typeof caso.nombre === "string" ? { es: caso.nombre, en: caso.nombre } : caso.nombre;
+const invertirLogo = caso.logo && !caso.logo.claro && texto === "#FAF8F3";
+---
+<a data-lens="card" class="card card--v" href={`${caso.slug}.html`} style={`--c-bg:${caso.colores.fondo};--c-fg:${texto}`} data-reveal={reveal ? "fade" : undefined}>
+  <div class="card__media">
+    <figure class="m">
+      <img src={caso.portada.src} alt={caso.portada.alt.es} data-alt-es={caso.portada.alt.es} data-alt-en={caso.portada.alt.en} loading="lazy" style={`object-position:${caso.portada.posicion}`} />
+      {caso.portadaHover && <img class="card__alt" src={caso.portadaHover.src} alt="" loading="lazy" />}
+    </figure>
+    {caso.logo && <img class={`card__logo${invertirLogo ? " is-invert" : ""}`} src={caso.logo.src} alt="" loading="lazy" />}
+    <span class="card__num">{n}</span>
+  </div>
+  <div class="card__body">
+    <Titulo class="card__name">{nombre.es === nombre.en ? nombre.es : <Fragment><span lang="es">{nombre.es}</span><span lang="en">{nombre.en}</span></Fragment>}</Titulo>
+    <span class="card__arrow" aria-hidden="true">→</span>
+  </div>
+  <p class="card__meta"><span><span lang="es">{caso.disciplinas.es}</span><span lang="en">{caso.disciplinas.en}</span></span>{caso.anio && <span>{caso.anio}</span>}</p>
+</a>

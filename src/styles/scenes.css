@@ -79,3 +79,20 @@
 .about__title.is-lit-ready .lit-word{color:var(--muted-text);transition:color .3s var(--ease-in-out)}
 .about__title.is-lit-ready .lit-word.is-lit{color:var(--fg)}
 .about__title.is-lit-ready em .lit-word,.about__title.is-lit-ready em .lit-word.is-lit{color:var(--muted-text)}
+
+/* ---- Tarjetas verticales de los casos completos (src/components/CaseCard.astro) ----
+   Fondo del color de la marca, portada 3:4, logo arriba a la izquierda y número arriba a la derecha. Con ratón,
+   la portada cambia a una segunda pieza (.card__alt) con un fundido. */
+.card--v .card__media{aspect-ratio:3/4;background:var(--c-bg)}
+.card--v .card__media .m img{width:100%;height:100%;object-fit:cover}
+.card--v .card__alt{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease-in-out)}
+@media (hover:hover){.card--v:hover .card__alt,.card--v:focus-visible .card__alt{opacity:1}}
+.card--v .card__logo{position:absolute;left:16px;top:16px;z-index:2;height:28px;width:auto;max-width:45%;object-fit:contain;filter:drop-shadow(0 1px 10px rgba(0,0,0,.35))}
+.card--v .card__logo.is-invert{filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0,0,0,.35))}
+.card--v .card__num{left:auto;right:14px}
+.card--v .card__name,.card--v .card__arrow{color:var(--fg)}
+.card--v .card__meta{color:var(--muted)}
+.card--v .card__meta span+span::before{color:var(--muted)}
+.work--v .work__track{--card-w:min(70vw,340px)}
+.work--v.is-pinned .work__track{--card-w:min(30vw,calc(56vh * .75))}
+.grid--v{align-items:start}
