@@ -1,12 +1,17 @@
 ---
 name: María Valle — Portfolio
-description: Portfolio bilingüe de una diseñadora de marca y digital: papel cálido, titulares en Syne y píldoras suaves, con la historia delante de la forma.
+description: Portfolio bilingüe de una diseñadora de marca y digital: la web alterna papel e índigo con un fundido ligado al scroll, titulares en Syne, esquinas de 4 px y un movimiento sobrio (anillo, lente y galería horizontal) que siempre se puede pausar.
 colors:
   indigo-ink: "#29204F"
+  indigo-700: "#3A2F6E"
+  indigo-500: "#5A4FA0"
   lavender: "#7775B5"
   lavender-300: "#A8A6D2"
   lavender-100: "#DCDBEC"
   lilac-tint: "#EEEDF6"
+  muted-text: "#645FA0"
+  muted-text-on-ink: "#B7B5DD"
+  tone-ink-muted: "#B5B3D6"
   coral: "#F1997B"
   coral-100: "#FBE3D8"
   sand: "#D4D2C7"
@@ -46,13 +51,13 @@ typography:
     fontSize: "12px"
     fontWeight: 600
     lineHeight: 1
-    letterSpacing: "0.18em"
+    letterSpacing: "0.04em"
 rounded:
-  sm: "6px"
-  md: "12px"
-  lg: "20px"
-  xl: "32px"
-  pill: "999px"
+  sm: "3px"
+  md: "4px"
+  lg: "4px"
+  xl: "4px"
+  circle: "50%"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -64,32 +69,32 @@ components:
   button-solid:
     backgroundColor: "{colors.indigo-ink}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.md}"
     padding: "15px 26px"
   button-solid-hover:
-    backgroundColor: "{colors.lavender}"
+    backgroundColor: "{colors.indigo-700}"
     textColor: "#FFFFFF"
   button-line:
     backgroundColor: "#FFFFFF"
     textColor: "{colors.indigo-ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.md}"
     padding: "15px 26px"
   button-coral:
     backgroundColor: "{colors.coral}"
     textColor: "{colors.ink-night}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.md}"
     padding: "15px 26px"
   chip:
     backgroundColor: "#FFFFFF"
     textColor: "{colors.indigo-ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.md}"
     padding: "11px 16px"
   chip-active:
     backgroundColor: "{colors.indigo-ink}"
     textColor: "{colors.paper}"
   result-tile:
-    backgroundColor: "{colors.lilac-tint}"
-    textColor: "{colors.ink-night}"
+    backgroundColor: "transparent"
+    textColor: "{colors.indigo-ink}"
     rounded: "{rounded.lg}"
     padding: "32px"
 ---
@@ -98,17 +103,18 @@ components:
 
 ## Overview
 
-**Creative North Star: "El cuaderno de una periodista que diseña"**
+**Creative North Star: "El cuaderno de una periodista que diseña, con luz de escenario"**
 
-La web se lee como las páginas de un cuaderno bien llevado: primero la historia, luego la forma. Papel cálido de fondo, titulares grandes en Syne con el interlineado casi pegado, texto corrido en DM Sans y mucho aire entre bloques. Cada caso sigue el mismo orden (qué es, qué hice, qué resultó) para que se pueda escanear en un minuto y leer a fondo si interesa.
+La web se lee como un cuaderno bien llevado: primero la historia, luego la forma. Sobre ese papel cálido se añade una sola idea de dirección: la página **alterna dos tonos, papel e índigo**, y cambia de uno a otro con un fundido ligado al scroll, no con un corte. El papel es para leer y ver casos; el índigo, para los momentos de impacto (la entrada, la rueda de disciplinas, el contacto). Todo lo demás es sobrio por función: color plano, hairlines de 1 px, esquinas de 4 px y movimiento con intención.
 
-El tono visual es **editorial y cuidado**, con un toque de juego medido: Mini María (la mascota) y el patrón de letras son los únicos elementos lúdicos. El resto es sobrio por función: color plano, hairlines de 1 px y una sola mano de coral como acento. Los colores de cada caso (los de la marca del cliente) entran solo dentro de sus propias fichas; la web no los toma prestados.
+El movimiento es parte del diseño, pero nunca obligatorio: la web se lee completa sin JavaScript, con el sistema en «reducir movimiento» o con el interruptor «Pausar movimiento» del pie. Los colores de cada caso (los de la marca del cliente) entran solo dentro de sus propias fichas; la web no los toma prestados.
 
 **Key Characteristics:**
-- Papel crudo (`#FAF8F3`) como lienzo; nunca blanco puro de fondo de página.
-- Titulares en Syne 600 con tracking negativo; texto en DM Sans 16 px.
-- Píldoras y radios generosos (20–32 px); hairlines de 1 px, nunca bordes pesados.
+- Dos tonos con fundido: papel (`#FAF8F3`) e índigo (`#29204F`); nunca blanco puro de fondo de página.
+- Titulares en Syne 600 con tracking negativo; texto en 16 px. Sin etiquetas pequeñas sobre los titulares (nada de «eyebrows»).
+- Una sola geometría: esquinas de 4 px como máximo y hairlines de 1 px. Los círculos solo son círculos (puntos, lente, anillo).
 - Coral como único acento cálido; lavanda para estados y secundarios.
+- Escenas con una forma de moverse cada una: galería horizontal anclada, anillo de disciplinas con ventanita, cifras que cuentan y transición circular entre páginas.
 - Cifras de resultado grandes, en una sola fila, siempre con su etiqueta.
 - Bilingüe: cada bloque de texto existe en ES y EN con la misma jerarquía.
 
@@ -117,111 +123,145 @@ El tono visual es **editorial y cuidado**, con un toque de juego medido: Mini Ma
 Paleta Principal (morados) como base y Naranja (coral y arena) como acento cálido, ambas del sistema «María Valle Design System». Los neutros son cálidos y teñidos de violeta, nunca grises fríos.
 
 ### Primary
-- **Tinta índigo** (`#29204F`): texto principal, titulares, botones sólidos, chip activo y fondo de las bandas oscuras. Es el color de la voz.
+- **Tinta índigo** (`#29204F`): texto principal sobre papel, titulares, botones sólidos, chip activo y fondo del tono índigo. Es el color de la voz.
+- **Índigo 700** (`#3A2F6E`) e **índigo 500** (`#5A4FA0`): hover de botones sólidos y de enlaces.
 
 ### Secondary
-- **Lavanda** (`#7775B5`): estados hover, eyebrows y detalles de marca. Con `#A8A6D2`, `#DCDBEC` y `#EEEDF6` forma la rampa de lavados para fondos de bloque.
+- **Lavanda** (`#7775B5`): subrayado de enlaces, estados de foco y detalles de marca; no se usa para texto pequeño. Con `#A8A6D2`, `#DCDBEC` y `#EEEDF6` forma la rampa de lavados.
+- **Lavanda de texto** (`#645FA0` sobre papel, `#B7B5DD` sobre índigo): texto secundario pequeño que llega a 4,5:1.
 
 ### Tertiary
-- **Coral** (`#F1997B`): subrayado de los enlaces, selección de texto, puntito de las líneas de resultado y botón destacado del bloque de contacto. `#FBE3D8` para lavados cálidos.
+- **Coral** (`#F1997B`): subrayado de los enlaces, selección de texto, puntos activos y el botón destacado del contacto. `#FBE3D8` para lavados cálidos.
 
 ### Neutral
-- **Papel** (`#FAF8F3`): fondo de página.
+- **Papel** (`#FAF8F3`): fondo del tono papel.
 - **Niebla** (`#F2EFEA`): fondos hundidos y huecos de imagen.
 - **Arena** (`#D4D2C7`): neutro cálido que acompaña al coral.
 - **Tinta noche** (`#1A1535`): texto de lectura larga sobre papel.
-- **Violeta sombra** (`#4A4358`) y **Piedra** (`#B6B1A6`): texto secundario y terciario.
+- **Violeta sombra** (`#4A4358`) y **Piedra** (`#B6B1A6`): texto secundario y terciario sobre papel; sobre índigo, `#B5B3D6`.
 - **Bordes** (`#E6E2DA` suave, `#CFCABE` por defecto): hairlines de 1 px.
+
+### Tone system
+`src/scripts/tone.js` define dos tonos y los mezcla canal a canal:
+
+| Tono | Fondo | Texto | Secundario | Acento |
+| --- | --- | --- | --- | --- |
+| **papel** | `#FAF8F3` | `#29204F` | `#4A4358` | `#F1997B` |
+| **ink** (índigo) | `#29204F` | `#FAF8F3` | `#B5B3D6` | `#F1997B` |
+
+Cada sección declara `data-tone="paper|ink"`. El cambio ocupa el 25 % de la altura de la pantalla, centrado en el límite entre secciones. El texto cruza más deprisa que el fondo (curva suave entre 0,4 y 0,6) para que no se pierda en el punto medio. Las variables (`--bg`, `--fg`, `--muted`, `--accent`, `--line`, `--tone-t`) viven en `:root` y en la capa fija `#tone-bg`. Sin script, la página se queda en papel.
 
 ### Named Rules
 **The One Warm Accent Rule.** El coral aparece en pequeñas dosis (subrayados, puntos, un botón por pantalla). Si un bloque necesita dos acentos cálidos, sobra uno.
-**The Case Palette Rule.** Cada ficha puede definir su propia paleta (`--so-*`, `--b-*`, `--accent-soft`) para reflejar la marca del caso; esos colores no salen de su ficha ni sustituyen a los de María en cabecera, pie o contacto.
+**The Case Palette Rule.** Cada ficha puede definir su propia paleta (`--so-*`, `--b-*`, `--accent-soft`) para reflejar la marca del caso; esos colores no salen de su ficha ni sustituyen a los de María en cabecera, pie o contacto. El texto de acento de una ficha se mezcla con la tinta del caso (`color-mix` 45/55) para llegar a 4,5:1.
+**The Readable Muted Rule.** El texto secundario pequeño usa `--muted-text` (`#645FA0`) o `--muted-text-on-ink`; el lavanda de marca queda para titulares grandes y líneas.
 
 ## Typography
 
-**Display Font:** Syne (variable, 400–800, alojada en `fonts/`) con *DM Serif Display* y *Georgia* de reserva.
-**Body Font:** DM Sans con *Inter* y la fuente del sistema de reserva (hoy cargada desde Google Fonts; ver nota en Do's and Don'ts).
-**Label/Mono Font:** DM Sans en versalitas espaciadas; JetBrains Mono solo para código.
+**Display Font:** Syne (variable, 400–800, alojada en `public/fonts/`) con *DM Serif Display* y *Georgia* de reserva.
+**Body Font:** DM Sans está declarada con *Inter* y la fuente del sistema de reserva, pero no hay archivo de DM Sans: hoy el texto se ve con Inter o la fuente del sistema. Decidir si se aloja o se cambia la declaración está pendiente (ver `LICENCIAS.md`); no se carga nunca desde Google.
+**Case fonts:** Outfit, Montserrat y MuseoModerno, alojadas en `public/fonts/` (`src/styles/brand-fonts.css`), solo para las muestras de tipografía de las fichas de Kroma, La Nucía y Melendo.
 
-**Character:** Syne aporta geometría y carácter en los titulares; DM Sans, calma y legibilidad. La jerarquía se consigue con tamaño y espacio, no apilando pesos.
+**Character:** Syne aporta geometría y carácter en los titulares; el cuerpo, calma y legibilidad. La jerarquía se consigue con tamaño y espacio, no apilando pesos.
 
 ### Hierarchy
-- **Display** (600, `clamp(44px, 7.4vw, 116px)`, 0.94): título de cada caso y wordmark de la portada.
+- **Display** (600, `clamp(44px, 7.4vw, 116px)`, 0.94): título de cada caso y titular de la portada.
 - **Headline** (600, `clamp(32px, 4.2vw, 56px)`, 1): títulos de sección.
 - **Title** (600, `clamp(21px, 2vw, 27px)`, 1.1): nombre de cada tarjeta de proyecto.
 - **Body** (400, 16 px, 1.55): texto corrido; entradillas de 18 a 24 px con medida máxima de 44 a 58 caracteres.
-- **Label** (600, 12 px, 0.18em, mayúsculas): eyebrows («por disciplina»), etiquetas de ficha y números de bloque.
+- **Label** (600, 12–14 px): etiquetas de ficha, contadores y números de bloque, sin mayúsculas forzadas ni sobre titulares.
 
 ### Named Rules
 **The Tight Display Rule.** Los titulares de Syne llevan tracking negativo (-0.015em a -0.035em) y interlineado menor de 1,1; el cuerpo de texto nunca baja de 1,5.
 
 ## Layout
 
-Contenedor centrado de 1280 px con márgenes laterales fluidos (`clamp(20px, 4vw, 48px)`). Las fichas usan bloques de dos columnas (etiqueta 4/12 y contenido 8/12) que pasan a una columna por debajo de 820 px; la galería es una rejilla de 12 columnas con huecos de `clamp(12px, 1.6vw, 20px)`. Las tarjetas de proyecto van en 3 columnas, 2 por debajo de 980 px y 1 por debajo de 620 px. Separación vertical generosa entre secciones (`clamp(56px, 9vh, 110px)`), con escala base de 4 px. La cabecera es fija y translúcida (64 px, 104 px en móvil) y el logo se oculta mientras se ve el wordmark de la portada.
+Contenedor centrado de 1280 px con márgenes laterales fluidos (`clamp(20px, 4vw, 48px)`). Las fichas usan bloques de dos columnas (etiqueta 4/12 y contenido 8/12) que pasan a una columna por debajo de 820 px; la galería es una rejilla de 12 columnas. Las tarjetas de proyecto van en 3 columnas, 2 por debajo de 980 px y 1 por debajo de 620 px. Separación vertical generosa entre secciones (`clamp(56px, 9vh, 110px)`), con escala base de 4 px. La cabecera es fija; al hacer scroll toma el tono vigente con un 90 % de opacidad y el logo se oculta mientras se ve el titular de la portada.
+
+### Escenas de la portada
+Cada escena funciona sin JavaScript (lista de enlaces, fila con scroll horizontal y snap) y el script solo la mejora, solo con puntero fino, pantalla ancha y movimiento completo:
+- **Entrada:** un anillo que se cierra, el logo que se acopla a la cabecera y el titular que sube por líneas (`src/scripts/intro.js`). Solo en la primera carga del documento.
+- **Trabajo seleccionado:** galería horizontal anclada; las tarjetas pasan de lado a lado mientras se hace scroll, con un contador y una barra de avance (`scenes/work-gallery.js`).
+- **Por disciplina:** anillo giratorio sobre fondo índigo, con una ventanita que muestra un caso de la disciplina activa (`scenes/discipline-ring.js`).
+- **Sobre mí:** palabras que se encienden con el scroll (`scenes/about.js`).
 
 ## Elevation & Depth
 
-Casi plana. La profundidad se transmite con capas tonales (papel, niebla, lavados de lavanda) y hairlines; la sombra solo responde a estado o flota por encima del contenido, siempre teñida de violeta.
+Casi plana. La profundidad se transmite con el cambio de tono (papel, índigo), capas tonales (niebla, lavados de lavanda) y hairlines; la sombra solo responde a estado o flota por encima del contenido, siempre teñida de violeta.
 
 ### Shadow Vocabulary
 - **Apenas** (`0 1px 2px rgba(41,32,79,.06)`): cabecera al hacer scroll y selector de idioma.
 - **Reposo** (`0 2px 6px rgba(41,32,79,.08)`): tarjetas en reposo.
 - **Flotante** (`0 8px 24px rgba(41,32,79,.10)`): paneles y teléfonos de mockup.
-- **Brillo coral** (`0 12px 32px rgba(241,153,123,.35)`): reservada al botón coral del contacto.
+- **Ventanita** (`0 22px 56px rgba(0,0,0,.4)`): la ventanita del anillo sobre el fondo índigo.
 
 ### Named Rules
-**The Tinted Shadow Rule.** Ninguna sombra es gris neutro: siempre `rgba(41, 32, 79, …)` o coral.
+**The Tinted Shadow Rule.** Ninguna sombra sobre papel es gris neutro: siempre `rgba(41, 32, 79, …)`. Sobre índigo, la sombra negra de la ventanita es la única excepción.
 
 ## Shapes
 
-Lenguaje de formas blando: píldoras para botones, chips y selector de idioma; 20 px para tarjetas, fichas y cifras de resultado; 32 px para portadas, vídeos y bandas grandes; 12 px para campos. Bordes de 1 px (`#E6E2DA`); el borde de 1,5 px solo en botones de contorno. Las imágenes de proyecto se recortan con esos mismos radios.
+Una sola geometría: esquinas de **4 px** en botones, chips, tarjetas, fichas, cifras, vídeos y selector de idioma (`--r-md`, `--r-lg`, `--r-xl` y `--r-pill` valen 4 px; `--r-sm`, 3 px). Los círculos (50 %) se reservan a puntos, la lente del cursor y el anillo de disciplinas. Bordes de 1 px (`#E6E2DA` suave, `#CFCABE` por defecto); el de 1,5 px solo en botones de contorno. Las imágenes de proyecto se recortan con esos mismos radios.
+
+## Motion
+
+Los tokens viven en `src/scripts/motion.js` y, para CSS, en `colors_and_type.css`.
+
+- **Curvas:** de entrada `cubic-bezier(.22,1,.36,1)` (`mvEnter`: llegan y se posan) y de estado `cubic-bezier(.65,0,.35,1)` (`mvState`: pasan de un estado a otro). Muelle `cubic-bezier(.34,1.56,.64,1)` solo para las flechas de los botones.
+- **Duraciones:** entradas de 0,8 s, estados de 0,3 s, escalonado de 60 ms; transiciones de estado en CSS de 140, 240 y 420 ms.
+- **Sistema de apariciones (`data-reveal`):** `lines` (texto con máscara que sube), `clip` (imagen o vídeo que se destapa), `count` (cifras que cuentan respetando miles y decimales de cada idioma) y `fade` (bloques sueltos). Con movimiento reducido o si el script falla, todo es visible.
+- **Lente (cursor):** círculo de 22 px con `mix-blend-mode: difference` que pasa a 46 px sobre enlaces y botones y a 96 px sobre las tarjetas de caso. Solo con puntero fino y movimiento completo; el cursor del sistema se oculta salvo en campos de texto y vídeos con controles.
+- **Transición entre páginas:** un velo índigo circular que se abre desde el punto pulsado; la cabecera, la lente y el fondo de tono persisten entre páginas (`ClientRouter` de Astro).
+- **Pausa del movimiento:** `<html data-motion="reduced">` se activa si el sistema pide reducir el movimiento o si la visitante pulsa «Pausar movimiento» en el pie (se guarda en `localStorage["mv-motion"]`). La preferencia del sistema nunca se anula. En ese modo no hay animaciones ni transiciones, el scroll es nativo y todo el contenido se ve; el cambio de tono pasa a un fundido corto.
 
 ## Components
 
 ### Buttons
-- **Shape:** píldora (999 px), 15/26 px de relleno, texto DM Sans 600 de 15 px.
-- **Primary (`btn--solid`):** índigo con texto papel; hover en lavanda con texto blanco.
+- **Shape:** esquinas de 4 px, 15/26 px de relleno, texto 600 de 15 px.
+- **Primary (`btn--solid`):** índigo con texto papel; hover en índigo 700 con texto blanco.
 - **Line (`btn--line`):** fondo blanco, borde 1,5 px `#CFCABE`; hover pasa el borde a índigo.
-- **Coral (`btn--coral`):** coral con texto tinta noche y brillo coral; hover a papel. Solo en el contacto.
+- **Coral (`btn--coral`):** coral con texto tinta noche; hover a papel. Solo en el contacto.
+- **Ghost (`btn--ghost`):** borde y texto papel sobre fondos índigo.
 - **Press:** `scale(.97)`. La flecha avanza 3 px con curva de muelle.
 
 ### Chips (filtros)
-- **Style:** píldora blanca con borde `#CFCABE`, 14 px 600; el contador va en 12 px.
-- **State:** activo en índigo con texto papel; el filtro se anuncia con `aria-pressed`.
+- **Style:** fondo blanco con borde `#CFCABE`, esquinas de 4 px, 14 px 600; el contador va en 12 px.
+- **State:** activo en índigo con texto papel; el filtro se anuncia con `aria-pressed` y vive en el `#ancla` de la dirección.
 
 ### Cards (proyectos)
-- **Corner Style:** 20 px sobre una imagen 4:3; el zoom de la imagen (1.035) es lento (1 s).
+- **Corner Style:** 4 px sobre una imagen 4:3; el zoom de la imagen es lento (1 s). En la galería de la portada, las tarjetas miden `min(38vw, 56vh)` cuando está anclada.
 - **Body:** nombre en Syne 600, flecha que se desplaza 5 px, meta en gris y una línea de resultado con puntito coral.
 - **Border / Shadow:** sin borde; sin sombra en reposo.
 
 ### Result tiles (cifras)
-- **Style:** lavado del color de la ficha, 20 px, cifra en Syne que se ajusta al ancho para no partirse, etiqueta de 15 px debajo.
+- **Style:** borde de 1 px, 4 px de esquina y sin relleno; cifra en Syne que se ajusta al ancho del contenedor para no partirse, etiqueta de 15 px debajo. Las cifras cuentan al entrar en pantalla.
 
 ### Navigation
-- Enlaces DM Sans 600 de 15 px con subrayado coral que crece en hover; el CV es una píldora índigo. Selector ES/EN en píldora translúcida. En móvil la navegación pasa a una segunda fila.
+- Enlaces de 15 px 600 con subrayado coral que crece en hover; el CV es un botón del tono vigente (`--fg` sobre `--bg`). Selector ES/EN con las mismas esquinas de 4 px. En móvil la navegación pasa a una segunda fila.
 
 ### Language switch and videos
-- El texto cambia con `body[data-lang]`; los vídeos de presentación (16:9, 20–32 px, fondo del color del caso) se reproducen solo al entrar en pantalla y respetan `prefers-reduced-motion`.
+- El texto cambia con `body[data-lang]`; los vídeos de presentación (16:9, 4 px, fondo del color del caso) se reproducen solo al entrar en pantalla y, con movimiento reducido, muestran póster y controles.
 
-### Mini María (mascota)
-- Flota despacio y parpadea; es la única animación lúdica. Nunca menor de 48 px.
-
-> **Dirección declarada pendiente.** María ha descrito los componentes como «sobrios y precisos». La web actual usa píldoras y radios generosos, que son los del sistema «María Valle Design System». No se ha rediseñado nada: cualquier cambio de forma pasa por una decisión expresa.
+### Pausar movimiento
+- Botón de 13 px en el pie (`aria-pressed`) que activa y desactiva el modo reducido. Siempre alcanzable por teclado.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** mantener el papel `#FAF8F3` como fondo de página y reservar el blanco para superficies de tarjeta.
-- **Do** usar Syne 600 con tracking negativo en titulares y DM Sans en el resto.
+- **Do** alternar papel e índigo con el fundido ligado al scroll, nunca con un corte.
+- **Do** usar Syne 600 con tracking negativo en titulares y reservar el blanco para superficies de tarjeta y botones de contorno.
 - **Do** dar a cada ficha la misma estructura: título, línea de resumen, ficha técnica, bloques numerados y resultado.
 - **Do** mantener las cifras de resultado en una sola fila y con etiqueta.
-- **Do** alojar las fuentes en `fonts/` y respetar `prefers-reduced-motion` en toda animación.
+- **Do** alojar las fuentes en `public/fonts/` y respetar `prefers-reduced-motion` y el interruptor de pausa en toda animación.
+- **Do** dar a cada escena una versión sin JavaScript que sea una página completa (lista, fila con snap, texto visible).
 - **Do** escribir cada texto en ES y EN, con `alt` bilingüe en las imágenes informativas.
 
 ### Don't:
-- **Don't** usar gradientes de marca, degradados de texto ni sombras grises neutras.
+- **Don't** usar píldoras ni radios mayores de 4 px; las formas redondas son solo círculos.
+- **Don't** poner etiquetas pequeñas en mayúsculas encima de los titulares (eyebrows).
+- **Don't** usar gradientes de marca, degradados de texto, brillos de color ni sombras grises neutras sobre papel.
 - **Don't** mezclar morado y coral como colores co-protagonistas en la misma composición.
 - **Don't** poner el patrón de letras como fondo repetido de página completa.
 - **Don't** usar emoji como icono de interfaz.
-- **Don't** cargar fuentes ni scripts de servidores de terceros: hoy `colors_and_type.css` importa DM Sans de Google Fonts y debe alojarse en la propia web.
-- **Don't** usar efecto cristal (`backdrop-filter`) en superficies nuevas: el sistema de marca lo marca como ajeno, aunque la cabecera y el selector de idioma actuales lo usan.
+- **Don't** cargar fuentes ni scripts de servidores de terceros; todo se aloja en la propia web.
+- **Don't** usar efecto cristal (`backdrop-filter`) en superficies nuevas: la cabecera y el selector de idioma actuales lo usan.
+- **Don't** hacer que el movimiento sea la única forma de llegar a un contenido.

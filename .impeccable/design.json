@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T11:10:07Z",
+  "generatedAt": "2026-11-28T09:28:24Z",
   "title": "Design System: María Valle — Portfolio",
   "extensions": {
     "colorMeta": {
@@ -108,6 +108,30 @@
           "#CBC6E4",
           "#EFEEF6"
         ]
+      },
+      "indigo-700": {
+        "role": "primary",
+        "displayName": "Índigo 700",
+        "canonical": "#3A2F6E",
+        "tonalRamp": []
+      },
+      "muted-text": {
+        "role": "secondary",
+        "displayName": "Lavanda de texto",
+        "canonical": "#645FA0",
+        "tonalRamp": []
+      },
+      "muted-text-on-ink": {
+        "role": "secondary",
+        "displayName": "Lavanda de texto sobre índigo",
+        "canonical": "#B7B5DD",
+        "tonalRamp": []
+      },
+      "tone-ink-muted": {
+        "role": "neutral",
+        "displayName": "Secundario del tono índigo",
+        "canonical": "#B5B3D6",
+        "tonalRamp": []
       }
     },
     "typographyMeta": {
@@ -129,7 +153,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Eyebrows, etiquetas de ficha y números de bloque."
+        "purpose": "Etiquetas de ficha, contadores y números de bloque."
       }
     },
     "shadows": [
@@ -149,31 +173,41 @@
         "purpose": "Paneles y teléfonos de mockup."
       },
       {
-        "name": "brillo-coral",
-        "value": "0 12px 32px rgba(241,153,123,.35)",
-        "purpose": "Botón coral del contacto."
+        "name": "ventanita",
+        "value": "0 22px 56px rgba(0,0,0,.4)",
+        "purpose": "Ventanita del anillo de disciplinas sobre el fondo índigo."
       }
     ],
     "motion": [
       {
-        "name": "ease-out",
+        "name": "mv-enter",
         "value": "cubic-bezier(.22,1,.36,1)",
-        "purpose": "Entradas y transiciones de estado."
+        "purpose": "Entradas: llegan y se posan (0,8 s, escalonado de 60 ms)."
+      },
+      {
+        "name": "mv-state",
+        "value": "cubic-bezier(.65,0,.35,1)",
+        "purpose": "Cambios de estado y de tono (0,3 s)."
       },
       {
         "name": "ease-spring",
         "value": "cubic-bezier(.34,1.56,.64,1)",
-        "purpose": "Flechas y mascota."
+        "purpose": "Flechas de los botones."
       },
       {
         "name": "dur-base",
         "value": "240ms",
-        "purpose": "Duración mínima de transiciones de estado."
+        "purpose": "Transiciones de estado en CSS."
       },
       {
         "name": "dur-slow",
         "value": "420ms",
-        "purpose": "Transiciones de portada y bloques grandes."
+        "purpose": "Bloques grandes."
+      },
+      {
+        "name": "pausa",
+        "value": "html[data-motion=\"reduced\"]",
+        "purpose": "Sin animaciones ni transiciones; todo el contenido visible. Lo activa el sistema o el interruptor del pie."
       }
     ],
     "breakpoints": [
@@ -198,7 +232,7 @@
       "refersTo": "button-solid",
       "description": "Acción principal: CV, enlaces de caso.",
       "html": "<a class=\"ds-btn-solid\" href=\"#\">Descargar CV <span class=\"ds-arr\">↓</span></a>",
-      "css": ".ds-btn-solid{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:999px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid transparent;background:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3)}.ds-btn-solid:hover{background:var(--mv-lavender,#7775B5);color:#fff}.ds-btn-solid:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-btn-solid:active{transform:scale(.97)}.ds-btn-solid .ds-arr{transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-btn-solid:hover .ds-arr{transform:translateX(3px)}"
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:4px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid transparent;background:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3)}.ds-btn-solid:hover{background:var(--mv-indigo-700,#3A2F6E);color:#fff}.ds-btn-solid:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-btn-solid:active{transform:scale(.97)}.ds-btn-solid .ds-arr{transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-btn-solid:hover .ds-arr{transform:translateX(3px)}"
     },
     {
       "name": "Botón de contorno",
@@ -206,7 +240,7 @@
       "refersTo": "button-line",
       "description": "Acción secundaria: «Todo el trabajo», LinkedIn.",
       "html": "<a class=\"ds-btn-line\" href=\"#\">Todo el trabajo <span>→</span></a>",
-      "css": ".ds-btn-line{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:999px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid var(--border-default,#CFCABE);background:#fff;color:var(--mv-indigo,#29204F)}.ds-btn-line:hover{border-color:var(--mv-indigo,#29204F)}.ds-btn-line:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-btn-line:active{transform:scale(.97)}"
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:4px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid var(--border-default,#CFCABE);background:#fff;color:var(--mv-indigo,#29204F)}.ds-btn-line:hover{border-color:var(--mv-indigo,#29204F)}.ds-btn-line:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-btn-line:active{transform:scale(.97)}"
     },
     {
       "name": "Botón coral",
@@ -214,7 +248,7 @@
       "refersTo": "button-coral",
       "description": "Único botón cálido: bloque de contacto.",
       "html": "<a class=\"ds-btn-coral\" href=\"#\">Descargar CV <span>↓</span></a>",
-      "css": ".ds-btn-coral{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:999px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid transparent;background:var(--mv-coral,#F1997B);color:var(--mv-ink,#1A1535);box-shadow:0 12px 32px rgba(241,153,123,.35)}.ds-btn-coral:hover{background:var(--mv-paper,#FAF8F3);color:var(--mv-indigo,#29204F)}.ds-btn-coral:focus-visible{outline:3px solid var(--mv-indigo,#29204F);outline-offset:2px}.ds-btn-coral:active{transform:scale(.97)}"
+      "css": ".ds-btn-coral{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:4px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid transparent;background:var(--mv-coral,#F1997B);color:var(--mv-ink,#1A1535)}.ds-btn-coral:hover{background:var(--mv-paper,#FAF8F3);color:var(--mv-indigo,#29204F)}.ds-btn-coral:focus-visible{outline:3px solid var(--mv-indigo,#29204F);outline-offset:2px}.ds-btn-coral:active{transform:scale(.97)}"
     },
     {
       "name": "Chip de filtro",
@@ -222,7 +256,7 @@
       "refersTo": "chip",
       "description": "Filtro por disciplina en Trabajo.",
       "html": "<button class=\"ds-chip is-active\">Todo <small>16</small></button> <button class=\"ds-chip\">Branding <small>5</small></button>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font-body,'DM Sans',sans-serif);color:var(--mv-indigo,#29204F);background:#fff;border:1px solid var(--border-default,#CFCABE);padding:11px 16px;border-radius:999px;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1)}.ds-chip small{font-size:12px;color:var(--fg-2,#4A4358);font-weight:600}.ds-chip:hover{border-color:var(--mv-indigo,#29204F)}.ds-chip:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-chip.is-active{background:var(--mv-indigo,#29204F);border-color:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3)}.ds-chip.is-active small{color:var(--mv-lavender-100,#DCDBEC)}"
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font-body,'DM Sans',sans-serif);color:var(--mv-indigo,#29204F);background:#fff;border:1px solid var(--border-default,#CFCABE);padding:11px 16px;border-radius:4px;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1)}.ds-chip small{font-size:12px;color:var(--fg-2,#4A4358);font-weight:600}.ds-chip:hover{border-color:var(--mv-indigo,#29204F)}.ds-chip:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-chip.is-active{background:var(--mv-indigo,#29204F);border-color:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3)}.ds-chip.is-active small{color:var(--mv-lavender-100,#DCDBEC)}"
     },
     {
       "name": "Tarjeta de proyecto",
@@ -230,34 +264,34 @@
       "refersTo": "",
       "description": "Cada caso en la rejilla de trabajo: imagen 4:3, nombre, meta y línea de resultado.",
       "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card__media\"></div><div class=\"ds-card__body\"><h3 class=\"ds-card__name\">Kroma Living</h3><span class=\"ds-card__arrow\">→</span></div><p class=\"ds-card__meta\"><span>Branding · Web · Redes</span><span>2026</span></p><p class=\"ds-card__stat\">Marca, web y redes en unos 2 meses</p></a>",
-      "css": ".ds-card{display:block;width:320px;text-decoration:none;color:inherit}.ds-card__media{aspect-ratio:4/3;border-radius:20px;background:var(--bg-sunken,#F2EFEA)}.ds-card__body{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}.ds-card__name{font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:24px;letter-spacing:-.015em;line-height:1.1;margin:0;color:var(--mv-indigo,#29204F)}.ds-card__arrow{font-size:20px;color:var(--mv-indigo,#29204F);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-card:hover .ds-card__arrow{transform:translateX(5px)}.ds-card:hover .ds-card__name{color:var(--mv-lavender,#7775B5)}.ds-card:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:4px;border-radius:8px}.ds-card__meta{display:flex;gap:6px 14px;margin:6px 0 0;font-size:14px;color:var(--fg-2,#4A4358)}.ds-card__meta span+span::before{content:'·';margin-right:14px;color:var(--fg-3,#B6B1A6)}.ds-card__stat{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mv-ink,#1A1535);display:flex;gap:10px;align-items:center}.ds-card__stat::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mv-coral,#F1997B);flex-shrink:0}"
+      "css": ".ds-card{display:block;width:320px;text-decoration:none;color:inherit}.ds-card__media{aspect-ratio:4/3;border-radius:4px;background:var(--bg-sunken,#F2EFEA)}.ds-card__body{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}.ds-card__name{font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:24px;letter-spacing:-.015em;line-height:1.1;margin:0;color:var(--mv-indigo,#29204F)}.ds-card__arrow{font-size:20px;color:var(--mv-indigo,#29204F);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-card:hover .ds-card__arrow{transform:translateX(5px)}.ds-card:hover .ds-card__name{color:var(--mv-lavender,#7775B5)}.ds-card:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:4px;border-radius:4px}.ds-card__meta{display:flex;gap:6px 14px;margin:6px 0 0;font-size:14px;color:var(--fg-2,#4A4358)}.ds-card__meta span+span::before{content:'·';margin-right:14px;color:var(--fg-3,#B6B1A6)}.ds-card__stat{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mv-ink,#1A1535);display:flex;gap:10px;align-items:center}.ds-card__stat::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mv-coral,#F1997B);flex-shrink:0}"
     },
     {
       "name": "Cifra de resultado",
       "kind": "custom",
       "refersTo": "result-tile",
-      "description": "Resultado de un caso: cifra en Syne y etiqueta.",
+      "description": "Resultado de un caso: cifra en Syne que cuenta al entrar y etiqueta, con borde de 1 px.",
       "html": "<div class=\"ds-res\"><span class=\"ds-res__n\">173</span><span class=\"ds-res__l\">seguidores en 10 meses</span></div>",
-      "css": ".ds-res{background:var(--bg-tint,#EEEDF6);border-radius:20px;padding:28px;width:220px}.ds-res__n{display:block;font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:48px;line-height:1;letter-spacing:-.025em;color:var(--mv-indigo,#29204F);white-space:nowrap}.ds-res__l{display:block;margin-top:10px;font-size:15px;line-height:1.45;color:var(--mv-ink,#1A1535)}"
+      "css": ".ds-res{border:1px solid var(--border-default,#CFCABE);border-radius:4px;padding:28px;width:220px}.ds-res__n{display:block;font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:48px;line-height:1;letter-spacing:-.025em;color:var(--mv-indigo,#29204F);white-space:nowrap}.ds-res__l{display:block;margin-top:10px;font-size:15px;line-height:1.45;color:var(--mv-ink,#1A1535)}"
     },
     {
       "name": "Navegación de cabecera",
       "kind": "nav",
       "refersTo": "",
-      "description": "Enlaces con subrayado coral y CV en píldora.",
+      "description": "Enlaces con subrayado coral y CV como botón del tono vigente.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\">Trabajo</a><a href=\"#\">Sobre mí</a><a href=\"#\" class=\"ds-nav__cv\">CV ↓</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;gap:26px}.ds-nav a{font:600 15px/1 var(--font-body,'DM Sans',sans-serif);color:var(--mv-indigo,#29204F);text-decoration:none;position:relative;padding:6px 0}.ds-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--mv-coral,#F1997B);transform:scaleX(0);transition:transform 240ms cubic-bezier(.22,1,.36,1)}.ds-nav a:hover::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:3px;border-radius:4px}.ds-nav a.ds-nav__cv{background:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3);padding:9px 18px;border-radius:999px}.ds-nav a.ds-nav__cv::after{display:none}.ds-nav a.ds-nav__cv:hover{background:var(--mv-lavender,#7775B5);color:#fff}"
+      "css": ".ds-nav{display:flex;align-items:center;gap:26px}.ds-nav a{font:600 15px/1 var(--font-body,'DM Sans',sans-serif);color:var(--mv-indigo,#29204F);text-decoration:none;position:relative;padding:6px 0}.ds-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--mv-coral,#F1997B);transform:scaleX(0);transition:transform 240ms cubic-bezier(.22,1,.36,1)}.ds-nav a:hover::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:3px;border-radius:4px}.ds-nav a.ds-nav__cv{background:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3);padding:9px 18px;border-radius:4px}.ds-nav a.ds-nav__cv::after{display:none}.ds-nav a.ds-nav__cv:hover{background:var(--mv-lavender,#7775B5);color:#fff}"
     }
   ],
   "narrative": {
-    "northStar": "El cuaderno de una periodista que diseña",
-    "overview": "La web se lee como las páginas de un cuaderno bien llevado: primero la historia, luego la forma. Papel cálido de fondo, titulares grandes en Syne con el interlineado casi pegado, texto corrido en DM Sans y mucho aire entre bloques. Cada caso sigue el mismo orden (qué es, qué hice, qué resultó). El tono visual es editorial y cuidado, con un toque de juego medido: Mini María y el patrón de letras son los únicos elementos lúdicos.",
+    "northStar": "El cuaderno de una periodista que diseña, con luz de escenario",
+    "overview": "La web se lee como un cuaderno bien llevado: primero la historia, luego la forma. Sobre ese papel cálido, la página alterna dos tonos, papel e índigo, y cambia de uno a otro con un fundido ligado al scroll. El papel es para leer y ver casos; el índigo, para los momentos de impacto. Todo lo demás es sobrio por función: color plano, hairlines de 1 px, esquinas de 4 px y movimiento con intención (anillo, lente y galería horizontal) que siempre se puede pausar.",
     "keyCharacteristics": [
-      "Papel crudo (#FAF8F3) como lienzo; nunca blanco puro de fondo de página.",
-      "Titulares en Syne 600 con tracking negativo; texto en DM Sans 16 px.",
-      "Píldoras y radios generosos (20–32 px); hairlines de 1 px, nunca bordes pesados.",
+      "Dos tonos con fundido: papel (#FAF8F3) e índigo (#29204F); nunca blanco puro de fondo de página.",
+      "Titulares en Syne 600 con tracking negativo; texto en 16 px; sin etiquetas pequeñas sobre los titulares.",
+      "Una sola geometría: esquinas de 4 px como máximo y hairlines de 1 px; los círculos solo son círculos.",
       "Coral como único acento cálido; lavanda para estados y secundarios.",
-      "Cifras de resultado grandes, en una sola fila, siempre con su etiqueta.",
+      "Escenas con una forma de moverse cada una (galería horizontal, anillo de disciplinas, cifras que cuentan) y versión completa sin JavaScript.",
       "Bilingüe: cada bloque de texto existe en ES y EN con la misma jerarquía."
     ],
     "rules": [
@@ -272,31 +306,40 @@
         "section": "colors"
       },
       {
+        "name": "The Readable Muted Rule",
+        "body": "El texto secundario pequeño usa #645FA0 sobre papel y #B7B5DD sobre índigo; el lavanda de marca queda para titulares grandes y líneas.",
+        "section": "colors"
+      },
+      {
         "name": "The Tight Display Rule",
         "body": "Los titulares de Syne llevan tracking negativo y interlineado menor de 1,1; el cuerpo de texto nunca baja de 1,5.",
         "section": "typography"
       },
       {
         "name": "The Tinted Shadow Rule",
-        "body": "Ninguna sombra es gris neutro: siempre rgba(41, 32, 79, …) o coral.",
+        "body": "Ninguna sombra sobre papel es gris neutro: siempre rgba(41, 32, 79, …).",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do mantener el papel #FAF8F3 como fondo de página y reservar el blanco para superficies de tarjeta.",
-      "Do usar Syne 600 con tracking negativo en titulares y DM Sans en el resto.",
+      "Do alternar papel e índigo con el fundido ligado al scroll, nunca con un corte.",
+      "Do usar Syne 600 con tracking negativo en titulares y reservar el blanco para superficies de tarjeta y botones de contorno.",
       "Do dar a cada ficha la misma estructura: título, línea de resumen, ficha técnica, bloques numerados y resultado.",
       "Do mantener las cifras de resultado en una sola fila y con etiqueta.",
-      "Do alojar las fuentes en fonts/ y respetar prefers-reduced-motion en toda animación.",
+      "Do alojar las fuentes en public/fonts/ y respetar prefers-reduced-motion y el interruptor de pausa en toda animación.",
+      "Do dar a cada escena una versión sin JavaScript que sea una página completa.",
       "Do escribir cada texto en ES y EN, con alt bilingüe en las imágenes informativas."
     ],
     "donts": [
-      "Don't usar gradientes de marca, degradados de texto ni sombras grises neutras.",
+      "Don't usar píldoras ni radios mayores de 4 px; las formas redondas son solo círculos.",
+      "Don't poner etiquetas pequeñas en mayúsculas encima de los titulares.",
+      "Don't usar gradientes de marca, degradados de texto, brillos de color ni sombras grises neutras sobre papel.",
       "Don't mezclar morado y coral como colores co-protagonistas en la misma composición.",
       "Don't poner el patrón de letras como fondo repetido de página completa.",
       "Don't usar emoji como icono de interfaz.",
       "Don't cargar fuentes ni scripts de servidores de terceros.",
-      "Don't usar efecto cristal (backdrop-filter) en superficies nuevas."
+      "Don't usar efecto cristal (backdrop-filter) en superficies nuevas.",
+      "Don't hacer que el movimiento sea la única forma de llegar a un contenido."
     ]
   }
 }

@@ -22,7 +22,8 @@ Periodismo y diseño en la misma persona: primero entiende la historia que quier
 
 ## Operating Context
 
-- Web estática: páginas HTML en la raíz (`index.html`, `trabajo.html`, `sobre-mi.html` y una ficha por caso), sin compilación ni dependencias. Se publica en Vercel (`https://maria-valle-portfolio.vercel.app/`) desde la rama `main`.
+- Web estática generada con Astro (`src/pages/`, el contenido de cada página en `src/content/pages/`); las URLs conservan el `.html` (`index.html`, `trabajo.html`, `sobre-mi.html` y una ficha por caso). Dependencias: `astro`, `gsap` y `lenis`, todas alojadas en la propia web. Se publica en Vercel (`https://maria-valle-portfolio.vercel.app/`) desde la rama `main`; el trabajo de la nueva experiencia (entrada con anillo, cursor lente, galería horizontal, anillo de disciplinas, fundido papel/índigo y transición circular entre páginas) va en la rama `experiencia-astro`.
+- Movimiento: todo lo animado respeta `prefers-reduced-motion` y hay un interruptor «Pausar movimiento» en el pie. Sin JavaScript o con el movimiento pausado, la web se lee completa y sin animaciones.
 - Cada texto existe en español e inglés (`lang="es"` / `lang="en"`) y el idioma se guarda en el navegador del visitante.
 - Los casos se agrupan por disciplina (Branding, Web y UX/UI, Campañas, Redes, Print y editorial) y se pueden filtrar en `trabajo.html`.
 - Contacto: email, LinkedIn y descarga del CV en PDF. No hay formularios.

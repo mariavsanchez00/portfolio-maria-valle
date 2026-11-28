@@ -11,6 +11,7 @@ Web estática bilingüe (ES/EN) de María Valle, diseñadora de marca y digital,
 - `npm run dev` para trabajar, `npm run preview` para ver `dist/` y `npm test` para compilar y pasar las pruebas (`node --test`): paridad con la web anterior (`tests/legacy/`), URLs con `.html`, referencias a archivos que existen y textos legales.
 - Vercel compila con `npm run build` y publica `dist/`. El trabajo de la nueva experiencia va en la rama `experiencia-astro`.
 - `scripts/migracion/` guarda los scripts de un solo uso de la migración a Astro; no forman parte de la web.
+- Antes de pedir a María que suba una rama: `npm test` en verde (incluye los presupuestos de peso), `VERCEL_ENV=production npm run build` (debe fallar mientras `legal/negocio.json` tenga `[PENDIENTE`), `tests/browser/navigation-check.js` en el navegador (sin disparadores sueltos al volver a la portada) y una pasada a mano con el movimiento pausado, con el sistema en movimiento reducido y sin JavaScript. Safari/iOS, Firefox y un móvil de gama media no se pueden probar desde aquí: se comprueban en la vista previa de Vercel.
 
 ## Cómo trabajamos aquí
 
