@@ -17,7 +17,7 @@
     },
     {
       "source": "/proyectos/activum-en-papel.html",
-      "destination": "/marca-en-papel.html",
+      "destination": "/consultora-inmobiliaria.html",
       "permanent": false
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "source": "/proyectos/activum-redes.html",
-      "destination": "/redes-consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria.html",
       "permanent": false
     },
     {
@@ -57,13 +57,28 @@
     },
     {
       "source": "/activum-en-papel.html",
-      "destination": "/marca-en-papel.html",
+      "destination": "/consultora-inmobiliaria.html",
       "statusCode": 301
     },
     {
       "source": "/activum-redes.html",
-      "destination": "/redes-consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria.html",
       "statusCode": 301
+    },
+    {
+      "source": "/marca-en-papel.html",
+      "destination": "/consultora-inmobiliaria.html",
+      "permanent": false
+    },
+    {
+      "source": "/redes-consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria.html",
+      "permanent": false
+    },
+    {
+      "source": "/blink-web.html",
+      "destination": "/blink-malaga.html",
+      "permanent": false
     }
   ]
 }

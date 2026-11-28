@@ -34,5 +34,8 @@ export default {
     { cifra: t("2.786", "2,786"), etiqueta: t("visualizaciones · ago. 2026", "views · Aug 2026") },
     { cifra: t("12", "12"), etiqueta: t("piezas al mes", "pieces a month") },
   ],
-  enlace: { href: "https://www.blinkmalaga.com", texto: t("Visitar la web", "Visit the website") },
+  enlaces: [
+    { href: "https://www.blinkmalaga.com", texto: t("Visitar la web", "Visit the website") },
+    { href: "https://www.instagram.com/blink_malaga/", texto: t("Ver en Instagram", "See it on Instagram") },
+  ],
 };

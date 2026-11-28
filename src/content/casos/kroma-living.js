@@ -32,5 +32,5 @@ export default {
     { cifra: t("2 meses", "2 months"), etiqueta: t("aprox. de la primera idea a marca, web y redes publicadas", "approx. from the first idea to published brand, website and social media") },
     { cifra: t("32", "32"), etiqueta: t("páginas de manual de marca, con aplicaciones", "pages of brand guidelines, with applications") },
   ],
-  enlace: { href: "https://kromaliving.com", texto: t("Ver la web", "Visit the website") },
+  enlaces: [{ href: "https://kromaliving.com", texto: t("Ver la web", "Visit the website") }],
 };

@@ -25,7 +25,7 @@ export const DISCIPLINAS = [
     count: 7,
     examples: [
       { href: "la-nucia-one.html", img: "assets/nucia/cover.webp", es: "La Nucía ONE", en: "La Nucía ONE", lineEs: "Web publicada · +450 leads en 3 meses", lineEn: "Live site · 450+ leads in 3 months" },
-      { href: "blink-web.html", img: "assets/blinkweb/home.webp", es: "Blink Málaga · web", en: "Blink Málaga · web", lineEs: "Diseño en Figma y web en WordPress", lineEn: "Designed in Figma, built in WordPress" },
+      { href: "blink-malaga.html", img: "assets/blinkweb/home.webp", es: "Blink Málaga · web", en: "Blink Málaga · web", lineEs: "Diseño en Figma y web en WordPress", lineEn: "Designed in Figma, built in WordPress" },
       { href: "residencial-bora.html", img: "assets/bora/bora-blanco.webp", es: "Residencial Bora", en: "Residencial Bora", lineEs: "Rebranding completo + landing en WordPress", lineEn: "Full rebrand + WordPress landing page" },
     ],
   },
@@ -52,7 +52,7 @@ export const DISCIPLINAS = [
     examples: [
       { href: "blink-malaga.html", img: "assets/rrss/blink-1.webp", es: "Blink Málaga · redes", en: "Blink Málaga · social", lineEs: "De 0 a 173 seguidores en 10 meses", lineEn: "0 to 173 followers in 10 months" },
       { href: "lavidda.html", img: "assets/rrss/lavidda-car-1.webp", es: "Lavidda · redes", en: "Lavidda · social", lineEs: "12 piezas al mes · Instagram y LinkedIn", lineEn: "12 pieces a month · Instagram & LinkedIn" },
-      { href: "redes-consultora-inmobiliaria.html", img: "assets/rrss/consultora-2.webp", es: "Consultora inmobiliaria · redes", en: "Real estate consultancy · social", lineEs: "12 piezas al mes · Instagram y LinkedIn", lineEn: "12 pieces a month · Instagram & LinkedIn" },
+      { href: "consultora-inmobiliaria.html", img: "assets/rrss/consultora-2.webp", es: "Consultora inmobiliaria · redes", en: "Real estate consultancy · social", lineEs: "12 piezas al mes · Instagram y LinkedIn", lineEn: "12 pieces a month · Instagram & LinkedIn" },
     ],
   },
   {
@@ -63,7 +63,7 @@ export const DISCIPLINAS = [
     shortEn: "Print",
     count: 2,
     examples: [
-      { href: "marca-en-papel.html", img: "assets/dossier/dossier-cover.webp", es: "Marca en papel", en: "Brand on paper", lineEs: "Periódico de lanzamiento, 10+ dossieres y revista interna", lineEn: "Launch newspaper, 10+ dossiers and internal magazine" },
+      { href: "consultora-inmobiliaria.html", img: "assets/dossier/dossier-cover.webp", es: "Marca en papel", en: "Brand on paper", lineEs: "Periódico de lanzamiento, 10+ dossieres y revista interna", lineEn: "Launch newspaper, 10+ dossiers and internal magazine" },
       { href: "ride-the-wave.html", img: "assets/ridethewave/poster-rojo.webp", es: "Ride the Wave", en: "Ride the Wave", lineEs: "+4.000 € recaudados · campaña solidaria", lineEn: "€4,000+ raised · charity campaign" },
     ],
   },

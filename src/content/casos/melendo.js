@@ -30,5 +30,5 @@ export default {
     { cifra: t("Mayo 2026", "May 2026"), etiqueta: t("web publicada", "website live") },
     { cifra: t("Landing", "Landing"), etiqueta: t("+ páginas de proyecto", "+ project pages") },
   ],
-  enlace: null,
+  enlaces: [{ href: "https://melendo.app", texto: t("Ver la web", "Visit the website") }],
 };

@@ -32,5 +32,5 @@ export default {
   resultado: [
     { cifra: t("27", "27"), etiqueta: t("páginas de brand book, con aplicaciones en papelería, merchandising y redes sociales", "pages of brand book, with applications in stationery, merchandise and social media") },
   ],
-  enlace: { href: "https://arraygocampus.com", texto: t("Ver la web", "Visit the website") },
+  enlaces: [{ href: "https://arraygocampus.com", texto: t("Ver la web", "Visit the website") }],
 };

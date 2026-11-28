@@ -2,16 +2,23 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { raiz } from "./html.mjs";
 
-export const fichas = [
+/** Las fichas que existían antes del rediseño de casos (tienen su copia en tests/legacy/). */
+export const legado = [
   "kroma-living", "yugo-la-cartuja", "arraygo", "la-nucia-one", "melendo", "marca-en-papel",
   "residencial-gregal", "ride-the-wave", "residencial-bora", "helia", "blink-web", "blink-malaga",
   "redes-consultora-inmobiliaria", "lavidda", "valldaura-66", "unio-madrid",
 ];
-/** Las 19 páginas que existían antes de la migración (y tienen su copia en tests/legacy/). */
+/** Fichas que se unieron a otra: ya no existen y redirigen (vercel.json). */
+export const fusionadas = ["blink-web", "marca-en-papel", "redes-consultora-inmobiliaria"];
+/** Páginas rediseñadas: ya no se comparan con la web anterior (las prueban sus propios tests). */
+export const rediseñadas = ["kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"];
+/** Las fichas publicadas ahora. */
+export const fichas = [...legado.filter((f) => !fusionadas.includes(f)), "consultora-inmobiliaria"];
 export const paginas = ["index", "trabajo", "sobre-mi", ...fichas];
 export const legales = ["aviso-legal", "privacidad", "cookies"];
 export const todas = [...paginas, ...legales];
-
+/** Páginas que se siguen comparando con su copia de tests/legacy/. */
+export const conParidad = ["index", "trabajo", "sobre-mi", ...legado].filter((p) => !fusionadas.includes(p) && !rediseñadas.includes(p));
 /** Todo el CSS de dist/: hojas de `_astro/` y bloques `<style>` de las páginas. */
 export function cssDeDist() {
   const dist = join(raiz, "dist");

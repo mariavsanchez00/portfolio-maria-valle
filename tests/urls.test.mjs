@@ -6,11 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const dist = join(fileURLToPath(new URL("..", import.meta.url)), "dist");
 
-const fichas = [
-  "kroma-living", "yugo-la-cartuja", "arraygo", "la-nucia-one", "melendo", "marca-en-papel",
-  "residencial-gregal", "ride-the-wave", "residencial-bora", "helia", "blink-web", "blink-malaga",
-  "redes-consultora-inmobiliaria", "lavidda", "valldaura-66", "unio-madrid",
-];
+import { fichas } from "./helpers/paginas.mjs";
 const esperadas = ["index", "trabajo", "sobre-mi", ...fichas, "aviso-legal", "privacidad", "cookies"].map((n) => `${n}.html`);
 
 function* archivos(dir) {
@@ -30,4 +26,9 @@ test("ninguna página sale como carpeta/index.html salvo la portada", () => {
     .map((p) => relative(dist, p).replaceAll("\\", "/"))
     .filter((p) => p.endsWith("/index.html") && !p.startsWith("melendo-web/") && !p.startsWith("assets/"));
   assert.deepEqual(extra, []);
+});
+
+test("las fichas fusionadas ya no se publican (redirigen desde vercel.json)", async () => {
+  const { fusionadas } = await import("./helpers/paginas.mjs");
+  for (const f of fusionadas) assert.ok(!existsSync(join(dist, `${f}.html`)), `dist/${f}.html sigue existiendo`);
 });

@@ -1,14 +1,4 @@
 ---
-import Base from "../layouts/Base.astro";
-import contenido from "../content/pages/residencial-bora.html?raw";
-const meta = {
-  "title": "Residencial Bora — María Valle",
-  "description": "Rebranding de una promoción residencial inspirado en los jardines de la Alhambra, con landing en WordPress.",
-  "canonical": "https://maria-valle-portfolio.vercel.app/residencial-bora.html",
-  "headerActive": "trabajo",
-  "home": false
-};
+import CasePage from "../components/CasePage.astro";
 ---
-<Base {...meta}>
-  <Fragment set:html={contenido} />
-</Base>
+<CasePage slug="residencial-bora" />

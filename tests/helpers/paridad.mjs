@@ -31,6 +31,14 @@ export const EXCEPCIONES = {
   ],
 };
 
+// Excepción: las fichas fusionadas (casos y recorrido, 28-11-2026) ya no existen y redirigen; en la web anterior
+// sus enlaces se leen como si apuntaran ya a la ficha que las sustituye.
+export const ENLACES_FUSIONADOS = {
+  "blink-web.html": "blink-malaga.html",
+  "marca-en-papel.html": "consultora-inmobiliaria.html",
+  "redes-consultora-inmobiliaria.html": "consultora-inmobiliaria.html",
+};
+
 const ATRIBUTOS = ["alt", "data-alt-es", "data-alt-en", "aria-label", "href", "src", "poster", "data-src", "lang", "title"];
 
 // Excepción: los niveles de encabezado (h1–h6) se arreglaron a propósito; su orden lo vigila design-rules.test.mjs.
@@ -43,7 +51,11 @@ export function firma(html, { legacy }) {
   const atributos = [];
   for (const t of recorrer(cuerpo)) {
     if (t.tipo === "texto") texto.push(t.texto);
-    else if (t.tipo === "abre" && t.nombre !== "script") for (const a of ATRIBUTOS) if (a in t.attrs) atributos.push(`${/^h[1-6]$/.test(t.nombre) ? "h" : t.nombre}[${a}]=${t.attrs[a]}`);
+    else if (t.tipo === "abre" && t.nombre !== "script") for (const a of ATRIBUTOS) {
+        if (!(a in t.attrs)) continue;
+        const valor = legacy && a === "href" ? (ENLACES_FUSIONADOS[t.attrs[a]] ?? t.attrs[a]) : t.attrs[a];
+        atributos.push(`${/^h[1-6]$/.test(t.nombre) ? "h" : t.nombre}[${a}]=${valor}`);
+      }
   }
   return { texto: texto.join(" ").replace(/\s+/g, " ").trim(), atributos };
 }

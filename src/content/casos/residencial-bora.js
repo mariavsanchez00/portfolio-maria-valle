@@ -30,5 +30,5 @@ export default {
     { cifra: t("Web", "Web"), etiqueta: t("residencialbora.com, publicada en WordPress", "residencialbora.com, live on WordPress") },
     { cifra: t("Manual", "Manual"), etiqueta: t("de identidad: logo, versiones, paleta, tipografía y moodboard", "identity manual: logo, versions, palette, typography and moodboard") },
   ],
-  enlace: { href: "https://residencialbora.com", texto: t("Visitar residencialbora.com", "Visit residencialbora.com") },
+  enlaces: [{ href: "https://www.residencialbora.com", texto: t("Visitar residencialbora.com", "Visit residencialbora.com") }],
 };

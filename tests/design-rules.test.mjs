@@ -120,7 +120,9 @@ test("el color de acento de cada caso, mezclado con su tinta como en el CSS (45 
     }
     casos++;
   }
-  assert.ok(casos >= 8, `solo ${casos} casos con acento`);
+  // Las fichas de tablero de marca y de redes que quedan (Hëlia, La Nucía ONE, Lavidda); los casos completos usan
+  // colorTexto (casos.test.mjs) y el acento solo como línea.
+  assert.ok(casos >= 3, `solo ${casos} casos con acento`);
   assert.deepEqual(malos, []);
 });
 
@@ -181,7 +183,7 @@ test("el brillo del patrón que seguía al ratón en la portada ya no existe: la
 });
 
 // ---- lenguaje común de aparición en fichas, Trabajo, Sobre mí y páginas legales
-import { fichas, legales } from "./helpers/paginas.mjs";
+import { fichas, legales, rediseñadas } from "./helpers/paginas.mjs";
 
 const tagsConReveal = (html, tipo) => [...html.matchAll(/<(\w+)\b[^>]*\bdata-reveal="([^"]*)"[^>]*>/g)].filter((m) => !tipo || m[2] === tipo);
 
@@ -193,7 +195,8 @@ test("la aparición antigua (.reveal) ya no existe en ninguna página: una sola 
 
 test("cada ficha: título con máscara o destapado, medios que se destapan, cifras que cuentan y «anterior/siguiente» que entran", () => {
   let fichasConCifras = 0;
-  for (const p of fichas) {
+  // Los casos completos no llevan «anterior/siguiente» sino «siguiente caso» (case-page.test.mjs).
+  for (const p of fichas.filter((f) => !rediseñadas.includes(f))) {
     const html = leerDist(p);
     const titulo = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? "";
     assert.match(titulo, /data-reveal="(lines|clip)"/, `${p}: el título no entra con el sistema común`);
@@ -208,7 +211,7 @@ test("cada ficha: título con máscara o destapado, medios que se destapan, cifr
       if (/res__n[^>]*data-reveal="count"|res__n[^>]*><span[^>]*data-reveal="count"/.test(html)) fichasConCifras++;
     }
   }
-  assert.ok(fichasConCifras >= 10, `solo ${fichasConCifras} fichas con cifras que cuentan`);
+  assert.ok(fichasConCifras >= 5, `solo ${fichasConCifras} fichas con cifras que cuentan`);
 });
 
 test("Trabajo: título con máscara, y las 16 tarjetas entran escalonadas sin la aparición antigua", () => {

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { leerDist, leerLegacy } from "./helpers/html.mjs";
 import { firma } from "./helpers/paridad.mjs";
-import { paginas } from "./helpers/paginas.mjs";
+import { conParidad } from "./helpers/paginas.mjs";
 
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const titulo = (h) => decode(h.match(/<title>([\s\S]*?)<\/title>/)[1]).trim();
@@ -17,7 +17,7 @@ const scriptsEnLinea = (h) =>
     .map((m) => m[1].replace(/\bfg: "#[0-9A-Fa-f]{6}"/g, 'fg: "#"').replace(/\s+/g, " ").trim())
     .filter((s) => s && !s.includes('sessionStorage.getItem("mv-intro")') && !s.includes("so__carwrap") && !s.includes('getElementById("tools-track")'));
 
-for (const pagina of paginas) {
+for (const pagina of conParidad) {
   test(`${pagina}: mismos textos, textos alternativos, enlaces y medios que la web actual (salvo las excepciones de paridad.mjs)`, () => {
     const ahora = firma(leerDist(pagina), { legacy: false });
     const antes = firma(leerLegacy(pagina), { legacy: true });

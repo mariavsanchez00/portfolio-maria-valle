@@ -1,15 +1,4 @@
 ---
-import Base from "../layouts/Base.astro";
-import contenido from "../content/pages/blink-malaga.html?raw";
-import "../styles/social.css";
-const meta = {
-  "title": "Blink Málaga · redes — María Valle",
-  "description": "Lanzamiento en Instagram desde cero: línea gráfica, plantillas, calendario y gestión de la cuenta.",
-  "canonical": "https://maria-valle-portfolio.vercel.app/blink-malaga.html",
-  "headerActive": "trabajo",
-  "home": false
-};
+import CasePage from "../components/CasePage.astro";
 ---
-<Base {...meta}>
-  <Fragment set:html={contenido} />
-</Base>
+<CasePage slug="blink-malaga" />

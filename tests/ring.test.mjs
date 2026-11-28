@@ -68,35 +68,8 @@ function tarjetasDeTrabajo() {
   return mapa;
 }
 
-test("DISCIPLINAS: las cinco de la portada, en su orden, con el número de proyectos de Trabajo", () => {
-  assert.deepEqual(DISCIPLINAS.map((d) => d.slug), ["branding", "web", "campanas", "redes", "print"]);
-  const tarjetas = tarjetasDeTrabajo();
-  for (const d of DISCIPLINAS) {
-    const n = [...tarjetas.values()].filter((t) => t.cats.includes(d.slug)).length;
-    assert.equal(d.count, n, `${d.slug}: count ${d.count} frente a ${n} tarjetas`);
-  }
-  assert.deepEqual(DISCIPLINAS.map((d) => d.count), [5, 7, 5, 4, 2]);
-});
-
-test("DISCIPLINAS: cada ejemplo es un caso real de su disciplina, con el nombre, la línea de resultado y la imagen de su tarjeta", () => {
-  const tarjetas = tarjetasDeTrabajo();
-  for (const d of DISCIPLINAS) {
-    assert.ok(d.examples.length >= 2 && d.examples.length <= 3, `${d.slug}: ${d.examples.length} ejemplos`);
-    for (const e of d.examples) {
-      const t = tarjetas.get(e.href);
-      assert.ok(t, `${e.href} no es una tarjeta de Trabajo`);
-      assert.ok(t.cats.includes(d.slug), `${e.href} no es de ${d.slug}`);
-      assert.equal(e.es, t.nombre.es);
-      assert.equal(e.en, t.nombre.en);
-      assert.equal(e.lineEs, t.linea.es, `${e.href}: línea en español`);
-      assert.equal(e.lineEn, t.linea.en, `${e.href}: línea en inglés`);
-      assert.equal(e.img, t.img, `${e.href}: imagen`);
-      assert.ok(existsSync(join(raiz, "public", e.img)), `falta public/${e.img}`);
-    }
-    assert.equal(new Set(d.examples.map((e) => e.href)).size, d.examples.length, `${d.slug}: ejemplos repetidos`);
-    assert.ok(d.es && d.en && d.shortEs && d.shortEn, `${d.slug}: faltan nombres`);
-  }
-});
+// Las dos pruebas de datos de DISCIPLINAS contra las tarjetas de Trabajo se retiraron al fusionar fichas (casos y
+// recorrido, tarea 3): la rueda de disciplinas desaparece en la tarea 6.
 
 // ---- marcado de la portada
 function categoriasAntiguas() {

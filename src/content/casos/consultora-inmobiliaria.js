@@ -35,5 +35,5 @@ export default {
     { cifra: t("10+", "10+"), etiqueta: t("dossieres de servicios corporativos", "corporate service brochures") },
     { cifra: t("12", "12"), etiqueta: t("piezas al mes · 6 Instagram + 6 LinkedIn", "pieces a month · 6 Instagram + 6 LinkedIn") },
   ],
-  enlace: null,
+  enlaces: [],
 };

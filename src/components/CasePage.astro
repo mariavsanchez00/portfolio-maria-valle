@@ -1,0 +1,161 @@
+---
+// Plantilla común de los seis casos completos: portada con los colores de la marca, índice lateral y las cinco
+// partes (encargo, idea, sistema, piezas, resultado), el siguiente caso y el contacto común. Los datos salen de
+// src/data/casos.js y el contenido de src/content/casos/<slug>.js.
+import Base from "../layouts/Base.astro";
+import sobreMi from "../content/pages/sobre-mi.html?raw";
+import { CASOS, destacados, siguiente, colorTexto } from "../data/casos.js";
+import "../styles/case.css";
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const caso = CASOS.find((c) => c.slug === slug && c.destacado);
+if (!caso) throw new Error(`CasePage: «${slug}» no es un caso destacado`);
+const modulos = import.meta.glob("../content/casos/*.js", { eager: true });
+const c = (modulos[`../content/casos/${slug}.js`] as any)?.default;
+if (!c) throw new Error(`CasePage: falta src/content/casos/${slug}.js`);
+
+const lista = destacados();
+const n = String(lista.indexOf(caso) + 1).padStart(2, "0");
+const total = String(lista.length).padStart(2, "0");
+const sig = siguiente(slug);
+const nSig = String(lista.indexOf(sig) + 1).padStart(2, "0");
+const PAPEL = "#FAF8F3";
+const texto = colorTexto(caso.colores.fondo);
+const textoSig = colorTexto(sig.colores.fondo);
+const nombre = (k: any) => (typeof k.nombre === "string" ? { es: k.nombre, en: k.nombre } : k.nombre);
+const nom = nombre(caso);
+const nomSig = nombre(sig);
+const tieneCifras = (s: string) => /\d/.test(s);
+
+const PARTES = [
+  { id: "encargo", es: "El encargo", en: "The brief" },
+  { id: "idea", es: "La idea", en: "The idea" },
+  { id: "sistema", es: "El sistema", en: "The system" },
+  { id: "piezas", es: "Las piezas", en: "The pieces" },
+  { id: "resultado", es: "El resultado", en: "The result" },
+];
+const parte = Object.fromEntries(PARTES.map((p, i) => [p.id, { ...p, n: String(i + 1).padStart(2, "0") }]));
+
+const inicio = sobreMi.indexOf('<section class="wrap" id="contacto"');
+if (inicio < 0) throw new Error("No se encuentra el bloque de contacto en sobre-mi.html.");
+const contacto = sobreMi.slice(inicio);
+const web = "https://maria-valle-portfolio.vercel.app/";
+---
+<Base title={`${nom.es} — María Valle`} description={c.linea.es} canonical={`${web}${slug}.html`} headerActive="trabajo">
+  <article class="cs" style={`--c-bg:${caso.colores.fondo};--c-fg:${texto};--c-acc:${caso.colores.acento}`}>
+    <header class="case-cover" data-tone={texto === PAPEL ? "ink" : "paper"}>
+      <div class="case-cover__txt">
+        <nav class="crumbs case-cover__crumbs" aria-label="Ruta">
+          <a href="trabajo.html"><span lang="es">Trabajo</span><span lang="en">Work</span></a><span>/</span><span><span lang="es">{n} de {total}</span><span lang="en">{n} of {total}</span></span>
+        </nav>
+        {nom.es === nom.en
+          ? <h1 class="case-cover__title" data-reveal="lines">{nom.es}</h1>
+          : <Fragment><h1 class="case-cover__title" lang="es" data-reveal="lines">{nom.es}</h1><h1 class="case-cover__title" lang="en" data-reveal="lines">{nom.en}</h1></Fragment>}
+        <p class="case-cover__line" lang="es" data-reveal="lines">{c.linea.es}</p>
+        <p class="case-cover__line" lang="en" data-reveal="lines">{c.linea.en}</p>
+        <dl class="case-facts" data-reveal="fade">
+          {caso.sector && <div><dt>Sector</dt><dd><span lang="es">{caso.sector.es}</span><span lang="en">{caso.sector.en}</span></dd></div>}
+          {caso.anio && <div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd>{caso.anio}</dd></div>}
+          <div><dt><span lang="es">Mi rol</span><span lang="en">My role</span></dt><dd><span lang="es">{caso.rol.es}</span><span lang="en">{caso.rol.en}</span></dd></div>
+        </dl>
+      </div>
+      <figure class="case-cover__media" data-reveal="clip">
+        <img src={caso.portada.src} alt={caso.portada.alt.es} data-alt-es={caso.portada.alt.es} data-alt-en={caso.portada.alt.en} style={`object-position:${caso.portada.posicion}`} fetchpriority="high" />
+      </figure>
+    </header>
+
+    <div class="case-body" data-tone="paper">
+      <nav class="case-toc" aria-label="Partes del caso">
+        <ol>
+          {PARTES.map((p, i) => (
+            <li><a href={`#${p.id}`}><span class="case-toc__n">{String(i + 1).padStart(2, "0")}</span><span lang="es">{p.es}</span><span lang="en">{p.en}</span></a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="case-parts">
+        <div class="case-two">
+          {["encargo", "idea"].map((id) => (
+            <section id={id} class="case-part">
+              <h2 class="case-part__title"><span class="case-part__n">{parte[id].n}</span> <span lang="es">{parte[id].es}</span><span lang="en">{parte[id].en}</span></h2>
+              <p class="case-part__text" lang="es" data-reveal="lines">{c[id].es}</p>
+              <p class="case-part__text" lang="en" data-reveal="lines">{c[id].en}</p>
+            </section>
+          ))}
+        </div>
+
+        <section id="sistema" class="case-part">
+          <h2 class="case-part__title"><span class="case-part__n">{parte.sistema.n}</span> <span lang="es">{parte.sistema.es}</span><span lang="en">{parte.sistema.en}</span></h2>
+          <ul class="case-system">
+            {c.sistema.map((m: any) => (
+              <li class="case-system__item" data-reveal="fade">
+                {m.imagen
+                  ? <div class="case-system__swatch"><img src={m.imagen} alt="" loading="lazy" /></div>
+                  : <div class="case-system__swatch" style={`background:${m.color};color:${colorTexto(m.color)}`}><span>{m.color}</span></div>}
+                <p class="case-system__label"><span lang="es">{m.etiqueta.es}</span><span lang="en">{m.etiqueta.en}</span></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="piezas" class="case-part case-part--wide">
+          <h2 class="case-part__title"><span class="case-part__n">{parte.piezas.n}</span> <span lang="es">{parte.piezas.es}</span><span lang="en">{parte.piezas.en}</span></h2>
+          <div class="case-pieces">
+            <div class="case-pieces__viewport">
+              <ol class="case-pieces__track">
+                {c.piezas.map((p: any) => (
+                  <li class="piece">
+                    <figure class="piece__media" data-reveal="clip">
+                      {p.imagen
+                        ? <img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" />
+                        : <Fragment>
+                            <video lang="es" class="pv" muted loop playsinline preload="none" poster={p.video.poster.es} aria-label={p.alt.es}><source src={p.video.src.es} type="video/mp4" /></video>
+                            <video lang="en" class="pv" muted loop playsinline preload="none" poster={p.video.poster.en} aria-label={p.alt.en}><source src={p.video.src.en} type="video/mp4" /></video>
+                          </Fragment>}
+                    </figure>
+                    <p class="piece__cap"><span lang="es">{p.pie.es}</span><span lang="en">{p.pie.en}</span></p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultado" class="case-part">
+          <h2 class="case-part__title"><span class="case-part__n">{parte.resultado.n}</span> <span lang="es">{parte.resultado.es}</span><span lang="en">{parte.resultado.en}</span></h2>
+          <div class="case-results">
+            {c.resultado.map((r: any) => (
+              <div class="res" data-reveal="fade">
+                <span class={`res__n${tieneCifras(r.cifra.es) ? "" : " is-text"}`}>
+                  <span lang="es" data-reveal={tieneCifras(r.cifra.es) ? "count" : undefined}>{r.cifra.es}</span><span lang="en" data-reveal={tieneCifras(r.cifra.en) ? "count" : undefined}>{r.cifra.en}</span>
+                </span>
+                <span class="res__l"><span lang="es">{r.etiqueta.es}</span><span lang="en">{r.etiqueta.en}</span></span>
+              </div>
+            ))}
+          </div>
+          {c.enlaces.length > 0 && (
+            <div class="case-links">
+              {c.enlaces.map((e: any) => (
+                <a class="btn btn--solid" href={e.href} target="_blank" rel="noopener"><span lang="es">{e.texto.es}</span><span lang="en">{e.texto.en}</span> <span class="arr">↗</span></a>
+              ))}
+              <a class="btn btn--line" href="trabajo.html"><span lang="es">Todo el trabajo</span><span lang="en">All work</span> <span class="arr">→</span></a>
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <a class="case-next" href={`${sig.slug}.html`} data-lens="card" data-tone={textoSig === PAPEL ? "ink" : "paper"} style={`--n-bg:${sig.colores.fondo};--n-fg:${textoSig}`}>
+    <span class="case-next__txt">
+      <small><span lang="es">Siguiente caso · {nSig} de {total}</span><span lang="en">Next case · {nSig} of {total}</span></small>
+      <b class="case-next__name"><span lang="es">{nomSig.es}</span><span lang="en">{nomSig.en}</span></b>
+    </span>
+    <span class="case-next__media"><img src={sig.portada.src} alt="" loading="lazy" style={`object-position:${sig.portada.posicion}`} /></span>
+  </a>
+
+  <Fragment set:html={contacto} />
+</Base>

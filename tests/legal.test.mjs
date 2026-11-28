@@ -89,7 +89,7 @@ test("astro build fuera de producción compila aunque haya datos pendientes", ()
 test("todas las páginas de dist enlazan el aviso legal, la privacidad y las cookies", () => {
   const dist = join(raiz, "dist");
   const paginas = readdirSync(dist).filter((n) => n.endsWith(".html"));
-  assert.ok(paginas.length >= 22, `solo ${paginas.length} páginas`);
+  assert.ok(paginas.length >= 20, `solo ${paginas.length} páginas`);
   for (const f of paginas) {
     const html = readFileSync(join(dist, f), "utf8");
     for (const e of ["aviso-legal.html", "privacidad.html", "cookies.html"]) {

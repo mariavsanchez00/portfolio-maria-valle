@@ -1,18 +1,4 @@
 ---
-import Base from "../layouts/Base.astro";
-import contenido from "../content/pages/melendo.html?raw";
-import "../styles/brandboard.css";
-import "../styles/brand-fonts.css";
-import cabecera from "../content/pages/melendo.head.css?raw";
-const meta = {
-  "title": "Melendo — María Valle",
-  "description": "Identidad visual y web para Melendo, la marca de Daniel, desarrollador full-stack freelance.",
-  "canonical": "https://maria-valle-portfolio.vercel.app/melendo.html",
-  "headerActive": "trabajo",
-  "home": false
-};
+import CasePage from "../components/CasePage.astro";
 ---
-<Base {...meta}>
-  <style is:inline slot="head" set:html={cabecera}></style>
-  <Fragment set:html={contenido} />
-</Base>
+<CasePage slug="melendo" />
