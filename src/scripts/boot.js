@@ -25,7 +25,7 @@ import { playIntro, shouldPlayIntro } from "./intro.js";
 import { dockLogo } from "./header-logo.js";
 import { initWorkGallery } from "./scenes/work-gallery.js";
 import { initCasePage } from "./scenes/case-page.js";
-import { initDisciplineRing } from "./scenes/discipline-ring.js";
+import { initBrandChain } from "./scenes/brand-chain.js";
 import { initAbout } from "./scenes/about.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -56,7 +56,7 @@ mount(() => initCarousels());
 mount(() => initToolsMarquee());
 mount(() => initWorkGallery(gsap, ScrollTrigger));
 mount(() => initCasePage(gsap, ScrollTrigger));
-mount(() => initDisciplineRing(gsap, ScrollTrigger));
+mount(() => initBrandChain(gsap, ScrollTrigger));
 mount(() => initAbout(gsap, ScrollTrigger));
 
 // Entrada de la portada: solo en la primera carga del documento (nunca tras una navegación dentro de la web) y solo si

@@ -1,0 +1,47 @@
+---
+// «Así llevo una marca»: sustituye a la rueda de disciplinas. Sin JavaScript (o en pantallas pequeñas o con
+// movimiento reducido) es una lista de las seis fases, cada una con su frase y sus miniaturas enlazadas a su caso.
+// Con JavaScript, brand-chain.js añade .is-chain: la lista queda como leyenda y las casillas del anillo giran.
+import { destacados, FASES } from "../data/casos.js";
+import { piezasDeLaCadena } from "../scripts/scenes/brand-chain.js";
+
+const modulos = import.meta.glob("../content/casos/*.js", { eager: true });
+const contenidos = Object.fromEntries(destacados().map((c) => [c.slug, (modulos[`../content/casos/${c.slug}.js`] as any).default]));
+const piezas = piezasDeLaCadena(destacados(), contenidos, FASES);
+const fases = FASES.map((f, i) => ({ ...f, n: String(i + 1).padStart(2, "0"), piezas: piezas.filter((p) => p.fase === f.id) }));
+const indiceFase = (id: string) => FASES.findIndex((f) => f.id === id);
+---
+<section class="sec chain" id="asi-llevo-una-marca" data-tone="ink">
+  <div class="chain__pin">
+    <div class="chain__head">
+      <h2 class="chain__title" data-reveal="lines" lang="es">Así llevo una marca</h2>
+      <h2 class="chain__title" data-reveal="lines" lang="en">How I carry a brand</h2>
+      <p class="chain__lead" lang="es">Seis fases, las mismas en cada caso. Cada pieza lleva a su caso.</p>
+      <p class="chain__lead" lang="en">Six phases, the same in every case. Each piece leads to its case.</p>
+    </div>
+    <div class="chain__stage">
+      <div class="chain__ring">
+        {piezas.map((p) => (
+          <a class="chain__tile" href={`${p.slug}.html`} data-fase={indiceFase(p.fase)} data-lens="card">
+            <img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" />
+          </a>
+        ))}
+      </div>
+      <div class="chain__center" aria-hidden="true"></div>
+      <ol class="chain__list">
+        {fases.map((f) => (
+          <li class="chain__phase">
+            <span class="chain__phase-n">{f.n}</span>
+            <h3 class="chain__phase-name"><span lang="es">{f.nombre.es}</span><span lang="en">{f.nombre.en}</span></h3>
+            <p class="chain__phase-text"><span lang="es">{f.frase.es}</span><span lang="en">{f.frase.en}</span></p>
+            <ul class="chain__thumbs">
+              {f.piezas.map((p) => (
+                <li><a href={`${p.slug}.html`} data-lens="card"><img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" /></a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

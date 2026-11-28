@@ -22,56 +22,46 @@
 .work.is-pinned .card__media>.m{will-change:transform}
 .work.is-pinned .work__meter{padding-top:0}
 
-/* ---- Por disciplina: anillo giratorio con ventanita (src/scripts/scenes/discipline-ring.js) ----
-   Por defecto (sin JS, movimiento reducido o pantalla baja) es una lista de enlaces; con JS el script añade .is-ring. */
-.ring{padding:clamp(56px,9vh,110px) 0}
-.ring__pin{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
-.ring__title{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em;line-height:1;color:var(--fg);margin:0 0 clamp(24px,4vh,40px);text-wrap:balance}
-.ring__stage{position:relative}
-.ring__circle,.ring__mid,.ring__peek,.ring__short{display:none}
-.ring__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.ring__item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(16px,2.6vh,24px) 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font:600 clamp(20px,2.6vw,30px)/1.1 var(--font-display);letter-spacing:-.02em}
-.ring__item:hover{color:var(--accent)}
-.ring__count{font:500 14px/1.2 var(--font-body);color:var(--muted);white-space:nowrap}
+/* ---- Así llevo una marca (src/components/BrandChain.astro y src/scripts/scenes/brand-chain.js) ----
+   Por defecto (sin JS, movimiento reducido, pantalla pequeña): la lista de las seis fases con sus miniaturas.
+   Con .is-chain la sección se ancla: las casillas giran en un anillo, la fase activa sale en el centro y la lista
+   queda como leyenda abajo a la izquierda. */
+.chain{padding:clamp(56px,9vh,110px) 0}
+.chain__pin{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.chain__title{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:.95;letter-spacing:-.03em;color:var(--fg);margin:0;max-width:11ch;text-wrap:balance}
+.chain__lead{margin:16px 0 0;max-width:30ch;font-size:16px;line-height:1.5;color:var(--muted)}
+.chain__stage{position:relative;margin-top:clamp(28px,5vh,48px)}
+.chain__ring,.chain__center{display:none}
+.chain__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(20px,3vw,40px);border-top:1px solid var(--line);padding-top:clamp(20px,3vh,32px)}
+.chain__phase{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:start}
+.chain__phase-n{font:600 13px/1.6 var(--font-body);color:var(--muted);font-variant-numeric:tabular-nums}
+.chain__phase-name{font-family:var(--font-display);font-weight:600;font-size:clamp(22px,2.2vw,28px);line-height:1.1;letter-spacing:-.02em;color:var(--fg);margin:0}
+.chain__phase-text{grid-column:2;margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.chain__thumbs{grid-column:2;list-style:none;margin:14px 0 0;padding:0;display:flex;gap:10px}
+.chain__thumbs a{display:block;width:84px;aspect-ratio:3/4;border-radius:var(--r-md);overflow:hidden;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.chain__thumbs img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
+.chain__thumbs a:hover img{transform:scale(1.05)}
 
-.ring.is-ring{padding:0}
-.ring.is-ring .ring__pin{box-sizing:border-box;position:relative;max-width:none;padding:0;height:100vh;height:100svh;overflow:hidden}
-.ring.is-ring .ring__title{position:absolute;left:clamp(20px,5vw,64px);top:calc(var(--hdr-h) + 6vh);z-index:3;margin:0;max-width:9ch;font-size:clamp(26px,4.4vw,60px);line-height:.95;letter-spacing:-.03em}
-.ring.is-ring .ring__stage{position:absolute;inset:0}
-.ring.is-ring .ring__circle{display:block;position:absolute;border:1px solid var(--muted);border-radius:50%;opacity:.35;pointer-events:none}
-.ring.is-ring .ring__circle--in{opacity:.15}
-.ring.is-ring .ring__list{display:block;border:0}
-.ring.is-ring .ring__list li{display:contents}
-.ring.is-ring .ring__item{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0;border:0;white-space:nowrap;font-size:clamp(14px,1.7vw,24px);opacity:.62;will-change:transform;transition:opacity .35s var(--ease-in-out)}
-.ring.is-ring .ring__item::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .3s var(--ease-in-out)}
-.ring.is-ring .ring__item.is-on{opacity:1;color:var(--fg)}
-.ring.is-ring .ring__item.is-on::before{opacity:1}
-.ring.is-ring .ring__count{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ring.is-ring .ring__mid{display:block;position:absolute;transform:translate(-50%,-50%);text-align:center;font:500 14px/1.2 var(--font-body);color:var(--muted)}
-.ring__n{display:block;font:600 clamp(40px,6vw,84px)/1 var(--font-display);letter-spacing:-.04em;color:var(--fg)}
-
-/* ventanita: sale del título activo y enseña los ejemplos uno a uno */
-.ring.is-ring .ring__peek{display:block;position:absolute;left:0;top:0;z-index:4;width:min(260px,30vw);text-decoration:none;pointer-events:none;will-change:transform}
-.ring.is-ring .ring__peek.is-show{pointer-events:auto}
-.ring__peek-card{background:var(--mv-paper);color:var(--mv-indigo);border-radius:4px;padding:8px;box-shadow:0 22px 56px rgba(0,0,0,.4);opacity:0;transform:scale(.82) translateY(-10px);transform-origin:var(--origen,0%) 0%;transition:opacity .35s var(--ease-in-out),transform .6s var(--ease-out)}
-.ring__peek.is-show .ring__peek-card{opacity:1;transform:none}
-.ring__peek-media{position:relative;aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:var(--mv-lilac-tint)}
-.ring__peek-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(26px) scale(1.05);transition:opacity .55s var(--ease-in-out),transform .8s var(--ease-out)}
-.ring__peek-media img.on{opacity:1;transform:none}
-.ring__peek-media img.out{opacity:0;transform:translateX(-26px) scale(1.05)}
-.ring__peek-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 6px 4px}
-.ring__peek-name{display:block;font:600 14px/1.15 var(--font-display);letter-spacing:-.01em}
-.ring__peek-line{display:block;margin-top:3px;font:500 11px/1.3 var(--font-body);color:var(--mv-shadow)}
-.ring__peek-dots{display:flex;gap:4px;padding-top:5px}
-.ring__peek-dots i{width:6px;height:6px;border-radius:50%;background:var(--mv-sand);transition:background .3s var(--ease-in-out)}
-.ring__peek-dots i.on{background:var(--mv-coral)}
-
-/* pantallas estrechas: etiquetas cortas y un anillo más pequeño (el nombre completo sigue disponible para lectores de pantalla) */
-.ring.is-compact .ring__long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ring.is-compact .ring__short{display:inline}
-.ring.is-compact .ring__item{font-size:13px;gap:7px}
-.ring.is-compact .ring__title{top:calc(var(--hdr-h) + 3vh);max-width:12ch}
-.ring.is-compact .ring__peek{width:min(210px,56vw)}
+.chain.is-chain{padding:0}
+.chain.is-chain .chain__pin{box-sizing:border-box;position:relative;max-width:none;height:100vh;height:100svh;overflow:hidden;padding:0}
+.chain.is-chain .chain__head{position:absolute;left:clamp(20px,5vw,64px);top:calc(var(--hdr-h) + 6vh);z-index:3}
+.chain.is-chain .chain__stage{position:absolute;inset:0;margin:0}
+.chain.is-chain .chain__ring{display:block;position:absolute;width:0;height:0;will-change:transform}
+.chain.is-chain .chain__tile{position:absolute;left:0;top:0;aspect-ratio:3/4;border-radius:var(--r-md);overflow:hidden;background:var(--mv-indigo-700);opacity:.42;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--giro,0deg));transition:opacity .5s var(--ease-in-out),box-shadow .5s var(--ease-in-out)}
+.chain.is-chain .chain__tile img{width:100%;height:100%;object-fit:cover}
+.chain.is-chain .chain__tile.is-on{opacity:1;box-shadow:0 0 0 2px var(--mv-coral)}
+.chain.is-chain .chain__tile:focus-visible{opacity:1;outline:3px solid var(--mv-coral);outline-offset:3px}
+.chain.is-chain .chain__center{display:flex;flex-direction:column;align-items:center;text-align:center;position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.chain__center-n{font:600 13px/1 var(--font-body);color:var(--muted);font-variant-numeric:tabular-nums}
+.chain__center-name{display:block;margin:10px 0 8px;font:600 clamp(40px,5vw,72px)/1 var(--font-display);letter-spacing:-.04em;color:var(--fg)}
+.chain__center-text{font-size:15px;line-height:1.45;color:var(--muted);max-width:22ch}
+.chain.is-chain .chain__list{position:absolute;left:clamp(20px,5vw,64px);bottom:clamp(24px,5vh,48px);display:flex;flex-direction:column;gap:6px;border:0;padding:0;grid-template-columns:none}
+.chain.is-chain .chain__phase{display:flex;align-items:center;gap:10px}
+.chain.is-chain .chain__phase::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);transition:background .3s var(--ease-in-out),border-color .3s var(--ease-in-out)}
+.chain.is-chain .chain__phase.is-on::before{background:var(--mv-coral);border-color:var(--mv-coral)}
+.chain.is-chain .chain__phase-n,.chain.is-chain .chain__phase-text,.chain.is-chain .chain__thumbs{display:none}
+.chain.is-chain .chain__phase-name{font:600 15px/1.3 var(--font-body);letter-spacing:0;color:var(--muted)}
+.chain.is-chain .chain__phase.is-on .chain__phase-name{color:var(--fg)}
 
 /* ---- «Sobre mí» de la portada: el titular se ilumina palabra a palabra (src/scripts/scenes/about.js) ----
    Solo con JS: el script añade .is-lit-ready y trocea el titular. Las palabras sin iluminar y las iluminadas
