@@ -94,8 +94,8 @@ const web = "https://maria-valle-portfolio.vercel.app/";
               <li class="case-system__item" data-reveal="fade">
                 {m.imagen
                   ? <div class="case-system__swatch"><img src={m.imagen} alt="" loading="lazy" /></div>
-                  : <div class="case-system__swatch" style={`background:${m.color};color:${colorTexto(m.color)}`}><span>{m.color}</span></div>}
-                <p class="case-system__label"><span lang="es">{m.etiqueta.es}</span><span lang="en">{m.etiqueta.en}</span></p>
+                  : <div class="case-system__swatch" style={`background:${m.color}`}></div>}
+                <p class="case-system__label"><span lang="es">{m.etiqueta.es}</span><span lang="en">{m.etiqueta.en}</span>{m.color && <span class="case-system__hex">{m.color}</span>}</p>
               </li>
             ))}
           </ul>

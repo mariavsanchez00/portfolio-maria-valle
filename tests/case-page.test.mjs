@@ -89,3 +89,21 @@ test("las cifras con números de los casos completos cuentan al entrar", () => {
     }
   }
 });
+
+test("«Siguiente caso»: el texto pequeño toma el color del caso, no el gris global de <small>", async () => {
+  const { reglas } = await import("./helpers/dom.mjs");
+  const { cssDeDist } = await import("./helpers/paginas.mjs");
+  const lista = reglas(cssDeDist());
+  const regla = lista.find((r) => r.selectores.some((s) => /^\.case-next small$/.test(s.trim())) && r.decl.color);
+  assert.ok(regla, "no hay color para .case-next small");
+  assert.match(regla.decl.color, /inherit|var\(--n-fg\)/);
+});
+
+test("las muestras de color del sistema no llevan texto encima (el código va en la etiqueta)", () => {
+  for (const caso of destacados()) {
+    const html = leerDist(caso.slug);
+    for (const m of html.matchAll(/<div class="case-system__swatch" style="[^"]*">([\s\S]*?)<\/div>/g)) {
+      assert.equal(m[1].replace(/<[^>]*>/g, "").trim(), "", `${caso.slug}: texto sobre una muestra de color`);
+    }
+  }
+});

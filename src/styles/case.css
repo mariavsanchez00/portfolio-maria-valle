@@ -39,6 +39,7 @@
 .case-system__swatch{aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--bg-sunken);display:flex;align-items:flex-end;padding:14px;font:600 13px/1 var(--font-body);position:relative}
 .case-system__swatch img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
 .case-system__label{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--fg)}
+.case-system__hex{display:block;margin-top:2px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* ---- Las piezas: por defecto, fila con scroll horizontal y snap ---- */
 .case-part--wide{padding-inline:0}
@@ -62,7 +63,7 @@
 /* ---- Siguiente caso ---- */
 .case-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(320px,52vh,520px);background:var(--n-bg);color:var(--n-fg);text-decoration:none}
 .case-next__txt{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,6vh,64px) clamp(20px,4vw,56px)}
-.case-next small{font-size:14px;font-weight:600;opacity:.8}
+.case-next small{font-size:14px;font-weight:600;color:inherit}
 .case-next__name{font-family:var(--font-display);font-weight:600;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.04em}
 .case-next__media{position:relative;overflow:hidden}
 .case-next__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}

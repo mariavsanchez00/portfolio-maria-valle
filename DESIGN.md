@@ -84,14 +84,11 @@ components:
     textColor: "{colors.ink-night}"
     rounded: "{rounded.md}"
     padding: "15px 26px"
-  chip:
-    backgroundColor: "#FFFFFF"
-    textColor: "{colors.indigo-ink}"
-    rounded: "{rounded.md}"
-    padding: "11px 16px"
-  chip-active:
+  case-card:
     backgroundColor: "{colors.indigo-ink}"
     textColor: "{colors.paper}"
+    rounded: "{rounded.lg}"
+    padding: "0"
   result-tile:
     backgroundColor: "transparent"
     textColor: "{colors.indigo-ink}"
@@ -114,7 +111,8 @@ El movimiento es parte del diseño, pero nunca obligatorio: la web se lee comple
 - Titulares en Syne 600 con tracking negativo; texto en 16 px. Sin etiquetas pequeñas sobre los titulares (nada de «eyebrows»).
 - Una sola geometría: esquinas de 4 px como máximo y hairlines de 1 px. Los círculos solo son círculos (puntos, lente, anillo).
 - Coral como único acento cálido; lavanda para estados y secundarios.
-- Escenas con una forma de moverse cada una: galería horizontal anclada, anillo de disciplinas con ventanita, cifras que cuentan y transición circular entre páginas.
+- Seis casos completos con la misma estructura (encargo, idea, sistema, piezas, resultado) y el resto en un archivo compacto; cada caso lleva al siguiente.
+- Escenas con una forma de moverse cada una: galería horizontal anclada de tarjetas verticales, la cadena «Así llevo una marca», piezas en horizontal dentro de cada caso, cifras que cuentan y transición circular entre páginas.
 - Cifras de resultado grandes, en una sola fila, siempre con su etiqueta.
 - Bilingüe: cada bloque de texto existe en ES y EN con la misma jerarquía.
 
@@ -181,8 +179,18 @@ Contenedor centrado de 1280 px con márgenes laterales fluidos (`clamp(20px, 4vw
 ### Escenas de la portada
 Cada escena funciona sin JavaScript (lista de enlaces, fila con scroll horizontal y snap) y el script solo la mejora, solo con puntero fino, pantalla ancha y movimiento completo:
 - **Entrada:** un anillo que se cierra, el logo que se acopla a la cabecera y el titular que sube por líneas (`src/scripts/intro.js`). Solo en la primera carga del documento.
-- **Trabajo seleccionado:** galería horizontal anclada; las tarjetas pasan de lado a lado mientras se hace scroll, con un contador y una barra de avance (`scenes/work-gallery.js`).
-- **Por disciplina:** anillo giratorio sobre fondo índigo, con una ventanita que muestra un caso de la disciplina activa (`scenes/discipline-ring.js`).
+- **Marcas, de principio a fin:** galería horizontal anclada con las tarjetas verticales de los seis casos completos; pasan de lado a lado mientras se hace scroll, con un contador y una barra de avance (`FeaturedCards.astro`, `scenes/work-gallery.js`).
+- **Así llevo una marca:** sobre índigo, un anillo de piezas reales de los casos gira con el scroll; la fase activa (idea, identidad, papel, espacio, web, redes) sale grande en el centro y sus piezas se encienden. Sin JavaScript es la lista de las seis fases con sus miniaturas (`BrandChain.astro`, `scenes/brand-chain.js`).
+- **Más trabajo:** el archivo en filas (nombre, disciplinas, año); con ratón, la fila señalada enseña su miniatura (`ArchiveList.astro`, `scenes/archive-peek.js`).
+
+### Ficha de caso completo
+Una sola plantilla para los seis destacados (`CasePage.astro`, `src/styles/case.css`, `scenes/case-page.js`). Los datos viven en `src/data/casos.js` y el contenido en `src/content/casos/<slug>.js`.
+1. **Portada** a pantalla completa con el color de la marca, nombre, una línea y tres datos; a la derecha, la imagen protagonista vertical.
+2. **Índice lateral** fijo (01 El encargo, 02 La idea, 03 El sistema, 04 Las piezas, 05 El resultado) que marca la parte que se lee; en móvil, una fila fija bajo la cabecera.
+3. **Las piezas** se anclan y pasan de lado a lado con el scroll en pantallas anchas; si no, fila con snap.
+4. **Siguiente caso** a todo el ancho con su color y su portada; el sexto lleva al primero.
+
+Las fichas del archivo conservan su cuerpo y su miga es «Trabajo / Más trabajo»; su anterior/siguiente recorre solo el archivo.
 - **Sobre mí:** palabras que se encienden con el scroll (`scenes/about.js`).
 
 ## Elevation & Depth
@@ -193,10 +201,10 @@ Casi plana. La profundidad se transmite con el cambio de tono (papel, índigo), 
 - **Apenas** (`0 1px 2px rgba(41,32,79,.06)`): cabecera al hacer scroll y selector de idioma.
 - **Reposo** (`0 2px 6px rgba(41,32,79,.08)`): tarjetas en reposo.
 - **Flotante** (`0 8px 24px rgba(41,32,79,.10)`): paneles y teléfonos de mockup.
-- **Ventanita** (`0 22px 56px rgba(0,0,0,.4)`): la ventanita del anillo sobre el fondo índigo.
+- **Miniatura** (`0 18px 48px rgba(41,32,79,.14)`): la miniatura de las filas de «Más trabajo».
 
 ### Named Rules
-**The Tinted Shadow Rule.** Ninguna sombra sobre papel es gris neutro: siempre `rgba(41, 32, 79, …)`. Sobre índigo, la sombra negra de la ventanita es la única excepción.
+**The Tinted Shadow Rule.** Ninguna sombra es gris neutro: siempre `rgba(41, 32, 79, …)`.
 
 ## Shapes
 
@@ -223,14 +231,14 @@ Los tokens viven en `src/scripts/motion.js` y, para CSS, en `colors_and_type.css
 - **Ghost (`btn--ghost`):** borde y texto papel sobre fondos índigo.
 - **Press:** `scale(.97)`. La flecha avanza 3 px con curva de muelle.
 
-### Chips (filtros)
-- **Style:** fondo blanco con borde `#CFCABE`, esquinas de 4 px, 14 px 600; el contador va en 12 px.
-- **State:** activo en índigo con texto papel; el filtro se anuncia con `aria-pressed` y vive en el `#ancla` de la dirección.
+### Cards (casos completos)
+- **Shape:** vertical 3:4, 4 px de esquina, fondo del color de la marca, portada recortada con su `object-position`, logo arriba a la izquierda y número arriba a la derecha. El zoom de la imagen es lento (1 s).
+- **Hover:** con ratón, la portada cambia a una segunda pieza con un fundido de 0,5 s; con movimiento reducido no hay fundido.
+- **Body:** nombre en Syne 600, flecha que se desplaza 5 px y disciplinas con el año.
+- **Size:** en la galería anclada, `min(30vw, 56vh × 0,75)` de ancho; en Trabajo, rejilla de 3, 2 y 1 columnas.
 
-### Cards (proyectos)
-- **Corner Style:** 4 px sobre una imagen 4:3; el zoom de la imagen es lento (1 s). En la galería de la portada, las tarjetas miden `min(38vw, 56vh)` cuando está anclada.
-- **Body:** nombre en Syne 600, flecha que se desplaza 5 px, meta en gris y una línea de resultado con puntito coral.
-- **Border / Shadow:** sin borde; sin sombra en reposo.
+### Archive rows (Más trabajo)
+- Filas con hairline de 1 px: nombre en Syne 600 (20–28 px), disciplinas y año en el color secundario. El nombre se desplaza 8 px al señalar la fila; la miniatura 3:4 es decorativa (`alt=""`).
 
 ### Result tiles (cifras)
 - **Style:** borde de 1 px, 4 px de esquina y sin relleno; cifra en Syne que se ajusta al ancho del contenedor para no partirse, etiqueta de 15 px debajo. Las cifras cuentan al entrar en pantalla.

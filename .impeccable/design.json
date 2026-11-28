@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T09:28:24Z",
+  "generatedAt": "2026-11-28T10:28:46Z",
   "title": "Design System: María Valle — Portfolio",
   "extensions": {
     "colorMeta": {
@@ -173,9 +173,9 @@
         "purpose": "Paneles y teléfonos de mockup."
       },
       {
-        "name": "ventanita",
-        "value": "0 22px 56px rgba(0,0,0,.4)",
-        "purpose": "Ventanita del anillo de disciplinas sobre el fondo índigo."
+        "name": "miniatura",
+        "value": "0 18px 48px rgba(41,32,79,.14)",
+        "purpose": "Miniatura de las filas de «Más trabajo»."
       }
     ],
     "motion": [
@@ -251,20 +251,12 @@
       "css": ".ds-btn-coral{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--font-body,'DM Sans',sans-serif);padding:15px 26px;border-radius:4px;text-decoration:none;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1);border:1.5px solid transparent;background:var(--mv-coral,#F1997B);color:var(--mv-ink,#1A1535)}.ds-btn-coral:hover{background:var(--mv-paper,#FAF8F3);color:var(--mv-indigo,#29204F)}.ds-btn-coral:focus-visible{outline:3px solid var(--mv-indigo,#29204F);outline-offset:2px}.ds-btn-coral:active{transform:scale(.97)}"
     },
     {
-      "name": "Chip de filtro",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Filtro por disciplina en Trabajo.",
-      "html": "<button class=\"ds-chip is-active\">Todo <small>16</small></button> <button class=\"ds-chip\">Branding <small>5</small></button>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font-body,'DM Sans',sans-serif);color:var(--mv-indigo,#29204F);background:#fff;border:1px solid var(--border-default,#CFCABE);padding:11px 16px;border-radius:4px;cursor:pointer;transition:all 240ms cubic-bezier(.22,1,.36,1)}.ds-chip small{font-size:12px;color:var(--fg-2,#4A4358);font-weight:600}.ds-chip:hover{border-color:var(--mv-indigo,#29204F)}.ds-chip:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:2px}.ds-chip.is-active{background:var(--mv-indigo,#29204F);border-color:var(--mv-indigo,#29204F);color:var(--mv-paper,#FAF8F3)}.ds-chip.is-active small{color:var(--mv-lavender-100,#DCDBEC)}"
-    },
-    {
-      "name": "Tarjeta de proyecto",
+      "name": "Tarjeta de caso",
       "kind": "card",
       "refersTo": "",
-      "description": "Cada caso en la rejilla de trabajo: imagen 4:3, nombre, meta y línea de resultado.",
-      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card__media\"></div><div class=\"ds-card__body\"><h3 class=\"ds-card__name\">Kroma Living</h3><span class=\"ds-card__arrow\">→</span></div><p class=\"ds-card__meta\"><span>Branding · Web · Redes</span><span>2026</span></p><p class=\"ds-card__stat\">Marca, web y redes en unos 2 meses</p></a>",
-      "css": ".ds-card{display:block;width:320px;text-decoration:none;color:inherit}.ds-card__media{aspect-ratio:4/3;border-radius:4px;background:var(--bg-sunken,#F2EFEA)}.ds-card__body{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}.ds-card__name{font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:24px;letter-spacing:-.015em;line-height:1.1;margin:0;color:var(--mv-indigo,#29204F)}.ds-card__arrow{font-size:20px;color:var(--mv-indigo,#29204F);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-card:hover .ds-card__arrow{transform:translateX(5px)}.ds-card:hover .ds-card__name{color:var(--mv-lavender,#7775B5)}.ds-card:focus-visible{outline:3px solid var(--mv-lavender,#7775B5);outline-offset:4px;border-radius:4px}.ds-card__meta{display:flex;gap:6px 14px;margin:6px 0 0;font-size:14px;color:var(--fg-2,#4A4358)}.ds-card__meta span+span::before{content:'·';margin-right:14px;color:var(--fg-3,#B6B1A6)}.ds-card__stat{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mv-ink,#1A1535);display:flex;gap:10px;align-items:center}.ds-card__stat::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mv-coral,#F1997B);flex-shrink:0}"
+      "description": "Cada caso completo: tarjeta vertical 3:4 con el color, la portada y el logo de la marca, número, nombre y disciplinas.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card__media\"><span class=\"ds-card__num\">01</span></div><div class=\"ds-card__body\"><h3 class=\"ds-card__name\">Kroma Living</h3><span class=\"ds-card__arrow\">→</span></div><p class=\"ds-card__meta\"><span>Identidad · Manual · Web · Redes</span><span>2026</span></p></a>",
+      "css": ".ds-card{display:block;width:260px;text-decoration:none;color:inherit}.ds-card__media{position:relative;aspect-ratio:3/4;border-radius:4px;background:#1D1C3B}.ds-card__num{position:absolute;top:14px;right:14px;font:600 12px/1 system-ui;background:#FAF8F3;color:#29204F;padding:7px 10px;border-radius:4px}.ds-card__body{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}.ds-card__name{font-family:var(--font-display,Syne,Georgia,serif);font-weight:600;font-size:24px;letter-spacing:-.015em;line-height:1.1;margin:0;color:#29204F}.ds-card__arrow{font-size:20px;color:#29204F;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.ds-card:hover .ds-card__arrow{transform:translateX(5px)}.ds-card:focus-visible{outline:3px solid #7775B5;outline-offset:4px;border-radius:4px}.ds-card__meta{display:flex;gap:6px 14px;margin:6px 0 0;font-size:14px;color:#4A4358}"
     },
     {
       "name": "Cifra de resultado",
@@ -291,7 +283,7 @@
       "Titulares en Syne 600 con tracking negativo; texto en 16 px; sin etiquetas pequeñas sobre los titulares.",
       "Una sola geometría: esquinas de 4 px como máximo y hairlines de 1 px; los círculos solo son círculos.",
       "Coral como único acento cálido; lavanda para estados y secundarios.",
-      "Escenas con una forma de moverse cada una (galería horizontal, anillo de disciplinas, cifras que cuentan) y versión completa sin JavaScript.",
+      "Seis casos completos con la misma estructura (encargo, idea, sistema, piezas, resultado), tarjetas verticales y la cadena «Así llevo una marca»; el resto en un archivo compacto.",
       "Bilingüe: cada bloque de texto existe en ES y EN con la misma jerarquía."
     ],
     "rules": [
