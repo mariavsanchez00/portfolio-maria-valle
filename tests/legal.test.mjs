@@ -39,7 +39,7 @@ test("las tres páginas legales dan texto en español e inglés y se enlazan ent
     assert.match(es, new RegExp(`Última actualización: ${fechaLarga(datos.fecha_actualizacion, "es-ES")}`));
     assert.match(en, new RegExp(`Last updated: ${fechaLarga(datos.fecha_actualizacion, "en-GB")}`));
   }
-  assert.match(renderLegal("aviso-legal", datos).es, /href="privacidad.html"[\s\S]*href="cookies.html"/);
+  assert.match(renderLegal("aviso-legal", datos).es, /href="privacidad"[\s\S]*href="cookies"/);
   assert.throws(() => renderLegal("otra", datos), /otra/);
 });
 
@@ -114,7 +114,7 @@ test("todas las páginas de dist enlazan el aviso legal, la privacidad y las coo
   assert.ok(paginas.length >= 20, `solo ${paginas.length} páginas`);
   for (const f of paginas) {
     const html = readFileSync(join(dist, f), "utf8");
-    for (const e of ["aviso-legal.html", "privacidad.html", "cookies.html"]) {
+    for (const e of ["aviso-legal", "privacidad", "cookies"]) {
       assert.ok(html.includes(`href="${e}"`), `${f} no enlaza a ${e}`);
     }
   }

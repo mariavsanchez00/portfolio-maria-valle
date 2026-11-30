@@ -80,7 +80,7 @@ test("la portada lleva «Así llevo una marca» sobre índigo, con las seis fase
       assert.ok(fases[i].includes(f.nombre[l]), `${f.id}: falta el nombre en ${l}`);
       assert.ok(fases[i].includes(f.frase[l]), `${f.id}: falta la frase en ${l}`);
     }
-    const enlaces = [...fases[i].matchAll(/<a[^>]*href="([^"]+)\.html"/g)].map((m) => m[1]);
+    const enlaces = [...fases[i].matchAll(/<a[^>]*href="([^"#]+)"/g)].map((m) => m[1]);
     assert.ok(enlaces.length >= 1, `${f.id}: sin miniaturas`);
     for (const e of enlaces) assert.ok(CASOS.some((c) => c.slug === e), `${f.id}: ${e} no es un caso`);
   });

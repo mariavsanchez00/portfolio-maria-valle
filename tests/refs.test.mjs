@@ -37,7 +37,9 @@ test("todo lo que enlazan las páginas y las hojas de estilo de dist existe en d
       if (!limpia) continue;
       const destino = limpia.startsWith("/") ? join(dist, limpia) : resolve(dirname(archivo), limpia);
       comprobadas++;
-      if (existsSync(destino) && !statSync(destino).isDirectory()) continue;
+      // Direcciones limpias (cleanUrls de Vercel): «trabajo» es dist/trabajo.html y «./» es dist/index.html.
+      const candidatos = [destino, `${destino}.html`, join(destino, "index.html")];
+      if (candidatos.some((c) => existsSync(c) && !statSync(c).isDirectory())) continue;
       const nombre = relative(dist, destino).replaceAll("\\", "/");
       (conocida(origen, nombre) ? avisos : rotas).push(`${origen} → ${ref}`);
     }

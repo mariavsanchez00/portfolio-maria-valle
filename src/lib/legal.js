@@ -37,19 +37,19 @@ export function fechaLarga(iso, locale) {
 /** Título, descripción y archivo público de cada página legal. */
 export const paginasLegales = {
   "aviso-legal": {
-    archivo: "aviso-legal.html",
+    archivo: "aviso-legal",
     tituloEs: "Aviso legal",
     tituloEn: "Legal notice",
     descripcion: "Aviso legal de María Valle: titular, condiciones de uso, propiedad intelectual y legislación aplicable.",
   },
   privacidad: {
-    archivo: "privacidad.html",
+    archivo: "privacidad",
     tituloEs: "Política de privacidad",
     tituloEn: "Privacy policy",
     descripcion: "Política de privacidad de María Valle: responsable, datos que se tratan, finalidades, destinatarios y derechos.",
   },
   cookies: {
-    archivo: "cookies.html",
+    archivo: "cookies",
     tituloEs: "Política de cookies",
     tituloEn: "Cookie policy",
     descripcion: "Política de cookies de María Valle: esta web no instala cookies; solo recuerda tu idioma en tu navegador.",
@@ -74,7 +74,7 @@ ${titular(d, false)}
 <h2>Responsabilidad</h2>
 <p>La titular procura que la información sea exacta y esté actualizada, pero no garantiza la ausencia de errores ni la disponibilidad continua del sitio. Los enlaces a sitios de terceros, como LinkedIn o las webs de los proyectos, se ofrecen como información: la titular no controla sus contenidos ni responde de ellos.</p>
 <h2>Protección de datos y cookies</h2>
-<p>El tratamiento de datos personales se explica en la <a href="privacidad.html">política de privacidad</a> y el uso de almacenamiento en el dispositivo, en la <a href="cookies.html">política de cookies</a>.</p>
+<p>El tratamiento de datos personales se explica en la <a href="privacidad">política de privacidad</a> y el uso de almacenamiento en el dispositivo, en la <a href="cookies">política de cookies</a>.</p>
 <h2>Legislación aplicable</h2>
 <p>Este aviso se rige por la ley española.</p>
 <p class="legal__upd">Última actualización: ${fecha}.</p>`,
@@ -87,7 +87,7 @@ ${titular(d, true)}
 <h2>Liability</h2>
 <p>The owner aims to keep the information accurate and up to date, but does not guarantee the absence of errors or the continuous availability of the site. Links to third-party sites, such as LinkedIn or project websites, are provided for information: the owner does not control their content or answer for it.</p>
 <h2>Data protection and cookies</h2>
-<p>How personal data is processed is explained in the <a href="privacidad.html">privacy policy</a>, and the use of storage on your device in the <a href="cookies.html">cookie policy</a>.</p>
+<p>How personal data is processed is explained in the <a href="privacidad">privacy policy</a>, and the use of storage on your device in the <a href="cookies">cookie policy</a>.</p>
 <h2>Applicable law</h2>
 <p>This notice is governed by Spanish law.</p>
 <p class="legal__upd">Last updated: ${fecha}.</p>`,
@@ -145,7 +145,7 @@ Son preferencias que pides tú al usar la web: no sirven para identificarte ni p
 <h2>Cómo gestionarlo</h2>
 <p>Desde los ajustes de tu navegador puedes ver y borrar los datos que un sitio guarda en tu dispositivo y bloquear las cookies de cualquier web.</p>
 <h2>Cambios</h2>
-<p>Si en el futuro se añade un servicio que use cookies no exentas, se pedirá tu consentimiento antes de cargarlo y se actualizará esta política. Más información sobre tus datos en la <a href="privacidad.html">política de privacidad</a>.</p>
+<p>Si en el futuro se añade un servicio que use cookies no exentas, se pedirá tu consentimiento antes de cargarlo y se actualizará esta política. Más información sobre tus datos en la <a href="privacidad">política de privacidad</a>.</p>
 <p class="legal__upd">Última actualización: ${fecha}.</p>`,
     en: (_d, fecha) => `<h2>What this website uses</h2>
 <ul>
@@ -163,7 +163,7 @@ They are preferences you ask for by using the site: they are not used to identif
 <h2>How to manage it</h2>
 <p>From your browser settings you can see and delete the data a site stores on your device and block cookies from any website.</p>
 <h2>Changes</h2>
-<p>If a service that uses non-exempt cookies is added in the future, your consent will be requested before it loads and this policy will be updated. More about your data in the <a href="privacidad.html">privacy policy</a>.</p>
+<p>If a service that uses non-exempt cookies is added in the future, your consent will be requested before it loads and this policy will be updated. More about your data in the <a href="privacidad">privacy policy</a>.</p>
 <p class="legal__upd">Last updated: ${fecha}.</p>`,
   },
 };

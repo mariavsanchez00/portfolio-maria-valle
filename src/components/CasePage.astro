@@ -57,12 +57,12 @@ if (inicio < 0) throw new Error("No se encuentra el bloque de contacto en sobre-
 const contacto = sobreMi.slice(inicio);
 const web = "https://maria-valle-portfolio.vercel.app/";
 ---
-<Base title={`${nom.es} — María Valle`} description={c.linea.es} canonical={`${web}${slug}.html`} headerActive="trabajo">
+<Base title={`${nom.es} — María Valle`} description={c.linea.es} canonical={`${web}${slug}`} headerActive="trabajo">
   <article class="cs" style={`--c-bg:${caso.colores.fondo};--c-fg:${texto};--c-acc:${caso.colores.acento}`}>
     <header class="case-cover" data-tone={texto === PAPEL ? "ink" : "paper"}>
       <div class="case-cover__txt">
         <nav class="crumbs case-cover__crumbs" aria-label="Ruta">
-          <a href="trabajo.html"><span lang="es">Trabajo</span><span lang="en">Work</span></a><span>/</span><span><span lang="es">{n} de {total}</span><span lang="en">{n} of {total}</span></span>
+          <a href="trabajo"><span lang="es">Trabajo</span><span lang="en">Work</span></a><span>/</span><span><span lang="es">{n} de {total}</span><span lang="en">{n} of {total}</span></span>
         </nav>
         {nom.es === nom.en
           ? <h1 class="case-cover__title" data-reveal="lines">{nom.es}</h1>
@@ -167,7 +167,7 @@ const web = "https://maria-valle-portfolio.vercel.app/";
               {c.enlaces.map((e: any) => (
                 <a class="btn btn--solid" href={e.href} target="_blank" rel="noopener"><span lang="es">{e.texto.es}</span><span lang="en">{e.texto.en}</span> <span class="arr">↗</span></a>
               ))}
-              <a class="btn btn--line" href="trabajo.html"><span lang="es">Todo el trabajo</span><span lang="en">All work</span> <span class="arr">→</span></a>
+              <a class="btn btn--line" href="trabajo"><span lang="es">Todo el trabajo</span><span lang="en">All work</span> <span class="arr">→</span></a>
             </div>
           )}
         </section>
@@ -175,7 +175,7 @@ const web = "https://maria-valle-portfolio.vercel.app/";
     </div>
   </article>
 
-  <a class="case-next" href={`${sig.slug}.html`} data-lens="card" data-tone={textoSig === PAPEL ? "ink" : "paper"} style={`--n-bg:${sig.colores.fondo};--n-fg:${textoSig}`}>
+  <a class="case-next" href={sig.slug} data-lens="card" data-tone={textoSig === PAPEL ? "ink" : "paper"} style={`--n-bg:${sig.colores.fondo};--n-fg:${textoSig}`}>
     <span class="case-next__txt">
       <small><span lang="es">Siguiente caso · {nSig} de {total}</span><span lang="en">Next case · {nSig} of {total}</span></small>
       <b class="case-next__name"><span lang="es">{nomSig.es}</span><span lang="en">{nomSig.en}</span></b>

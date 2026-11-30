@@ -12,7 +12,7 @@ const casos = archivo();
     <ul class="archive__list">
       {casos.map((c) => (
         <li>
-          <a class="archive__row" href={`${c.slug}.html`} data-reveal="fade">
+          <a class="archive__row" href={c.slug} data-reveal="fade">
             <h3 class="archive__name">{c.nombre}</h3>
             <span class="archive__disc"><span lang="es">{c.disciplinas.es}</span><span lang="en">{c.disciplinas.en}</span></span>
             <span class="archive__year">{c.anio ?? ""}</span>

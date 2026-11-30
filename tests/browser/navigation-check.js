@@ -71,7 +71,7 @@
       const enSiguiente = await ir(siguiente, () => location.pathname === destino && document.querySelector("article.cs"), "llegar al siguiente caso");
 
       // 3) A Trabajo desde la cabecera y, si hay archivo, a una de sus fichas.
-      const enTrabajo = await ir(document.querySelector('.hdr a[href$="trabajo.html"]'), () => location.pathname.endsWith("trabajo.html"), "llegar a Trabajo");
+      const enTrabajo = await ir(document.querySelector('.hdr a[href="trabajo"]'), () => /\/trabajo(\.html)?$/.test(location.pathname), "llegar a Trabajo");
       let enArchivo = null;
       const fila = document.querySelectorAll(".archive__row")[i % 8];
       if (fila) {

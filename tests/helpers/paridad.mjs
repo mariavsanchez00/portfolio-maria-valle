@@ -46,6 +46,10 @@ export const ENLACES_FUSIONADOS = {
   "redes-consultora-inmobiliaria.html": "consultora-inmobiliaria.html",
 };
 
+// Excepción: direcciones limpias (30-11-2026). Los enlaces a páginas de la web van sin «.html» («trabajo», «./» para la
+// portada); en las dos versiones se comparan ya así.
+const limpiaEnlace = (v) => v.replace(/^([a-z0-9-]+)\.html(#.*)?$/, (_, n, frag = "") => (n === "index" ? "./" : n) + frag);
+
 const ATRIBUTOS = ["alt", "data-alt-es", "data-alt-en", "aria-label", "href", "src", "poster", "data-src", "lang", "title"];
 
 // Excepción: los niveles de encabezado (h1–h6) se arreglaron a propósito; su orden lo vigila design-rules.test.mjs.
@@ -60,7 +64,8 @@ export function firma(html, { legacy }) {
     if (t.tipo === "texto") texto.push(t.texto);
     else if (t.tipo === "abre" && t.nombre !== "script") for (const a of ATRIBUTOS) {
         if (!(a in t.attrs)) continue;
-        const valor = legacy && a === "href" ? (ENLACES_FUSIONADOS[t.attrs[a]] ?? t.attrs[a]) : t.attrs[a];
+        let valor = legacy && a === "href" ? (ENLACES_FUSIONADOS[t.attrs[a]] ?? t.attrs[a]) : t.attrs[a];
+        if (a === "href") valor = limpiaEnlace(valor);
         atributos.push(`${/^h[1-6]$/.test(t.nombre) ? "h" : t.nombre}[${a}]=${valor}`);
       }
   }

@@ -38,7 +38,7 @@ for (const [i, caso] of destacados().entries()) {
     const html = leerDist(slug);
     assert.match(html, new RegExp(`0${i + 1} de 06`));
     assert.match(html, new RegExp(`0${i + 1} of 06`));
-    assert.match(html, new RegExp(`<a class="case-next"[^>]*href="${siguiente(slug).slug}\\.html"`));
+    assert.match(html, new RegExp(`<a class="case-next"[^>]*href="${siguiente(slug).slug}"`));
   });
 
   test(`${slug}: cada texto en español tiene su versión en inglés y cada imagen informativa su alt bilingüe`, () => {
@@ -58,23 +58,24 @@ for (const [i, caso] of destacados().entries()) {
   test(`${slug}: lleva el bloque de contacto común y los enlaces legales`, () => {
     const html = leerDist(slug);
     assert.match(html, /<section class="wrap" id="contacto" data-tone="ink">/);
-    for (const p of ["aviso-legal", "privacidad", "cookies"]) assert.match(html, new RegExp(`href="/?${p}\\.html"`));
+    for (const p of ["aviso-legal", "privacidad", "cookies"]) assert.match(html, new RegExp(`href="/?${p}"`));
   });
 }
 
 test("las URLs fusionadas y las antiguas redirigen en un solo salto a una página que existe", () => {
   const { redirects } = JSON.parse(readFileSync(join(raiz, "vercel.json"), "utf8"));
   const destino = Object.fromEntries(redirects.map((r) => [r.source, r.destination]));
-  assert.equal(destino["/blink-web.html"], "/blink-malaga.html");
-  assert.equal(destino["/marca-en-papel.html"], "/consultora-inmobiliaria.html");
-  assert.equal(destino["/redes-consultora-inmobiliaria.html"], "/consultora-inmobiliaria.html");
+  assert.equal(destino["/blink-web.html"], "/blink-malaga");
+  assert.equal(destino["/marca-en-papel.html"], "/consultora-inmobiliaria");
+  assert.equal(destino["/redes-consultora-inmobiliaria.html"], "/consultora-inmobiliaria");
   for (const s of ["/proyectos/activum-en-papel.html", "/proyectos/activum-redes.html", "/activum-en-papel.html", "/activum-redes.html"]) {
-    assert.equal(destino[s], "/consultora-inmobiliaria.html", s);
+    assert.equal(destino[s], "/consultora-inmobiliaria", s);
   }
   const sources = new Set(redirects.map((r) => r.source));
   for (const r of redirects) {
     assert.ok(!sources.has(r.destination), `cadena: ${r.source} → ${r.destination} → …`);
-    assert.ok(existsSync(join(raiz, "dist", r.destination.replace(/^\//, ""))), `${r.source} lleva a ${r.destination}, que no existe`);
+    // Direcciones limpias (cleanUrls): «/kroma-living» se sirve desde dist/kroma-living.html.
+    assert.ok(existsSync(join(raiz, "dist", `${r.destination.replace(/^\//, "")}.html`)), `${r.source} lleva a ${r.destination}, que no existe`);
   }
 });
 

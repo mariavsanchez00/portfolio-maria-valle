@@ -23,7 +23,7 @@ const indiceFase = (id: string) => FASES.findIndex((f) => f.id === id);
     <div class="chain__stage">
       <div class="chain__ring">
         {piezas.map((p) => (
-          <a class="chain__tile" href={`${p.slug}.html`} data-fase={indiceFase(p.fase)} data-lens="card">
+          <a class="chain__tile" href={p.slug} data-fase={indiceFase(p.fase)} data-lens="card">
             <img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" />
           </a>
         ))}
@@ -37,7 +37,7 @@ const indiceFase = (id: string) => FASES.findIndex((f) => f.id === id);
             <p class="chain__phase-text"><span lang="es">{f.frase.es}</span><span lang="en">{f.frase.en}</span></p>
             <ul class="chain__thumbs">
               {f.piezas.map((p) => (
-                <li><a href={`${p.slug}.html`} data-lens="card"><img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" /></a></li>
+                <li><a href={p.slug} data-lens="card"><img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" /></a></li>
               ))}
             </ul>
           </li>

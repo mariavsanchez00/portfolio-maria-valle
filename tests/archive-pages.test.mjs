@@ -10,11 +10,11 @@ for (const caso of archivo()) {
     const miga = html.match(/<nav class="crumbs"[\s\S]*?<\/nav>/)?.[0] ?? "";
     assert.match(miga, /Más trabajo/);
     assert.match(miga, /More work/);
-    assert.match(miga, /href="trabajo\.html#mas-trabajo"/);
+    assert.match(miga, /href="trabajo#mas-trabajo"/);
     const pn = html.match(/<nav class="wrap pn"[\s\S]*?<\/nav>/)?.[0] ?? "";
-    assert.match(pn, new RegExp(`<a class="prev" href="${anterior(caso.slug).slug}\\.html"`));
-    assert.match(pn, new RegExp(`<a class="next" href="${siguiente(caso.slug).slug}\\.html"`));
+    assert.match(pn, new RegExp(`<a class="prev" href="${anterior(caso.slug).slug}"`));
+    assert.match(pn, new RegExp(`<a class="next" href="${siguiente(caso.slug).slug}"`));
     assert.equal((pn.match(/<a[^>]*data-reveal="fade"/g) ?? []).length, 2);
-    for (const f of fusionadas) assert.doesNotMatch(html, new RegExp(`href="${f}\\.html"`), `${caso.slug} enlaza a ${f}`);
+    for (const f of fusionadas) assert.doesNotMatch(html, new RegExp(`href="${f}(?:\\.html)?"`), `${caso.slug} enlaza a ${f}`);
   });
 }

@@ -26,7 +26,7 @@ test("la portada lleva los seis destacados en tarjetas verticales, en su orden, 
   assert.equal(tarjetas.length, 6);
   destacados().forEach((caso, i) => {
     const t = tarjetas[i];
-    assert.match(t, new RegExp(`href="${caso.slug}\\.html"`), `tarjeta ${i + 1}`);
+    assert.match(t, new RegExp(`href="${caso.slug}"`), `tarjeta ${i + 1}`);
     assert.match(t, new RegExp(`<span class="card__num"[^>]*>0${i + 1}</span>`));
     assert.match(t, new RegExp(`--c-bg:${caso.colores.fondo}`));
     const nombre = typeof caso.nombre === "string" ? caso.nombre : caso.nombre.es;

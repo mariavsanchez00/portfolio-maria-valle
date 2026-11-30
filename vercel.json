@@ -2,85 +2,166 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/proyectos/ride-the-wave.html",
-      "destination": "/ride-the-wave.html",
+      "destination": "/ride-the-wave",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/ride-the-wave",
+      "destination": "/ride-the-wave",
       "permanent": false
     },
     {
       "source": "/proyectos/residencial-bora.html",
-      "destination": "/residencial-bora.html",
+      "destination": "/residencial-bora",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/residencial-bora",
+      "destination": "/residencial-bora",
       "permanent": false
     },
     {
       "source": "/proyectos/la-nucia-one.html",
-      "destination": "/la-nucia-one.html",
+      "destination": "/la-nucia-one",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/la-nucia-one",
+      "destination": "/la-nucia-one",
       "permanent": false
     },
     {
       "source": "/proyectos/activum-en-papel.html",
-      "destination": "/consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/activum-en-papel",
+      "destination": "/consultora-inmobiliaria",
       "permanent": false
     },
     {
       "source": "/proyectos/blink-malaga.html",
-      "destination": "/blink-malaga.html",
+      "destination": "/blink-malaga",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/blink-malaga",
+      "destination": "/blink-malaga",
       "permanent": false
     },
     {
       "source": "/proyectos/activum-redes.html",
-      "destination": "/consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/activum-redes",
+      "destination": "/consultora-inmobiliaria",
       "permanent": false
     },
     {
       "source": "/proyectos/kroma-living.html",
-      "destination": "/kroma-living.html",
+      "destination": "/kroma-living",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/kroma-living",
+      "destination": "/kroma-living",
       "permanent": false
     },
     {
       "source": "/proyectos/array-go.html",
-      "destination": "/arraygo.html",
+      "destination": "/arraygo",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/array-go",
+      "destination": "/arraygo",
       "permanent": false
     },
     {
       "source": "/proyectos/helia.html",
-      "destination": "/helia.html",
+      "destination": "/helia",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/helia",
+      "destination": "/helia",
       "permanent": false
     },
     {
       "source": "/campanas/residencial-gregal.html",
-      "destination": "/residencial-gregal.html",
+      "destination": "/residencial-gregal",
+      "permanent": false
+    },
+    {
+      "source": "/campanas/residencial-gregal",
+      "destination": "/residencial-gregal",
       "permanent": false
     },
     {
       "source": "/campanas/yugo-la-cartuja.html",
-      "destination": "/yugo-la-cartuja.html",
+      "destination": "/yugo-la-cartuja",
+      "permanent": false
+    },
+    {
+      "source": "/campanas/yugo-la-cartuja",
+      "destination": "/yugo-la-cartuja",
       "permanent": false
     },
     {
       "source": "/activum-en-papel.html",
-      "destination": "/consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria",
+      "statusCode": 301
+    },
+    {
+      "source": "/activum-en-papel",
+      "destination": "/consultora-inmobiliaria",
       "statusCode": 301
     },
     {
       "source": "/activum-redes.html",
-      "destination": "/consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria",
+      "statusCode": 301
+    },
+    {
+      "source": "/activum-redes",
+      "destination": "/consultora-inmobiliaria",
       "statusCode": 301
     },
     {
       "source": "/marca-en-papel.html",
-      "destination": "/consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria",
+      "permanent": false
+    },
+    {
+      "source": "/marca-en-papel",
+      "destination": "/consultora-inmobiliaria",
       "permanent": false
     },
     {
       "source": "/redes-consultora-inmobiliaria.html",
-      "destination": "/consultora-inmobiliaria.html",
+      "destination": "/consultora-inmobiliaria",
+      "permanent": false
+    },
+    {
+      "source": "/redes-consultora-inmobiliaria",
+      "destination": "/consultora-inmobiliaria",
       "permanent": false
     },
     {
       "source": "/blink-web.html",
-      "destination": "/blink-malaga.html",
+      "destination": "/blink-malaga",
+      "permanent": false
+    },
+    {
+      "source": "/blink-web",
+      "destination": "/blink-malaga",
       "permanent": false
     }
   ]

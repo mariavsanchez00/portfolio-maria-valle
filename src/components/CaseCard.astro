@@ -15,7 +15,7 @@ const texto = colorTexto(caso.colores.fondo);
 const nombre = typeof caso.nombre === "string" ? { es: caso.nombre, en: caso.nombre } : caso.nombre;
 const invertirLogo = caso.logo && !caso.logo.claro && texto === "#FAF8F3";
 ---
-<a data-lens="card" class="card card--v" href={`${caso.slug}.html`} style={`--c-bg:${caso.colores.fondo};--c-fg:${texto}`} data-reveal={reveal ? "fade" : undefined}>
+<a data-lens="card" class="card card--v" href={caso.slug} style={`--c-bg:${caso.colores.fondo};--c-fg:${texto}`} data-reveal={reveal ? "fade" : undefined}>
   <div class="card__media">
     <figure class="m">
       <img src={caso.portada.src} alt={caso.portada.alt.es} data-alt-es={caso.portada.alt.es} data-alt-en={caso.portada.alt.en} loading="lazy" style={`object-position:${caso.portada.posicion}`} />

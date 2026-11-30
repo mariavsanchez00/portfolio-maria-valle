@@ -4,7 +4,7 @@ Web estática bilingüe (ES/EN) de María Valle, diseñadora de marca y digital,
 
 ## Estructura y flujo
 
-- `src/pages/*.astro`: una por URL pública. Las URLs conservan el `.html` (`build.format: "file"`) y las redirecciones están en `vercel.json`.
+- `src/pages/*.astro`: una por URL pública. Astro genera `trabajo.html` (`build.format: "file"`) y Vercel lo sirve sin extensión (`cleanUrls` en `vercel.json`): los enlaces internos van sin `.html` («trabajo», «./» para la portada) y las direcciones antiguas con `.html` redirigen solas. Las redirecciones de páginas que ya no existen están en `vercel.json`, cada una con y sin `.html`.
 - `src/content/pages/<nombre>.html`: el `<main>` de cada página, en bruto. Aquí se editan los textos y el marcado de la portada, Trabajo, Sobre mí y las ocho fichas del archivo. Donde la portada y Trabajo llevan un componente hecho con datos, el HTML tiene un marcador `<!-- slot:nombre -->` (`src/lib/slots.js`).
 - Casos: `src/data/casos.js` es la única fuente (los seis destacados y los ocho del archivo, colores, portadas, orden y «siguiente caso»); el contenido de cada caso completo está en `src/content/casos/<slug>.js` (textos en `{ es, en }`). Las cifras salen siempre de las fichas anteriores (`tests/legacy/`) y `tests/casos-contenido.test.mjs` falla si alguna no está. Lo que falta pedir a María, en `docs/casos-recursos-pendientes.md`.
 - `src/layouts/Base.astro` (cabeza, cuerpo, `site.js`) y `src/components/` (`Header`, `Footer`, `LegalPage`): lo común a todas las páginas. `src/styles/`: las hojas de estilo.

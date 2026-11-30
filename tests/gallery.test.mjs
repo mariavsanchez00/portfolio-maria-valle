@@ -36,7 +36,7 @@ test("la portada lleva los 6 casos destacados, en su orden de siempre, dentro de
   const html = leerDist("index");
   const galeria = html.match(/<section[^>]*class="[^"]*\bwork\b[^"]*"[\s\S]*?<\/section>/)?.[0];
   assert.ok(galeria, "no hay sección .work");
-  const enlaces = [...galeria.matchAll(/<a[^>]*class="card[\s"][^>]*href="([^"]+)\.html"/g)].map((m) => m[1]);
+  const enlaces = [...galeria.matchAll(/<a[^>]*class="card[\s"][^>]*href="([^"#]+)"/g)].map((m) => m[1]);
   assert.deepEqual(enlaces, CASOS);
   assert.match(galeria, /<div class="work__track"/);
   assert.match(galeria, /<div class="work__viewport"/);

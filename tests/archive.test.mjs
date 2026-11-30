@@ -13,7 +13,7 @@ test("peekPosition: la miniatura se centra en la fila y no se sale de la pantall
   assert.equal(peekPosition({ rowTop: 850, rowHeight: 60, peekHeight: 200, viewportH: 900 }), 700);
 });
 
-const filas = (html) => [...html.matchAll(/<a class="archive__row"[^>]*href="([^"]+)\.html"/g)].map((m) => m[1]);
+const filas = (html) => [...html.matchAll(/<a class="archive__row"[^>]*href="([^"#]+)"/g)].map((m) => m[1]);
 
 for (const p of ["index", "trabajo"]) {
   test(`${p}: «Más trabajo» lleva las ocho fichas del archivo en su orden, con miniatura decorativa`, () => {
@@ -34,7 +34,7 @@ for (const p of ["index", "trabajo"]) {
 
 test("Trabajo lleva los seis destacados en rejilla de tarjetas verticales y ya no tiene filtros", () => {
   const html = leerDist("trabajo");
-  const tarjetas = [...html.matchAll(/<a\b[^>]*class="card card--v"[^>]*href="([^"]+)\.html"/g)].map((m) => m[1]);
+  const tarjetas = [...html.matchAll(/<a\b[^>]*class="card card--v"[^>]*href="([^"#]+)"/g)].map((m) => m[1]);
   assert.deepEqual(tarjetas, destacados().map((c) => c.slug));
   assert.doesNotMatch(html, /class="filters|class="chip/);
   assert.ok(!existsSync(join(raiz, "src", "scripts", "filters.js")));
