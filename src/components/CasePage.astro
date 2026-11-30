@@ -4,6 +4,7 @@
 // src/data/casos.js y el contenido de src/content/casos/<slug>.js.
 import Base from "../layouts/Base.astro";
 import Box3D from "./Box3D.astro";
+import { medidas } from "../lib/medidas.js";
 import sobreMi from "../content/pages/sobre-mi.html?raw";
 import { CASOS, destacados, siguiente, colorTexto } from "../data/casos.js";
 import "../styles/case.css";
@@ -30,6 +31,11 @@ const nombre = (k: any) => (typeof k.nombre === "string" ? { es: k.nombre, en: k
 const nom = nombre(caso);
 const nomSig = nombre(sig);
 const tieneCifras = (s: string) => /\d/.test(s);
+// Cada pieza conserva su proporción (la de su imagen o la del póster del vídeo): no se recorta a 3:4.
+const proporcion = (p: any) => {
+  const m = medidas(p.imagen ?? p.video.poster.es);
+  return `--r:${m.ancho}/${m.alto}`;
+};
 
 const PARTES = [
   { id: "encargo", es: "El encargo", en: "The brief" },
@@ -108,7 +114,7 @@ const web = "https://maria-valle-portfolio.vercel.app/";
             <div class="case-pieces__viewport">
               <ol class="case-pieces__track">
                 {c.piezas.map((p: any) => (
-                  <li class="piece">
+                  <li class="piece" style={proporcion(p)}>
                     <figure class="piece__media" data-reveal="clip">
                       {p.imagen
                         ? <img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" />

@@ -46,13 +46,15 @@
 .case-part--wide>.case-part__title{padding-inline:clamp(20px,4vw,56px)}
 .case-pieces__viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 clamp(20px,4vw,56px) 12px;scrollbar-width:thin}
 .case-pieces__track{list-style:none;margin:0;padding:0;display:flex;gap:clamp(16px,2vw,28px);width:max-content}
-.piece{flex:0 0 min(70vw,320px);scroll-snap-align:start}
-.piece__media{margin:0;aspect-ratio:3/4;border-radius:var(--r-md);overflow:hidden;background:var(--bg-sunken)}
+/* Cada pieza lleva --r con su proporción real (CasePage.astro): todas a la misma altura, nada recortado. */
+.case-pieces{--ph:min(420px,58vh)}
+.piece{flex:0 0 auto;width:min(calc(var(--ph) * var(--r, 3/4)),86vw);scroll-snap-align:start}
+.piece__media{margin:0;aspect-ratio:var(--r, 3/4);border-radius:var(--r-md);overflow:hidden;background:var(--bg-sunken)}
 .piece__media img,.piece__media video{width:100%;height:100%;object-fit:cover;display:block}
 .piece__cap{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--fg)}
 .case-pieces.is-pinned .case-pieces__viewport{overflow:hidden;scroll-snap-type:none}
 .case-pieces.is-pinned .case-pieces__track{will-change:transform}
-.case-pieces.is-pinned .piece{flex-basis:min(30vw,calc(62vh * .75))}
+.case-pieces.is-pinned{--ph:62vh}
 
 /* ---- Objeto en 3D (Box3D.astro): caja hecha con las caras del arte final. Por defecto, sin JavaScript o con
    movimiento reducido, abierta en tres cuartos; con movimiento completo la mueve scenes/box3d.js. ---- */
@@ -62,6 +64,8 @@
 .box3d__foto{display:block;width:min(100%,260px);aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md);margin-top:clamp(20px,3vh,32px)}
 .box3d__stage{position:relative;display:grid;place-items:center;min-height:calc(var(--h) * 1.6);perspective:calc(var(--w) * 4.2)}
 .box3d__shadow{position:absolute;left:50%;top:calc(50% + var(--h) / 2 - 18px);width:calc(var(--w) * 1.5);height:60px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(60,40,30,.32),transparent);filter:blur(8px)}
+/* Desplazada a la derecha: abierta, la puerta izquierda y su lengüeta ocupan más que la derecha. */
+.box3d__box,.box3d__shadow{translate:calc(var(--w) * .2) 0}
 .box3d__box{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-24deg)}
 .box3d__f{position:absolute;left:0;top:0;width:100%;height:100%;backface-visibility:hidden;background:center/100% 100% no-repeat;filter:brightness(var(--b,1))}
 .box3d__back{--b:.84;transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
@@ -79,8 +83,10 @@
 .box3d__door--i{transform-origin:0 50%;transform:rotateY(-140deg)}
 .box3d__door--d{transform-origin:100% 50%;transform:rotateY(140deg)}
 .box3d__in{--b:.9;transform:rotateY(180deg)}
+/* El reverso del cartón: lo que se ve por el hueco que deja la lengüeta en la cara interior. */
+.box3d__core{--b:.9;background-color:#F2EEEA;transform:translateZ(.6px) rotateY(180deg)}
 .box3d__tab{left:100%;top:33%;width:54.8%;height:44.5%;transform:translateZ(1.5px)}
-.box3d__tab--back{background-color:#EDE6DF;-webkit-mask-size:100% 100%;mask-size:100% 100%;transform:translateZ(1.5px) rotateY(180deg)}
+.box3d__tab--back{background-color:#F2EEEA;box-shadow:inset 0 0 0 1px rgba(120,100,90,.12);-webkit-mask-size:100% 100%;mask-size:100% 100%;transform:translateZ(1.5px) rotateY(180deg)}
 html[data-motion="reduced"] .box3d__box{transform:rotateX(-12deg) rotateY(-24deg)!important}
 html[data-motion="reduced"] .box3d__door--i{transform:rotateY(-140deg)!important}
 html[data-motion="reduced"] .box3d__door--d{transform:rotateY(140deg)!important}
@@ -125,6 +131,7 @@ html[data-motion="reduced"] .box3d__door--d{transform:rotateY(140deg)!important}
   .case-next__media{aspect-ratio:16/9}
   .box3d{--w:clamp(150px,44vw,260px);grid-template-columns:1fr}
   .box3d__stage{overflow:hidden}
+  .box3d__box,.box3d__shadow{translate:calc(var(--w) * .08) 0}
 }
 @media (max-width:620px){
   .case-results{grid-template-columns:1fr}

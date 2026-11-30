@@ -1,0 +1,29 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { medidas } from "../src/lib/medidas.js";
+import { leerDist } from "./helpers/html.mjs";
+import { destacados } from "../src/data/casos.js";
+
+test("medidas lee ancho y alto de WebP (con y sin canal alfa) y PNG", () => {
+  assert.deepEqual(medidas("assets/packaging/caja-cerrada.webp"), { ancho: 1200, alto: 1500 });
+  assert.deepEqual(medidas("assets/rrss/consultora-avatar.webp"), { ancho: 206, alto: 206 });
+  assert.deepEqual(medidas("assets/favicon/icon-192.png"), { ancho: 192, alto: 192 });
+});
+
+test("medidas falla con un formato que no conoce", () => {
+  assert.throws(() => medidas("assets/rrss/consultora-presentacion-es.mp4"), /formato/);
+});
+
+for (const caso of destacados()) {
+  test(`${caso.slug}: cada pieza lleva la proporción real de su imagen o póster, sin recortes`, () => {
+    const html = leerDist(caso.slug);
+    const piezas = [...html.matchAll(/<li class="piece" style="--r:(\d+)\/(\d+)"[\s\S]*?<\/li>/g)];
+    assert.ok(piezas.length > 0, "no hay piezas con proporción");
+    assert.equal(piezas.length, (html.match(/<li class="piece"/g) ?? []).length, "alguna pieza no lleva --r");
+    for (const [li, w, h] of piezas) {
+      const src = li.match(/(?:poster|src)="(assets\/[^"]+\.(?:webp|png))"/)[1];
+      const m = medidas(src);
+      assert.equal(`${w}/${h}`, `${m.ancho}/${m.alto}`, src);
+    }
+  });
+}
