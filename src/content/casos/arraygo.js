@@ -29,6 +29,15 @@ export default {
     { imagen: "assets/logofolio/array-sudadera.webp", alt: t("Sudadera con la marca ArrayGo", "ArrayGo branded sweatshirt"), pie: t("Merch", "Merch"), fase: "espacio" },
     { imagen: "assets/logofolio/array-edificio.webp", alt: t("La marca ArrayGo en el edificio", "The ArrayGo brand on the building"), pie: t("Edificio", "Building"), fase: "espacio" },
   ],
+  // Manual de marca en 3D (Manual3D.astro): páginas sacadas de logofolio/arraygo-brandbook.pdf.
+  manual: {
+    titulo: t("El manual de marca", "The brand book"),
+    texto: t(
+      "Las normas de la marca en un solo documento: logotipo, paleta, tipografía, recursos gráficos y aplicaciones, para que cualquiera pueda usarla sin desvirtuarla.",
+      "The brand’s rules in a single document: logo, palette, typography, graphic assets and applications, so anyone can use it without diluting it.",
+    ),
+    paginas: [1, 2, 3, 4, 5, 6, 7].map((i) => `assets/manuales/arraygo/p0${i}.webp`),
+  },
   resultado: [
     { cifra: t("27", "27"), etiqueta: t("páginas de brand book, con aplicaciones en papelería, merchandising y redes sociales", "pages of brand book, with applications in stationery, merchandise and social media") },
   ],

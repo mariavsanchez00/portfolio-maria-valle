@@ -4,6 +4,7 @@
 // src/data/casos.js y el contenido de src/content/casos/<slug>.js.
 import Base from "../layouts/Base.astro";
 import Box3D from "./Box3D.astro";
+import Manual3D from "./Manual3D.astro";
 import { medidas } from "../lib/medidas.js";
 import sobreMi from "../content/pages/sobre-mi.html?raw";
 import { CASOS, destacados, siguiente, colorTexto } from "../data/casos.js";
@@ -130,6 +131,12 @@ const web = "https://maria-valle-portfolio.vercel.app/";
             </div>
           </div>
         </section>
+
+        {c.manual && (
+          <section class="case-part" aria-label={c.manual.titulo.es}>
+            <Manual3D manual={c.manual} />
+          </section>
+        )}
 
         {c.objeto && (
           <section class="case-part" aria-label={c.objeto.titulo.es}>

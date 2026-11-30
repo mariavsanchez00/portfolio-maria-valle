@@ -1,0 +1,30 @@
+---
+// Manual de marca en 3D: cuaderno apaisado con espiral arriba, hecho con páginas reales del PDF del manual
+// (public/assets/manuales/<slug>/). Lo anima src/scripts/scenes/manual3d.js; sin JavaScript o con movimiento
+// reducido se queda en la portada. El escenario es decorativo (aria-hidden): lo que cuenta está en el texto.
+interface Props {
+  manual: any;
+}
+const { manual } = Astro.props;
+const n = manual.paginas.length;
+---
+<div class="man3d">
+  <div class="man3d__txt">
+    <h3 class="man3d__title"><span lang="es">{manual.titulo.es}</span><span lang="en">{manual.titulo.en}</span></h3>
+    <p class="man3d__text" lang="es">{manual.texto.es}</p>
+    <p class="man3d__text" lang="en">{manual.texto.en}</p>
+  </div>
+  <div class="man3d__stage" aria-hidden="true">
+    <div class="man3d__shadow"></div>
+    <div class="man3d__book">
+      {manual.paginas.map((src: string, i: number) => (
+        <div class="man3d__page" style={`--z:${((n - i) * 0.8).toFixed(1)}px`}>
+          <div class="man3d__face"><img class="man3d__img" src={src} alt="" loading="lazy" /></div>
+          <div class="man3d__face man3d__face--back"></div>
+        </div>
+      ))}
+      <div class="man3d__rings"></div>
+    </div>
+  </div>
+</div>
+<!-- /man3d -->

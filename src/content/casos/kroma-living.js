@@ -28,6 +28,15 @@ export default {
     { imagen: "assets/logofolio/kroma-botellas.webp", alt: t("Botellas con la marca Kroma Living", "Kroma Living branded bottles"), pie: t("Packaging", "Packaging"), fase: "espacio" },
     { imagen: "assets/logofolio/kroma-edificio.webp", alt: t("Fachada del edificio con la marca Kroma Living", "Building façade with the Kroma Living brand"), pie: t("Fachada", "Façade"), fase: "espacio" },
   ],
+  // Manual de marca en 3D (Manual3D.astro): páginas sacadas de logofolio/kroma-brandbook.pdf.
+  manual: {
+    titulo: t("El manual de marca", "The brand book"),
+    texto: t(
+      "Las normas de la marca en un solo documento: logotipo, símbolo, paleta, degradado y trama, tipografía y cómo se aplican, para que cualquiera pueda usarla sin desvirtuarla.",
+      "The brand’s rules in a single document: logo, symbol, palette, gradient and pattern, typography and how they’re applied, so anyone can use it without diluting it.",
+    ),
+    paginas: [1, 2, 3, 4, 5, 6, 7].map((i) => `assets/manuales/kroma-living/p0${i}.webp`),
+  },
   resultado: [
     { cifra: t("2 meses", "2 months"), etiqueta: t("aprox. de la primera idea a marca, web y redes publicadas", "approx. from the first idea to published brand, website and social media") },
     { cifra: t("32", "32"), etiqueta: t("páginas de manual de marca, con aplicaciones", "pages of brand guidelines, with applications") },
