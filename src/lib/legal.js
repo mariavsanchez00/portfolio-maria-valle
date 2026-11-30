@@ -58,8 +58,7 @@ export const paginasLegales = {
 
 const titular = (d, en) => `<dl>
 <dt>${en ? "Owner" : "Titular"}</dt><dd>${v(d.titular)}</dd>
-<dt>${en ? "Tax ID (NIF)" : "NIF"}</dt><dd>${v(d.nif)}</dd>
-<dt>${en ? "Address" : "Domicilio"}</dt><dd>${v(d.domicilio)}</dd>
+${d.nif ? `<dt>${en ? "Tax ID (NIF)" : "NIF"}</dt><dd>${v(d.nif)}</dd>\n` : ""}${d.domicilio ? `<dt>${en ? "Address" : "Domicilio"}</dt><dd>${v(d.domicilio)}</dd>\n` : ""}
 <dt>${en ? "Email" : "Correo electrónico"}</dt><dd><a href="mailto:${esc(d.email)}">${esc(d.email)}</a></dd>
 <dt>${en ? "Website" : "Sitio web"}</dt><dd><a href="${esc(d.web)}">${esc(d.web)}</a></dd>
 </dl>`;

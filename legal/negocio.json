@@ -1,8 +1,6 @@
 {
-  "_nota": "Datos legales de la web. Lo que no se conoce se escribe entre corchetes con la palabra PENDIENTE y dos puntos; mientras quede alguno, la compilación de producción de Vercel falla a propósito. No se inventan datos.",
+  "_nota": "Datos legales de la web. Lo que no se conoce se escribe entre corchetes con la palabra PENDIENTE y dos puntos; mientras quede alguno, la compilación de producción de Vercel falla a propósito. No se inventan datos. NIF y domicilio no se publican por decisión de María (30 de noviembre de 2026): la web es su portfolio; si pasa a ofrecer servicios, una asesoría debe confirmar si hay que añadirlos.",
   "titular": "María Valle Sánchez",
-  "nif": "[PENDIENTE: NIF del titular]",
-  "domicilio": "[PENDIENTE: domicilio del titular a efectos de notificaciones]",
   "email": "maria.vsanchez00@gmail.com",
   "web": "https://maria-valle-portfolio.vercel.app/",
   "actividad_es": "servicios de diseño de marca y diseño digital",
@@ -15,5 +13,5 @@
   },
   "transferencias_garantia_es": "las cláusulas contractuales tipo aprobadas por la Comisión Europea (Decisión 2021/914), incluidas en el acuerdo de tratamiento de datos de Vercel",
   "transferencias_garantia_en": "the Standard Contractual Clauses approved by the European Commission (Decision 2021/914), included in Vercel’s data processing addendum",
-  "fecha_actualizacion": "2026-11-27"
+  "fecha_actualizacion": "2026-11-30"
 }

@@ -36,8 +36,8 @@ test("las tres páginas legales dan texto en español e inglés y se enlazan ent
   for (const pagina of ["aviso-legal", "privacidad", "cookies"]) {
     const { es, en } = renderLegal(pagina, datos);
     assert.ok(es.length > 200 && en.length > 200, `${pagina} sin texto`);
-    assert.match(es, /Última actualización: 27 de noviembre de 2026/);
-    assert.match(en, /Last updated: 27 November 2026/);
+    assert.match(es, new RegExp(`Última actualización: ${fechaLarga(datos.fecha_actualizacion, "es-ES")}`));
+    assert.match(en, new RegExp(`Last updated: ${fechaLarga(datos.fecha_actualizacion, "en-GB")}`));
   }
   assert.match(renderLegal("aviso-legal", datos).es, /href="privacidad.html"[\s\S]*href="cookies.html"/);
   assert.throws(() => renderLegal("otra", datos), /otra/);
@@ -48,6 +48,16 @@ test("renderLegal marca los datos pendientes y escapa el HTML de los datos", () 
   assert.match(es, /<mark class="todo">\[PENDIENTE: NIF del titular\]<\/mark>/);
   assert.match(es, /&lt;b&gt;Ana&lt;\/b&gt; &amp; Co/);
   assert.doesNotMatch(es, /<b>Ana/);
+});
+
+test("el aviso legal solo muestra NIF y domicilio si están en los datos", () => {
+  const sin = { ...limpios };
+  delete sin.nif;
+  delete sin.domicilio;
+  const { es, en } = renderLegal("aviso-legal", sin);
+  assert.doesNotMatch(es, /NIF|Domicilio/);
+  assert.doesNotMatch(en, /Tax ID|Address/);
+  assert.match(renderLegal("aviso-legal", limpios).es, /<dt>NIF<\/dt><dd>12345678Z<\/dd>/);
 });
 
 test("fechaLarga formatea en español y en inglés sin depender de la zona horaria", () => {

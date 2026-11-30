@@ -12,7 +12,7 @@ Web estática bilingüe (ES/EN) de María Valle, diseñadora de marca y digital,
 - `npm run dev` para trabajar, `npm run preview` para ver `dist/` y `npm test` para compilar y pasar las pruebas (`node --test`): paridad con la web anterior (`tests/legacy/`), URLs con `.html`, referencias a archivos que existen y textos legales.
 - Vercel compila con `npm run build` y publica `dist/`. El trabajo de la nueva experiencia va en la rama `experiencia-astro`.
 - `scripts/migracion/` guarda los scripts de un solo uso de la migración a Astro; no forman parte de la web.
-- Antes de pedir a María que suba una rama: `npm test` en verde (incluye los presupuestos de peso), `VERCEL_ENV=production npm run build` (debe fallar mientras `legal/negocio.json` tenga `[PENDIENTE`), `tests/browser/navigation-check.js` en el navegador (sin disparadores sueltos al volver a la portada) y una pasada a mano con el movimiento pausado, con el sistema en movimiento reducido y sin JavaScript. Safari/iOS, Firefox y un móvil de gama media no se pueden probar desde aquí: se comprueban en la vista previa de Vercel.
+- Antes de pedir a María que suba una rama: `npm test` en verde (incluye los presupuestos de peso), `VERCEL_ENV=production npm run build` (falla si `legal/negocio.json` tiene algún `[PENDIENTE`; hoy no tiene ninguno y compila), `tests/browser/navigation-check.js` en el navegador (sin disparadores sueltos al volver a la portada) y una pasada a mano con el movimiento pausado, con el sistema en movimiento reducido y sin JavaScript. Safari/iOS, Firefox y un móvil de gama media no se pueden probar desde aquí: se comprueban en la vista previa de Vercel.
 
 ## Cómo trabajamos aquí
 
@@ -64,7 +64,7 @@ Pautas generales para reducir errores habituales al programar (adaptadas de `for
 Se aplican a todo cambio en esta web. Marco: España y UE (LSSI-CE, RGPD y LOPDGDD, guía de cookies de la AEPD, Ley de Competencia Desleal, Ley General para la Defensa de los Consumidores, WCAG 2.2 AA). Los textos legales son un borrador cuidado, no asesoramiento jurídico: los cambios de fondo se revisan con una asesoría.
 
 ## Datos del negocio
-- Los datos legales viven en un solo archivo, `legal/negocio.json`. `src/lib/legal.js` escribe de ahí los textos y `aviso-legal`, `privacidad` y `cookies` (`src/pages/`) los muestran con el componente `LegalPage`. Nunca se inventan datos.
+- Los datos legales viven en un solo archivo, `legal/negocio.json`. `src/lib/legal.js` escribe de ahí los textos y `aviso-legal`, `privacidad` y `cookies` (`src/pages/`) los muestran con el componente `LegalPage`. Nunca se inventan datos. NIF y domicilio no se publican por decisión de María (30 de noviembre de 2026, la web es su portfolio); el aviso legal solo los muestra si están en el archivo.
 - Mientras quede un `[PENDIENTE: …]` en `legal/negocio.json`, la compilación de producción de Vercel falla a propósito (`VERCEL_ENV=production`, integración `guardiaLegal` de `astro.config.mjs`). No se quita ese bloqueo para publicar.
 - Cada página enlaza al aviso legal, la privacidad y las cookies; `tests/legal.test.mjs` falla si alguna página no los enlaza.
 - Las tres páginas legales toman su bloque de contacto de `src/content/pages/sobre-mi.html`, así que siempre van con él.
