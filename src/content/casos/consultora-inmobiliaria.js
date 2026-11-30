@@ -25,6 +25,10 @@ export default {
       alt: t("Presentación de las redes de la consultora", "Overview of the consultancy’s social media"), pie: t("Presentación del proyecto", "Project overview"), fase: "idea",
     },
     { imagen: "assets/dossier/dossier-mockup.webp", alt: t("Dossier de servicios de la consultora", "The consultancy’s services brochure"), pie: t("Dossieres de servicios", "Service brochures"), fase: "papel" },
+    // Carpeta corporativa: fotos de María (noviembre de 2026), encuadradas y corregidas de color, sin IA.
+    { imagen: "assets/carpeta/carpeta-portada.webp", alt: t("Carpeta corporativa de la consultora, cerrada, con el logo en la portada", "The consultancy’s corporate folder, closed, with the logo on the cover"), pie: t("Carpeta · portada", "Folder · cover"), fase: "papel" },
+    { imagen: "assets/carpeta/carpeta-interior.webp", alt: t("Carpeta corporativa abierta: la trama de la marca por dentro y un bolsillo negro troquelado", "The corporate folder open: the brand pattern inside and a black die-cut pocket"), pie: t("Carpeta · interior", "Folder · inside"), fase: "papel" },
+    { imagen: "assets/carpeta/carpeta-trasera.webp", alt: t("Trasera negra de la carpeta, con la web y las redes de la consultora", "The folder’s black back cover, with the consultancy’s website and social media"), pie: t("Carpeta · trasera", "Folder · back cover"), fase: "papel" },
     { imagen: "assets/periodico/periodico-portada-impresa.webp", alt: t("Portada del periódico de lanzamiento impreso", "Front page of the printed launch newspaper"), pie: t("Periódico de lanzamiento · 8 páginas", "Launch newspaper · 8 pages"), fase: "papel" },
     { imagen: "assets/periodico/periodico-doble-pagina-impresa.webp", alt: t("Doble página del periódico de lanzamiento", "Spread from the launch newspaper"), pie: t("Doble página", "Spread"), fase: "papel" },
     { imagen: "assets/rrss/consultora-car-1.webp", alt: t("Portada de un carrusel de fin de obra", "Cover of a project-completion carousel"), pie: t("Carrusel · fin de obra", "Carousel · project completion"), fase: "redes" },
