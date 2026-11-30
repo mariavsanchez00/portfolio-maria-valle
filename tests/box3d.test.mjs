@@ -64,6 +64,14 @@ test("todas las caras de la caja existen en dist y el bloque es decorativo para 
   }
 });
 
+test("la lengüeta por detrás usa la forma en reflejo: girada 180°, su lado recto queda pegado a la puerta", () => {
+  const html = leerDist(caso);
+  const dorso = html.match(/<div class="box3d__f box3d__tab box3d__tab--back"[^>]*>/)?.[0];
+  assert.ok(dorso, "falta el dorso de la lengüeta");
+  assert.match(dorso, /mask-image:url\(assets\/packaging\/caja-lengueta-dorso\.webp\)/);
+  assert.doesNotMatch(dorso, /caja-lengueta\.webp/);
+});
+
 test("la caja tiene título y texto en los dos idiomas y una foto real con alt en ES y EN", () => {
   const html = leerDist(caso);
   const bloque = html.match(/<div class="box3d"[\s\S]*?<!-- \/box3d -->/)[0];
