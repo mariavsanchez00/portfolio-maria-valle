@@ -10,8 +10,14 @@ test("medidas lee ancho y alto de WebP (con y sin canal alfa) y PNG", () => {
   assert.deepEqual(medidas("assets/favicon/icon-192.png"), { ancho: 192, alto: 192 });
 });
 
+test("medidas lee ancho y alto de un vídeo MP4 (cabecera tkhd)", () => {
+  assert.deepEqual(medidas("assets/logofolio/kroma-brand-film.mp4"), { ancho: 1280, alto: 720 });
+  assert.deepEqual(medidas("assets/yugo/reel-musica.mp4"), { ancho: 720, alto: 1280 });
+  assert.deepEqual(medidas("assets/unio/unio-confidencial.mp4"), { ancho: 300, alto: 600 });
+});
+
 test("medidas falla con un formato que no conoce", () => {
-  assert.throws(() => medidas("assets/rrss/consultora-presentacion-es.mp4"), /formato/);
+  assert.throws(() => medidas("assets/melendo/iso.svg"), /formato/);
 });
 
 for (const caso of destacados()) {

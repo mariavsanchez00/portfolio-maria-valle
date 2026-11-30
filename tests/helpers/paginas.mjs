@@ -13,7 +13,7 @@ export const fusionadas = ["blink-web", "marca-en-papel", "redes-consultora-inmo
 /** Páginas rediseñadas: ya no se comparan con la web anterior (las prueban sus propios tests). */
 export const rediseñadas = ["index", "trabajo", "kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"];
 /** Fichas del archivo con la galería rehecha: siguen siendo fichas, pero ya no se comparan con la web anterior. */
-export const archivoRehecho = ["ride-the-wave"];
+export const archivoRehecho = ["ride-the-wave", "yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid"];
 /** Las fichas publicadas ahora. */
 export const fichas = [...legado.filter((f) => !fusionadas.includes(f)), "consultora-inmobiliaria"];
 export const paginas = ["index", "trabajo", "sobre-mi", ...fichas];
