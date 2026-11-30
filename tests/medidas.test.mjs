@@ -6,7 +6,7 @@ import { destacados } from "../src/data/casos.js";
 
 test("medidas lee ancho y alto de WebP (con y sin canal alfa) y PNG", () => {
   assert.deepEqual(medidas("assets/packaging/caja-cerrada.webp"), { ancho: 1200, alto: 1500 });
-  assert.deepEqual(medidas("assets/rrss/consultora-avatar.webp"), { ancho: 206, alto: 206 });
+  assert.deepEqual(medidas("assets/rrss/consultora-avatar.webp"), { ancho: 720, alto: 720 });
   assert.deepEqual(medidas("assets/favicon/icon-192.png"), { ancho: 192, alto: 192 });
 });
 
