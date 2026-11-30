@@ -1,5 +1,6 @@
 // Caja del 30 aniversario en 3D (Box3D.astro, caso de la consultora). Con movimiento completo, el scroll la hace
-// girar una vuelta entera cerrada y después abre sus dos puertas; en escritorio el bloque se ancla mientras tanto.
+// girar una vuelta entera cerrada y después abre sus dos puertas; mientras tanto se ancla el bloque en escritorio y
+// solo el escenario en móvil.
 // Sin JavaScript o con movimiento reducido se queda quieta y abierta en tres cuartos (case.css).
 
 import { readMotionMode } from "../motion.js";
@@ -64,7 +65,9 @@ export function initBox3D(gsap, ScrollTrigger) {
       const escenario = bloque.querySelector(".box3d__stage");
       const disparador = ctx.conditions.ancho
         ? ScrollTrigger.create({ trigger: bloque, start: "top top", end: "+=180%", pin: true, anticipatePin: 1, scrub: true, onUpdate: (s) => pintar(s.progress), onRefresh: (s) => pintar(s.progress) })
-        : ScrollTrigger.create({ trigger: escenario, start: "top 85%", end: "bottom 25%", scrub: true, onUpdate: (s) => pintar(s.progress), onRefresh: (s) => pintar(s.progress) });
+        : // En móvil el bloque entero no cabe en pantalla: se ancla solo el escenario, centrado, para ver la vuelta y
+          // cómo se abre antes de seguir bajando.
+          ScrollTrigger.create({ trigger: escenario, start: "center center", end: "+=140%", pin: true, anticipatePin: 1, scrub: 0.4, onUpdate: (s) => pintar(s.progress), onRefresh: (s) => pintar(s.progress) });
       pintar(disparador.progress);
       return () => {
         disparador.kill();

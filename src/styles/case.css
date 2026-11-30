@@ -50,8 +50,10 @@
 /* Cada pieza lleva --r con su proporción real (CasePage.astro): todas a la misma altura, nada recortado. */
 .case-pieces{--ph:min(420px,58vh)}
 .piece{flex:0 0 auto;width:min(calc(var(--ph) * var(--r, 3/4)),86vw);scroll-snap-align:start}
-.piece__media{margin:0;aspect-ratio:var(--r, 3/4);border-radius:var(--r-md);overflow:hidden;background:var(--bg-sunken)}
-.piece__media img,.piece__media video{width:100%;height:100%;object-fit:cover;display:block}
+/* Misma altura para todas (--ph). Si la pieza no cabe a lo ancho (las muy apaisadas en móvil), la imagen o el vídeo
+   se ven enteros dentro de la casilla, nunca recortados. */
+.piece__media{margin:0;height:var(--ph);border-radius:var(--r-md);overflow:hidden;background:var(--bg-sunken)}
+.piece__media img,.piece__media video{width:100%;height:100%;object-fit:contain;display:block}
 /* Pieza pequeña (logo, retrato, muestra tipográfica): casilla 4:5 y la imagen a su tamaño real como mucho. */
 .piece.is-small .piece__media{display:grid;place-items:center}
 .piece.is-small .piece__media img{width:auto;height:auto;max-width:min(64%,var(--nat-w));max-height:min(64%,var(--nat-h));object-fit:contain}
@@ -165,6 +167,8 @@ html[data-motion="reduced"] .man3d:not(.is-tap) .man3d__page{transform:translate
   /* «El sistema»: carrusel horizontal con snap, como «Las piezas», a sangre hasta los bordes. */
   .case-system{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(clamp(20px,4vw,56px) * -1);padding:0 clamp(20px,4vw,56px) 12px;scroll-padding-inline:clamp(20px,4vw,56px);scrollbar-width:thin}
   .case-system__item{flex:0 0 min(64vw,260px);scroll-snap-align:start}
+  /* Altura común más baja: las piezas apaisadas (vídeos, webs) caben casi enteras sin grandes franjas. */
+  .case-pieces{--ph:min(64vw,340px)}
   /* El índice pasa a una barra fina fija bajo la cabecera, con las cinco partes en una fila desplazable. */
   .case-toc{position:sticky;top:var(--hdr-h, 64px);z-index:20;border-right:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
   .case-toc ol{position:static;display:flex;gap:18px;overflow-x:auto;padding:4px clamp(20px,4vw,56px);scrollbar-width:none}

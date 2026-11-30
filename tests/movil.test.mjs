@@ -72,6 +72,17 @@ test("las piezas marcadas como logo (el isotipo de Kroma) van en la casilla pequ
   assert.ok(medidas("assets/logofolio/kroma-iso.webp").ancho >= 1000, "el isotipo de Kroma debe estar en alta");
 });
 
+test("todas las piezas tienen la misma altura y nada se recorta: la imagen o el vídeo caben enteros", () => {
+  const c = css("case.css");
+  assert.match(c, /\.piece__media\{[^}]*height:var\(--ph\)/);
+  assert.match(c, /\.piece__media img,\.piece__media video\{[^}]*object-fit:contain/);
+});
+
+test("en móvil la caja se queda en pantalla mientras gira y se abre (se ancla el escenario)", () => {
+  const js = readFileSync(join(raiz, "src", "scripts", "scenes", "box3d.js"), "utf8");
+  assert.match(js, /trigger: escenario, start: "center center"[^)]*pin: true/);
+});
+
 test("boot.js monta el visor de vídeos, que usa un diálogo con controles y sonido", () => {
   const boot = readFileSync(join(raiz, "src", "scripts", "boot.js"), "utf8");
   assert.match(boot, /mount\(\(\) => initLightbox\(\)\)/);

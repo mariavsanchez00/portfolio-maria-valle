@@ -4,10 +4,11 @@
 // Con JavaScript, brand-chain.js añade .is-chain: la lista queda como leyenda y las casillas del anillo giran.
 import { destacados, FASES } from "../data/casos.js";
 import { piezasDeLaCadena } from "../scripts/scenes/brand-chain.js";
+import { ELEGIDAS_CADENA } from "../data/cadena.js";
 
 const modulos = import.meta.glob("../content/casos/*.js", { eager: true });
 const contenidos = Object.fromEntries(destacados().map((c) => [c.slug, (modulos[`../content/casos/${c.slug}.js`] as any).default]));
-const piezas = piezasDeLaCadena(destacados(), contenidos, FASES);
+const piezas = piezasDeLaCadena(destacados(), contenidos, FASES, ELEGIDAS_CADENA);
 const fases = FASES.map((f, i) => ({ ...f, n: String(i + 1).padStart(2, "0"), piezas: piezas.filter((p) => p.fase === f.id) }));
 const indiceFase = (id: string) => FASES.findIndex((f) => f.id === id);
 ---

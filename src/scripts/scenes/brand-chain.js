@@ -20,9 +20,14 @@ export function chainState(progress, n) {
  * casos, hasta dos (de casos distintos). Cada una lleva la imagen (o el póster del vídeo), su caso y un texto
  * alternativo «Caso · pie» en los dos idiomas.
  */
-export function piezasDeLaCadena(destacados, contenidos, fases) {
+export function piezasDeLaCadena(destacados, contenidos, fases, elegidas = {}) {
   const salida = [];
   for (const f of fases) {
+    // Las fases elegidas a mano (src/data/cadena.js) usan esas piezas tal cual.
+    if (elegidas[f.id]?.length) {
+      salida.push(...elegidas[f.id]);
+      continue;
+    }
     let cuantas = 0;
     for (const caso of destacados) {
       if (cuantas === 2) break;
