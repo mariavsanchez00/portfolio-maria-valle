@@ -107,6 +107,8 @@ html[data-motion="reduced"] .box3d__door--d{transform:rotateY(140deg)!important}
 .man3d__img{display:block;width:100%;height:100%;object-fit:cover}
 .man3d__face--back{transform:rotateX(180deg)}
 .man3d__rings{position:absolute;left:5%;right:5%;top:-7px;height:14px;transform:translateZ(7px);background:radial-gradient(circle,transparent 3px,#3b3a3c 3.5px,#3b3a3c 5px,transparent 5.5px) 0 0/16px 14px repeat-x}
+.man3d__count{position:absolute;right:4%;bottom:6%;font:600 14px/1 var(--font-body);font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.04em}
+html[data-motion="reduced"] .man3d__count{display:none}
 html[data-motion="reduced"] .man3d__page{transform:translateZ(var(--z))!important}
 @media (min-width:820px) and (min-height:640px){
   .man3d.is-live{min-height:100vh;min-height:100svh;padding-top:var(--hdr-h, 64px);box-sizing:border-box}

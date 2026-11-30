@@ -4,11 +4,34 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { raiz, leerDist } from "./helpers/html.mjs";
 import { destacados } from "../src/data/casos.js";
-import { estadoManual, PASADA } from "../src/scripts/scenes/manual3d.js";
+import { estadoManual, hojaActual, PASADA } from "../src/scripts/scenes/manual3d.js";
 
 test("estadoManual: al empezar no hay hojas pasadas y al final se han pasado todas menos la última", () => {
   assert.deepEqual(estadoManual(0, 7), [0, 0, 0, 0, 0, 0, 0]);
   assert.deepEqual(estadoManual(1, 7), [PASADA, PASADA, PASADA, PASADA, PASADA, PASADA, 0]);
+});
+
+test("estadoManual: al llegar hay una pausa antes de que se mueva la primera hoja", () => {
+  assert.deepEqual(estadoManual(0.08, 7), [0, 0, 0, 0, 0, 0, 0]);
+  assert.ok(estadoManual(0.2, 7)[0] > 0, "a un quinto del recorrido la portada ya debería moverse");
+});
+
+test("hojaActual: 1 al empezar, n al final y sube al terminar de pasar cada hoja", () => {
+  assert.equal(hojaActual(estadoManual(0, 7)), 1);
+  assert.equal(hojaActual(estadoManual(1, 7)), 7);
+  assert.equal(hojaActual([PASADA, PASADA / 2, 0]), 2);
+});
+
+test("el paso de hojas es largo (por hoja) y suavizado, para que un scroll rápido no se las salte", () => {
+  const js = readFileSync(join(raiz, "src", "scripts", "scenes", "manual3d.js"), "utf8");
+  assert.match(js, /\(hojas\.length - 1\) \* 70/);
+  assert.match(js, /scrub: 0\.\d/);
+  assert.doesNotMatch(js, /scrub: true/);
+});
+
+test("el manual muestra un contador de hojas «01 / 07»", () => {
+  const html = leerDist("kroma-living");
+  assert.match(html, /<span class="man3d__count">01 \/ 07<\/span>/);
 });
 
 test("estadoManual: las hojas pasan de una en una, en orden, y nunca vuelven atrás al avanzar", () => {

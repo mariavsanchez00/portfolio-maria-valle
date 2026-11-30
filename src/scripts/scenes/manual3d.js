@@ -9,16 +9,25 @@ export const PASADA = 178; // grados de una hoja ya pasada: queda tumbada al otr
 const suave = (t) => t * t * (3 - 2 * t);
 const limitar = (v) => Math.min(1, Math.max(0, v));
 
-/** Ángulo (grados) de cada una de las `n` hojas para un progreso de scroll en [0, 1]. La última no se pasa. */
+/**
+ * Ángulo (grados) de cada una de las `n` hojas para un progreso de scroll en [0, 1]. La última no se pasa.
+ * El primer 10 % del recorrido es una pausa (para ver el manual antes de que se mueva) y cada hoja se queda
+ * quieta un rato antes y después de pasar.
+ */
 export function estadoManual(progreso, n) {
-  const p = limitar(progreso);
+  const q = limitar((limitar(progreso) - 0.1) / 0.9);
   const pasadas = n - 1;
   return Array.from({ length: n }, (_, i) => {
     if (i >= pasadas) return 0;
-    const local = p * pasadas - i;
-    const f = suave(limitar((local - 0.1) / 0.8));
+    const local = q * pasadas - i;
+    const f = suave(limitar((local - 0.2) / 0.6));
     return f === 1 ? PASADA : PASADA * f;
   });
+}
+
+/** Número (desde 1) de la hoja que se ve: las ya pasadas del todo más una. */
+export function hojaActual(angulos) {
+  return Math.min(angulos.length, angulos.filter((a) => a === PASADA).length + 1);
 }
 
 const ANCLAR = "(min-width: 820px) and (min-height: 640px)";
@@ -32,8 +41,12 @@ export function initManual3D(gsap, ScrollTrigger) {
 
   const pintor = (bloque) => {
     const hojas = [...bloque.querySelectorAll(".man3d__page")];
+    const contador = bloque.querySelector(".man3d__count");
+    const dos = (v) => String(v).padStart(2, "0");
     return (progreso) => {
-      estadoManual(progreso, hojas.length).forEach((a, i) => {
+      const angulos = estadoManual(progreso, hojas.length);
+      if (contador) contador.textContent = `${dos(hojaActual(angulos))} / ${dos(hojas.length)}`;
+      angulos.forEach((a, i) => {
         const h = hojas[i];
         h.style.transform = `translateZ(var(--z)) rotateX(${a}deg)`;
         const s = Math.sin((a * Math.PI) / 180);
@@ -53,17 +66,26 @@ export function initManual3D(gsap, ScrollTrigger) {
   const montar = () => {
     mm.add({ ancho: ANCLAR, estrecho: `not all and ${ANCLAR}` }, (ctx) => {
       if (!completo()) return undefined;
-      const disparadores = bloques.map((bloque) => {
+      // El scroll mueve un progreso que las hojas siguen con un poco de retraso (scrub numérico): con un scroll
+      // rápido se ven pasar en vez de saltar de golpe a la última.
+      const piezas = bloques.map((bloque) => {
         const pintar = pintor(bloque);
+        const hojas = bloque.querySelectorAll(".man3d__page");
+        const estado = { p: 0 };
+        const tween = gsap.to(estado, { p: 1, ease: "none", paused: true, onUpdate: () => pintar(estado.p) });
         bloque.classList.add("is-live");
+        const comun = { animation: tween, scrub: 0.6, onRefresh: () => pintar(estado.p) };
         const d = ctx.conditions.ancho
-          ? ScrollTrigger.create({ trigger: bloque, start: "top top", end: "+=240%", pin: true, anticipatePin: 1, scrub: true, onUpdate: (s) => pintar(s.progress), onRefresh: (s) => pintar(s.progress) })
-          : ScrollTrigger.create({ trigger: bloque.querySelector(".man3d__stage"), start: "top 80%", end: "bottom 20%", scrub: true, onUpdate: (s) => pintar(s.progress), onRefresh: (s) => pintar(s.progress) });
-        pintar(d.progress);
-        return d;
+          ? ScrollTrigger.create({ ...comun, trigger: bloque, start: "top top", end: () => `+=${(hojas.length - 1) * 70}%`, pin: true, anticipatePin: 1 })
+          : ScrollTrigger.create({ ...comun, trigger: bloque.querySelector(".man3d__stage"), start: "top 85%", end: "bottom 10%" });
+        pintar(estado.p);
+        return { d, tween };
       });
       return () => {
-        disparadores.forEach((d) => d.kill());
+        piezas.forEach(({ d, tween }) => {
+          d.kill();
+          tween.kill();
+        });
         bloques.forEach(limpiar);
       };
     });
