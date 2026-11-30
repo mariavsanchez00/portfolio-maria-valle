@@ -13,6 +13,7 @@
     "pais_es": "Estados Unidos",
     "pais_en": "United States"
   },
-  "transferencias_garantia": "[PENDIENTE: confirmar en el acuerdo de tratamiento de datos de Vercel si se apoya en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo]",
+  "transferencias_garantia_es": "las cláusulas contractuales tipo aprobadas por la Comisión Europea (Decisión 2021/914), incluidas en el acuerdo de tratamiento de datos de Vercel",
+  "transferencias_garantia_en": "the Standard Contractual Clauses approved by the European Commission (Decision 2021/914), included in Vercel’s data processing addendum",
   "fecha_actualizacion": "2026-11-27"
 }

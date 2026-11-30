@@ -107,7 +107,7 @@ ${titular(d, false)}
 <h2>A quién se comunican</h2>
 <p>No vendo ni cedo tus datos. Intervienen estos proveedores, que actúan por cuenta de la titular: ${esc(d.hosting.proveedor)} (alojamiento y estadísticas del sitio, ${esc(d.hosting.pais_es)}) y Google (Gmail), proveedor del correo electrónico de la titular. Si me escribes por LinkedIn, esa red trata tus datos según su propia política.</p>
 <h2>Transferencias internacionales</h2>
-<p>${esc(d.hosting.proveedor)} está en ${esc(d.hosting.pais_es)}. La transferencia se apoya en: ${v(d.transferencias_garantia)}.</p>
+<p>${esc(d.hosting.proveedor)} está en ${esc(d.hosting.pais_es)}. La transferencia se apoya en: ${v(d.transferencias_garantia_es)}.</p>
 <h2>Tus derechos</h2>
 <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>. Si no estás conforme con el tratamiento, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
 <p class="legal__upd">Última actualización: ${fecha}.</p>`,
@@ -124,7 +124,7 @@ ${titular(d, true)}
 <h2>Who receives it</h2>
 <p>I do not sell or hand over your data. These providers act on the owner's behalf: ${esc(d.hosting.proveedor)} (hosting and site statistics, ${esc(d.hosting.pais_en)}) and Google (Gmail), the owner's email provider. If you write to me on LinkedIn, that network processes your data under its own policy.</p>
 <h2>International transfers</h2>
-<p>${esc(d.hosting.proveedor)} is based in the ${esc(d.hosting.pais_en)}. The transfer relies on: ${v(d.transferencias_garantia)}.</p>
+<p>${esc(d.hosting.proveedor)} is based in the ${esc(d.hosting.pais_en)}. The transfer relies on: ${v(d.transferencias_garantia_en)}.</p>
 <h2>Your rights</h2>
 <p>You can exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>. If you are not happy with how your data is processed, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
 <p class="legal__upd">Last updated: ${fecha}.</p>`,

@@ -8,7 +8,8 @@ import { raiz } from "./helpers/html.mjs";
 import { comprobarLegal, fechaLarga, pendientes, renderLegal } from "../src/lib/legal.js";
 
 const datos = JSON.parse(readFileSync(join(raiz, "legal", "negocio.json"), "utf8"));
-const limpios = { ...datos, nif: "12345678Z", domicilio: "Calle Falsa 1, Málaga", transferencias_garantia: "cláusulas contractuales tipo" };
+const limpios = { ...datos, nif: "12345678Z", domicilio: "Calle Falsa 1, Málaga", transferencias_garantia_es: "cláusulas contractuales tipo", transferencias_garantia_en: "standard contractual clauses" };
+const conPendientes = { ...limpios, nif: "[PENDIENTE: NIF del titular]", domicilio: "[PENDIENTE: domicilio]" };
 
 test("pendientes devuelve la ruta de cada campo con [PENDIENTE", () => {
   assert.deepEqual(pendientes({ nif: "[PENDIENTE: x]", a: { b: "[PENDIENTE: y]" }, c: "ok" }), ["nif", "a.b"]);
@@ -43,7 +44,7 @@ test("las tres páginas legales dan texto en español e inglés y se enlazan ent
 });
 
 test("renderLegal marca los datos pendientes y escapa el HTML de los datos", () => {
-  const { es } = renderLegal("aviso-legal", { ...datos, titular: "<b>Ana</b> & Co" });
+  const { es } = renderLegal("aviso-legal", { ...conPendientes, titular: "<b>Ana</b> & Co" });
   assert.match(es, /<mark class="todo">\[PENDIENTE: NIF del titular\]<\/mark>/);
   assert.match(es, /&lt;b&gt;Ana&lt;\/b&gt; &amp; Co/);
   assert.doesNotMatch(es, /<b>Ana/);
@@ -55,10 +56,17 @@ test("fechaLarga formatea en español y en inglés sin depender de la zona horar
 });
 
 test("la guardia de producción falla con datos pendientes y deja pasar con datos completos", () => {
-  assert.throws(() => comprobarLegal(datos, { VERCEL_ENV: "production" }), /legal\/negocio\.json[\s\S]*nif[\s\S]*domicilio/);
+  assert.throws(() => comprobarLegal(conPendientes, { VERCEL_ENV: "production" }), /legal\/negocio\.json[\s\S]*nif[\s\S]*domicilio/);
   assert.doesNotThrow(() => comprobarLegal(limpios, { VERCEL_ENV: "production" }));
-  assert.deepEqual(comprobarLegal(datos, { VERCEL_ENV: "preview" }), ["nif", "domicilio", "transferencias_garantia"]);
-  assert.deepEqual(comprobarLegal(datos, {}), ["nif", "domicilio", "transferencias_garantia"]);
+  assert.deepEqual(comprobarLegal(conPendientes, { VERCEL_ENV: "preview" }), ["nif", "domicilio"]);
+  assert.deepEqual(comprobarLegal(conPendientes, {}), ["nif", "domicilio"]);
+});
+
+test("la privacidad explica la garantía de las transferencias en el idioma de cada página", () => {
+  const { es, en } = renderLegal("privacidad", datos);
+  assert.match(es, /La transferencia se apoya en: [^<]*cláusulas contractuales tipo/);
+  assert.match(en, /The transfer relies on: [^<]*Standard Contractual Clauses/);
+  assert.doesNotMatch(en, /cláusulas|Comisión/);
 });
 
 function compilar(env) {
@@ -75,10 +83,14 @@ function compilar(env) {
   }
 }
 
-test("astro build con VERCEL_ENV=production termina con error mientras haya datos pendientes", () => {
+test("astro build con VERCEL_ENV=production falla mientras haya datos pendientes y compila cuando están todos", () => {
   const r = compilar("production");
-  assert.notEqual(r.codigo, 0, r.texto);
-  assert.match(r.texto, /legal\/negocio\.json/);
+  if (pendientes(datos).length) {
+    assert.notEqual(r.codigo, 0, r.texto);
+    assert.match(r.texto, /legal\/negocio\.json/);
+  } else {
+    assert.equal(r.codigo, 0, r.texto);
+  }
 });
 
 test("astro build fuera de producción compila aunque haya datos pendientes", () => {
