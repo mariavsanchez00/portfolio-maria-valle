@@ -18,7 +18,7 @@ Web estática bilingüe (ES/EN) de María Valle, diseñadora de marca y digital,
 
 - Los textos son bilingües: cada texto lleva su versión `lang="es"` y `lang="en"` (el interruptor de idioma usa `body[data-lang]`). Cualquier cambio de texto va en los dos idiomas.
 - Los textos alternativos de las imágenes de proyecto llevan `alt` en español y `data-alt-es` / `data-alt-en` (`site.js` cambia el `alt` al cambiar de idioma).
-- Las piezas de proyecto no nombran a ninguna empresa empleadora ni dicen dónde trabaja María. Disponibilidad, modalidad y ubicación no aparecen en textos visibles; en metadatos solo «remoto» / «remote».
+- Los textos de la web no nombran a ninguna empresa empleadora ni dicen dónde trabaja María. Las imágenes de las piezas sí pueden mostrar la marca del cliente aunque sea esa empresa (decisión de María, 30 de noviembre de 2026). Disponibilidad, modalidad y ubicación no aparecen en textos visibles; en metadatos solo «remoto» / «remote».
 - `_privado/` está en `.gitignore` y guarda originales y versiones anteriores. No se borra nada del usuario: se mueve ahí.
 - No se hace push ni despliegue hasta que María lo confirme. Se trabaja en una rama; `main` solo se toca cuando ella lo diga.
 - `gh` está iniciado con una cuenta que no tiene acceso a este repositorio. María sube con GitHub Desktop (clon en `Documents\GitHub\portfolio-maria-valle`); el flujo es: commit en esta carpeta y `git pull --ff-only` desde el clon.

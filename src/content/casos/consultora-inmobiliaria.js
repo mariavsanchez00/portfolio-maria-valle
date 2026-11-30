@@ -30,6 +30,18 @@ export default {
     { imagen: "assets/rrss/consultora-car-1.webp", alt: t("Portada de un carrusel de fin de obra", "Cover of a project-completion carousel"), pie: t("Carrusel · fin de obra", "Carousel · project completion"), fase: "redes" },
     { imagen: "assets/rrss/consultora-mapa.webp", alt: t("Post con el mapa de proyectos", "Post with the project map"), pie: t("Post · Instagram", "Post · Instagram"), fase: "redes" },
   ],
+  // Packaging del 30 aniversario: caja en 3D con las caras del arte final (Box3D.astro) y la foto real.
+  objeto: {
+    titulo: t("Packaging del 30 aniversario", "30th anniversary packaging"),
+    texto: t(
+      "Una caja regalo para clientes que se abre en dos puertas. Dentro, la botella, dos copas y los accesorios encajan en un troquel a medida; en las puertas, la historia de los 30 años y los servicios de la consultora.",
+      "A client gift box that opens like two doors. Inside, the bottle, two glasses and the accessories sit in a custom die-cut insert; the doors carry the 30-year story and the consultancy’s services.",
+    ),
+    foto: {
+      src: "assets/packaging/caja-cerrada.webp",
+      alt: t("La caja regalo cerrada, con el logo sobre la lengüeta que une las dos puertas", "The closed gift box, with the logo on the tab that joins the two doors"),
+    },
+  },
   resultado: [
     { cifra: t("1", "1"), etiqueta: t("periódico impreso para lanzar dos marcas", "printed newspaper to launch two brands") },
     { cifra: t("10+", "10+"), etiqueta: t("dossieres de servicios corporativos", "corporate service brochures") },

@@ -1,0 +1,44 @@
+---
+// Caja en 3D hecha con las caras del arte final (public/assets/packaging/) y transformaciones CSS. La anima
+// src/scripts/scenes/box3d.js; sin JavaScript o con movimiento reducido se queda abierta en tres cuartos.
+// El escenario es decorativo (aria-hidden): lo que cuenta la caja está en el texto y en la foto real.
+interface Props {
+  objeto: any;
+}
+const { objeto } = Astro.props;
+const cara = (n: string) => `background-image:url(assets/packaging/${n}.webp)`;
+---
+<div class="box3d">
+  <div class="box3d__txt">
+    <h3 class="box3d__title"><span lang="es">{objeto.titulo.es}</span><span lang="en">{objeto.titulo.en}</span></h3>
+    <p class="box3d__text" lang="es">{objeto.texto.es}</p>
+    <p class="box3d__text" lang="en">{objeto.texto.en}</p>
+    <img class="box3d__foto" src={objeto.foto.src} alt={objeto.foto.alt.es} data-alt-es={objeto.foto.alt.es} data-alt-en={objeto.foto.alt.en} loading="lazy" />
+  </div>
+  <div class="box3d__stage" aria-hidden="true">
+    <div class="box3d__shadow"></div>
+    <div class="box3d__box">
+      <div class="box3d__f box3d__back" data-normal="180" style={cara("caja-trasera")}></div>
+      <div class="box3d__f box3d__inside" data-normal="0" style={cara("caja-interior")}></div>
+      <div class="box3d__f box3d__side box3d__side--i" data-normal="-90"></div>
+      <div class="box3d__f box3d__side box3d__side--d" data-normal="90"></div>
+      <div class="box3d__f box3d__lid box3d__lid--top"></div>
+      <div class="box3d__f box3d__lid box3d__lid--bottom"></div>
+      <div class="box3d__hinge box3d__hinge--i">
+        <div class="box3d__door box3d__door--i">
+          <div class="box3d__f box3d__out" data-normal="0" data-puerta="i" style={cara("caja-puerta-izq")}></div>
+          <div class="box3d__f box3d__in" data-normal="180" data-puerta="i" style={cara("caja-puerta-izq-dentro")}></div>
+          <div class="box3d__f box3d__tab" data-normal="0" data-puerta="i" style={cara("caja-lengueta")}></div>
+          <div class="box3d__f box3d__tab box3d__tab--back" data-normal="180" data-puerta="i" style="-webkit-mask-image:url(assets/packaging/caja-lengueta.webp);mask-image:url(assets/packaging/caja-lengueta.webp)"></div>
+        </div>
+      </div>
+      <div class="box3d__hinge box3d__hinge--d">
+        <div class="box3d__door box3d__door--d">
+          <div class="box3d__f box3d__out" data-normal="0" data-puerta="d" style={cara("caja-puerta-der")}></div>
+          <div class="box3d__f box3d__in" data-normal="180" data-puerta="d" style={cara("caja-puerta-der-dentro")}></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /box3d -->

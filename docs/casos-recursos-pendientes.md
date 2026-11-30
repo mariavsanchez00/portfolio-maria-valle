@@ -11,7 +11,7 @@ Con lo que hay en `public/assets/` la web ya se monta. Esto es lo que haría que
 | Blink Málaga | **Pendiente**: escena de móvil (sin saldo de Canva). Hoy: el carrusel | **Pendiente** (no hay ninguno) | La web en móvil |
 | ArrayGo | Hecha (`portadas/arraygo.webp`) | Ya no hace falta en la tarjeta | La web en móvil |
 | Melendo | **Pendiente**: escena de móvil (sin saldo de Canva). Hoy: `melendo/web-hero.webp` | Ya está (`melendo/iso.svg`); falta una versión clara para fondos oscuros | Alguna aplicación en papel o espacio, si existe |
-| Consultora inmobiliaria | Hecha (`portadas/consultora-inmobiliaria.webp`, dossier sin logo) | — (la empresa no se nombra) | **Decidir**: casi todas sus piezas muestran el logo o el nombre de la empresa (dossier, carrusel, mapa, avatar, vídeo) |
+| Consultora inmobiliaria | Hecha (`portadas/consultora-inmobiliaria.webp`, dossier sin logo) | — (la empresa no se nombra) | Sus piezas muestran la marca de la empresa en las imágenes y se quedan así (decisión de María). **Pendiente**: el packaging del 30 aniversario |
 
 Las portadas nuevas siguen un mismo estilo: escena fotográfica generada en Canva (travertino claro, luz de ventana con sombra de hojas, picado de unos 40°, 3:4) y el diseño real montado encima con `_privado/portadas-prueba/montar.py`. Canva Free solo exporta a 1080 × 1440.
 

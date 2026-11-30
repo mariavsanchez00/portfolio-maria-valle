@@ -3,6 +3,7 @@
 // partes (encargo, idea, sistema, piezas, resultado), el siguiente caso y el contacto común. Los datos salen de
 // src/data/casos.js y el contenido de src/content/casos/<slug>.js.
 import Base from "../layouts/Base.astro";
+import Box3D from "./Box3D.astro";
 import sobreMi from "../content/pages/sobre-mi.html?raw";
 import { CASOS, destacados, siguiente, colorTexto } from "../data/casos.js";
 import "../styles/case.css";
@@ -123,6 +124,12 @@ const web = "https://maria-valle-portfolio.vercel.app/";
             </div>
           </div>
         </section>
+
+        {c.objeto && (
+          <section class="case-part" aria-label={c.objeto.titulo.es}>
+            <Box3D objeto={c.objeto} />
+          </section>
+        )}
 
         <section id="resultado" class="case-part">
           <h2 class="case-part__title"><span class="case-part__n">{parte.resultado.n}</span> <span lang="es">{parte.resultado.es}</span><span lang="en">{parte.resultado.en}</span></h2>
