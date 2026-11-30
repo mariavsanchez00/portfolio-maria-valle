@@ -6,12 +6,14 @@ Con lo que hay en `public/assets/` la web ya se monta. Esto es lo que haría que
 
 | Caso | Imagen protagonista vertical | Logo en SVG | Piezas que faltan para «Las piezas» |
 | --- | --- | --- | --- |
-| Kroma Living | **Pendiente.** Hoy: la fachada (`logofolio/kroma-edificio.webp`) | **Pendiente.** Hoy: `logofolio/kroma-logo-blanco.webp` | Cartelería o espacio; la landing en móvil; 2–3 posts |
-| Residencial Bora | **Pendiente.** Hoy: el anuncio en story (`bora/ad-story.webp`) | **Pendiente.** Hoy: `bora/bora-blanco.webp` | La landing en móvil; foto del dossier impreso |
-| Blink Málaga | Sirve el carrusel (`rrss/blink-car-1.webp`) | **Pendiente** (no hay ninguno) | La web en móvil |
-| ArrayGo | Sirven la taza o las tarjetas | **Pendiente.** Hoy: `logofolio/array-logo-blanco.webp` | La web en móvil |
-| Melendo | **Pendiente.** Solo hay imágenes horizontales (hoy: `melendo/web-hero.webp`) | Ya está (`melendo/iso.svg`); falta una versión clara para fondos oscuros | Alguna aplicación en papel o espacio, si existe |
-| Consultora inmobiliaria | Sirve el periódico impreso | — (la empresa no se nombra) | El dossier abierto; una pieza de cartelería |
+| Kroma Living | Hecha (`portadas/kroma-living.webp`) | Ya no hace falta en la tarjeta: la portada lleva la marca | Cartelería o espacio; la landing en móvil; 2–3 posts |
+| Residencial Bora | Hecha (`portadas/residencial-bora.webp`) | Ya no hace falta en la tarjeta | La landing en móvil; foto del dossier impreso |
+| Blink Málaga | **Pendiente**: escena de móvil (sin saldo de Canva). Hoy: el carrusel | **Pendiente** (no hay ninguno) | La web en móvil |
+| ArrayGo | Hecha (`portadas/arraygo.webp`) | Ya no hace falta en la tarjeta | La web en móvil |
+| Melendo | **Pendiente**: escena de móvil (sin saldo de Canva). Hoy: `melendo/web-hero.webp` | Ya está (`melendo/iso.svg`); falta una versión clara para fondos oscuros | Alguna aplicación en papel o espacio, si existe |
+| Consultora inmobiliaria | Hecha (`portadas/consultora-inmobiliaria.webp`, dossier sin logo) | — (la empresa no se nombra) | **Decidir**: casi todas sus piezas muestran el logo o el nombre de la empresa (dossier, carrusel, mapa, avatar, vídeo) |
+
+Las portadas nuevas siguen un mismo estilo: escena fotográfica generada en Canva (travertino claro, luz de ventana con sombra de hojas, picado de unos 40°, 3:4) y el diseño real montado encima con `_privado/portadas-prueba/montar.py`. Canva Free solo exporta a 1080 × 1440.
 
 Opcional para todos: un vídeo de 5 a 8 s sin sonido para cuando se pasa el ratón por la tarjeta.
 
