@@ -18,9 +18,10 @@ const ANCLAR = "(min-width: 820px) and (min-height: 640px) and (pointer: fine)";
 
 /** Pone en marcha el índice y las piezas de la ficha. Devuelve la función que lo deshace. */
 export function initCasePage(gsap, ScrollTrigger) {
+  // El índice solo está en los casos completos; el carrusel de piezas también en alguna ficha del archivo.
   const indice = document.querySelector(".case-toc");
-  if (!indice) return () => {};
-  const enlaces = [...indice.querySelectorAll('a[href^="#"]')];
+  if (!indice && !document.querySelector(".case-pieces")) return () => {};
+  const enlaces = indice ? [...indice.querySelectorAll('a[href^="#"]')] : [];
   const partes = enlaces.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
   const raiz = document.documentElement;
   const completo = () => (raiz.dataset.motion ?? readMotionMode()) === "full";
@@ -44,15 +45,17 @@ export function initCasePage(gsap, ScrollTrigger) {
       lista.scrollTo({ left: a.offsetLeft - 20, behavior: "auto" });
     }
   };
-  const disparadorIndice = ScrollTrigger.create({
-    trigger: partes[0] ?? indice,
-    start: "top bottom",
-    endTrigger: partes[partes.length - 1] ?? indice,
-    end: "bottom top",
-    onUpdate: marcar,
-    onRefresh: marcar,
-  });
-  marcar();
+  const disparadorIndice = indice
+    ? ScrollTrigger.create({
+        trigger: partes[0] ?? indice,
+        start: "top bottom",
+        endTrigger: partes[partes.length - 1] ?? indice,
+        end: "bottom top",
+        onUpdate: marcar,
+        onRefresh: marcar,
+      })
+    : null;
+  if (indice) marcar();
 
   // --- piezas ancladas
   const bloque = document.querySelector(".case-pieces");
@@ -117,7 +120,7 @@ export function initCasePage(gsap, ScrollTrigger) {
   return () => {
     document.removeEventListener("mv:motion", alCambiarModo);
     mm.revert();
-    disparadorIndice.kill();
+    disparadorIndice?.kill();
     enlaces.forEach((a) => {
       a.classList.remove("is-on");
       a.removeAttribute("aria-current");

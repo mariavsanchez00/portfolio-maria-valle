@@ -139,6 +139,10 @@ html[data-motion="reduced"] .man3d:not(.is-tap) .man3d__page{transform:translate
   .man3d.is-live{min-height:100vh;min-height:100svh;padding-top:var(--hdr-h, 64px);box-sizing:border-box}
 }
 
+/* ---- Fichas del archivo que usan el carrusel de piezas (Ride the Wave) ---- */
+.rtw-cover{max-width:calc(80vh * 2000 / 1429);margin-inline:auto}
+.rtw-piezas{margin-block:clamp(32px,6vh,64px)}
+
 /* ---- El resultado ---- */
 .case-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .case-results .res{border-color:var(--line)}

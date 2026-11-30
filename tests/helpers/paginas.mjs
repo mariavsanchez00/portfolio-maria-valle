@@ -12,13 +12,15 @@ export const legado = [
 export const fusionadas = ["blink-web", "marca-en-papel", "redes-consultora-inmobiliaria"];
 /** Páginas rediseñadas: ya no se comparan con la web anterior (las prueban sus propios tests). */
 export const rediseñadas = ["index", "trabajo", "kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"];
+/** Fichas del archivo con la galería rehecha: siguen siendo fichas, pero ya no se comparan con la web anterior. */
+export const archivoRehecho = ["ride-the-wave"];
 /** Las fichas publicadas ahora. */
 export const fichas = [...legado.filter((f) => !fusionadas.includes(f)), "consultora-inmobiliaria"];
 export const paginas = ["index", "trabajo", "sobre-mi", ...fichas];
 export const legales = ["aviso-legal", "privacidad", "cookies"];
 export const todas = [...paginas, ...legales];
 /** Páginas que se siguen comparando con su copia de tests/legacy/. */
-export const conParidad = ["index", "trabajo", "sobre-mi", ...legado].filter((p) => !fusionadas.includes(p) && !rediseñadas.includes(p));
+export const conParidad = ["index", "trabajo", "sobre-mi", ...legado].filter((p) => !fusionadas.includes(p) && !rediseñadas.includes(p) && !archivoRehecho.includes(p));
 /** Todo el CSS de dist/: hojas de `_astro/` y bloques `<style>` de las páginas. */
 export function cssDeDist() {
   const dist = join(raiz, "dist");
