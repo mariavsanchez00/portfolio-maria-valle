@@ -69,7 +69,8 @@
 .piece__cap{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--fg)}
 .case-pieces.is-pinned .case-pieces__viewport{overflow:hidden;scroll-snap-type:none}
 .case-pieces.is-pinned .case-pieces__track{will-change:transform}
-.case-pieces.is-pinned{--ph:62vh}
+/* Anclado: como mucho el 62 % del alto, y siempre con sitio para la cabecera, el pie y el aire de arriba y abajo. */
+.case-pieces.is-pinned{--ph:min(62vh,calc(100vh - var(--hdr-h, 64px) - 170px))}
 
 /* ---- Objeto en 3D (Box3D.astro): caja hecha con las caras del arte final. Por defecto, sin JavaScript o con
    movimiento reducido, abierta en tres cuartos; con movimiento completo la mueve scenes/box3d.js. ---- */
@@ -141,7 +142,8 @@ html[data-motion="reduced"] .man3d:not(.is-tap) .man3d__page{transform:translate
 
 /* ---- Fichas del archivo que usan el carrusel de piezas (Ride the Wave) ---- */
 .rtw-cover{max-width:calc(80vh * 2000 / 1429);margin-inline:auto}
-.rtw-piezas{margin-block:clamp(32px,6vh,64px)}
+/* Se ancla con su borde arriba del todo: deja libre el alto de la cabecera fija para que no tape las piezas. */
+.rtw-piezas{padding-top:calc(var(--hdr-h, 64px) + clamp(16px,3vh,32px));padding-bottom:clamp(24px,4vh,48px)}
 
 /* ---- El resultado ---- */
 .case-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}

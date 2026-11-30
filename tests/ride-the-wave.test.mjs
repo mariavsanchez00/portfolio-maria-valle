@@ -31,6 +31,12 @@ test("Ride the Wave: las piezas van en el carrusel de los casos, todas a la mism
   }
 });
 
+test("anclado, el carrusel deja libre el alto de la cabecera y las piezas caben en pantallas bajas", () => {
+  const css = readFileSync(join(raiz, "src", "styles", "case.css"), "utf8").replace(/\s+/g, " ");
+  assert.match(css, /\.rtw-piezas\{[^}]*padding-top:calc\(var\(--hdr-h, 64px\)/);
+  assert.match(css, /\.case-pieces\.is-pinned\{--ph:min\(62vh,calc\(100vh - var\(--hdr-h, 64px\)/);
+});
+
 test("el carrusel de piezas se ancla también en las fichas sin índice lateral", () => {
   const js = readFileSync(join(raiz, "src", "scripts", "scenes", "case-page.js"), "utf8");
   assert.doesNotMatch(js, /if \(!indice\) return/);
