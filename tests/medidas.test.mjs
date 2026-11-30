@@ -17,10 +17,11 @@ test("medidas falla con un formato que no conoce", () => {
 for (const caso of destacados()) {
   test(`${caso.slug}: cada pieza lleva la proporción real de su imagen o póster, sin recortes`, () => {
     const html = leerDist(caso.slug);
-    const piezas = [...html.matchAll(/<li class="piece" style="--r:(\d+)\/(\d+)"[\s\S]*?<\/li>/g)];
+    const piezas = [...html.matchAll(/<li class="piece(?: is-small)?" style="--r:(\d+)\/(\d+)[^"]*"[\s\S]*?<\/li>/g)];
     assert.ok(piezas.length > 0, "no hay piezas con proporción");
-    assert.equal(piezas.length, (html.match(/<li class="piece"/g) ?? []).length, "alguna pieza no lleva --r");
-    for (const [li, w, h] of piezas) {
+    assert.equal(piezas.length, (html.match(/<li class="piece/g) ?? []).length, "alguna pieza no lleva --r");
+    // Las pequeñas van en una casilla de proporción fija (movil.test.mjs comprueba que no se estiran).
+    for (const [li, w, h] of piezas.filter(([li]) => !li.includes("is-small"))) {
       const src = li.match(/(?:poster|src)="(assets\/[^"]+\.(?:webp|png))"/)[1];
       const m = medidas(src);
       assert.equal(`${w}/${h}`, `${m.ancho}/${m.alto}`, src);

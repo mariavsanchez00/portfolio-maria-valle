@@ -32,10 +32,15 @@ const nombre = (k: any) => (typeof k.nombre === "string" ? { es: k.nombre, en: k
 const nom = nombre(caso);
 const nomSig = nombre(sig);
 const tieneCifras = (s: string) => /\d/.test(s);
-// Cada pieza conserva su proporción (la de su imagen o la del póster del vídeo): no se recorta a 3:4.
-const proporcion = (p: any) => {
+// Cada pieza conserva su proporción (la de su imagen o la del póster del vídeo): no se recorta a 3:4. Las imágenes
+// de menos de 600 px de alto (logos, retratos, muestras) y las marcadas `logo` van en una casilla 4:5, con aire
+// alrededor y como mucho a su tamaño real.
+const PEQUENA = 600;
+const nat = (m: any) => `--nat-w:${m.ancho}px;--nat-h:${m.alto}px`;
+const pieza = (p: any) => {
   const m = medidas(p.imagen ?? p.video.poster.es);
-  return `--r:${m.ancho}/${m.alto}`;
+  const pequena = Boolean(p.imagen) && (m.alto < PEQUENA || Boolean(p.logo));
+  return { clase: pequena ? "piece is-small" : "piece", estilo: pequena ? `--r:4/5;${nat(m)}` : `--r:${m.ancho}/${m.alto}` };
 };
 
 const PARTES = [
@@ -101,7 +106,7 @@ const web = "https://maria-valle-portfolio.vercel.app/";
             {c.sistema.map((m: any) => (
               <li class="case-system__item" data-reveal="fade">
                 {m.imagen
-                  ? <div class="case-system__swatch"><img src={m.imagen} alt="" loading="lazy" /></div>
+                  ? <div class="case-system__swatch"><img src={m.imagen} alt="" loading="lazy" style={m.imagen.endsWith(".svg") ? undefined : nat(medidas(m.imagen))} /></div>
                   : <div class="case-system__swatch" style={`background:${m.color}`}></div>}
                 <p class="case-system__label"><span lang="es">{m.etiqueta.es}</span><span lang="en">{m.etiqueta.en}</span>{m.color && <span class="case-system__hex">{m.color}</span>}</p>
               </li>
@@ -115,13 +120,14 @@ const web = "https://maria-valle-portfolio.vercel.app/";
             <div class="case-pieces__viewport">
               <ol class="case-pieces__track">
                 {c.piezas.map((p: any) => (
-                  <li class="piece" style={proporcion(p)}>
+                  <li class={pieza(p).clase} style={pieza(p).estilo}>
                     <figure class="piece__media" data-reveal="clip">
                       {p.imagen
                         ? <img src={p.imagen} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} loading="lazy" />
                         : <Fragment>
                             <video lang="es" class="pv" muted loop playsinline preload="none" poster={p.video.poster.es} aria-label={p.alt.es}><source src={p.video.src.es} type="video/mp4" /></video>
                             <video lang="en" class="pv" muted loop playsinline preload="none" poster={p.video.poster.en} aria-label={p.alt.en}><source src={p.video.src.en} type="video/mp4" /></video>
+                            <button class="piece__zoom" type="button" data-ampliar data-src-es={p.video.src.es} data-src-en={p.video.src.en} data-titulo-es={p.alt.es} data-titulo-en={p.alt.en}><span aria-hidden="true">⤢</span><span lang="es">Ver en grande</span><span lang="en">Watch full size</span></button>
                           </Fragment>}
                     </figure>
                     <p class="piece__cap"><span lang="es">{p.pie.es}</span><span lang="en">{p.pie.en}</span></p>

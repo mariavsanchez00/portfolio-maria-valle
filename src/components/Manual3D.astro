@@ -1,7 +1,8 @@
 ---
 // Manual de marca en 3D: cuaderno apaisado con espiral arriba, hecho con páginas reales del PDF del manual
-// (public/assets/manuales/<slug>/). Lo anima src/scripts/scenes/manual3d.js; sin JavaScript o con movimiento
-// reducido se queda en la portada. El escenario es decorativo (aria-hidden): lo que cuenta está en el texto.
+// (public/assets/manuales/<slug>/). Lo anima src/scripts/scenes/manual3d.js: en escritorio con el scroll; en móvil
+// o con movimiento reducido, con los botones de abajo. Sin JavaScript se queda en la portada. El escenario es
+// decorativo (aria-hidden): lo que cuenta está en el texto.
 interface Props {
   manual: any;
 }
@@ -14,18 +15,24 @@ const n = manual.paginas.length;
     <p class="man3d__text" lang="es">{manual.texto.es}</p>
     <p class="man3d__text" lang="en">{manual.texto.en}</p>
   </div>
-  <div class="man3d__stage" aria-hidden="true">
-    <div class="man3d__shadow"></div>
-    <div class="man3d__book">
-      {manual.paginas.map((src: string, i: number) => (
-        <div class="man3d__page" style={`--z:${((n - i) * 0.8).toFixed(1)}px`}>
-          <div class="man3d__face"><img class="man3d__img" src={src} alt="" loading="lazy" /></div>
-          <div class="man3d__face man3d__face--back"></div>
-        </div>
-      ))}
-      <div class="man3d__rings"></div>
+  <div class="man3d__visual">
+    <div class="man3d__stage" aria-hidden="true">
+      <div class="man3d__shadow"></div>
+      <div class="man3d__book">
+        {manual.paginas.map((src: string, i: number) => (
+          <div class="man3d__page" style={`--z:${((n - i) * 0.8).toFixed(1)}px`}>
+            <div class="man3d__face"><img class="man3d__img" src={src} alt="" loading="lazy" /></div>
+            <div class="man3d__face man3d__face--back"></div>
+          </div>
+        ))}
+        <div class="man3d__rings"></div>
+      </div>
     </div>
-    <span class="man3d__count">01 / {String(n).padStart(2, "0")}</span>
+    <div class="man3d__nav">
+      <button type="button" data-dir="-1"><span aria-hidden="true">←</span><span class="man3d__sr" lang="es">Página anterior</span><span class="man3d__sr" lang="en">Previous page</span></button>
+      <span class="man3d__count">01 / {String(n).padStart(2, "0")}</span>
+      <button type="button" data-dir="1"><span aria-hidden="true">→</span><span class="man3d__sr" lang="es">Página siguiente</span><span class="man3d__sr" lang="en">Next page</span></button>
+    </div>
   </div>
 </div>
 <!-- /man3d -->

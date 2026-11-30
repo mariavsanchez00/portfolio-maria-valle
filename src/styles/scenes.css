@@ -5,7 +5,7 @@
    Con JS y pantalla ancha el script añade .is-pinned y la sección se ancla mientras los casos pasan de lado a lado. */
 .work{padding:0}
 .work__pin{padding:clamp(40px,7vh,72px) 0 clamp(24px,4vh,40px)}
-.work__viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 clamp(20px,4vw,48px) 12px;scrollbar-width:thin}
+.work__viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 clamp(20px,4vw,48px) 12px;scroll-padding-inline:clamp(20px,4vw,48px);scrollbar-width:thin}
 .work__track{display:flex;gap:clamp(16px,2.4vw,32px);width:max-content;--card-w:min(78vw,520px)}
 .work__track>.card{flex:0 0 var(--card-w);scroll-snap-align:start}
 .work__track .card__media>.m{transition:none}

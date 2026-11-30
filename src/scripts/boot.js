@@ -16,6 +16,7 @@ import { initMotionToggle } from "./motion-toggle.js";
 import { initTone } from "./tone.js";
 import { initReveals } from "./reveal.js";
 import { initVideos } from "./videos.js";
+import { initLightbox } from "./lightbox.js";
 import { initFitFigures } from "./fit-figures.js";
 import { initLiveFrames } from "./live-frames.js";
 import { initCarousels } from "./carousels.js";
@@ -52,6 +53,7 @@ mount(() => initTone(gsap, ScrollTrigger));
 mount(() => initReveals(gsap, ScrollTrigger)); // antes de la entrada: así oye su aviso
 mount(() => initArchivePeek());
 mount(() => initVideos());
+mount(() => initLightbox());
 mount(() => initFitFigures());
 mount(() => initLiveFrames());
 mount(() => initCarousels());

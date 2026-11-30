@@ -23,7 +23,7 @@ export default {
       video: { src: t("assets/logofolio/kroma-brand-film.mp4", "assets/logofolio/kroma-brand-film.mp4"), poster: t("assets/logofolio/kroma-brand-film-poster.webp", "assets/logofolio/kroma-brand-film-poster.webp") },
       alt: t("Brand film de Kroma Living", "Kroma Living brand film"), pie: t("Brand film", "Brand film"), fase: "idea",
     },
-    { imagen: "assets/logofolio/kroma-iso.webp", alt: t("Isotipo de Kroma Living", "Kroma Living symbol"), pie: t("Isotipo", "Symbol"), fase: "identidad" },
+    { imagen: "assets/logofolio/kroma-iso.webp", logo: true, alt: t("Isotipo de Kroma Living", "Kroma Living symbol"), pie: t("Isotipo", "Symbol"), fase: "identidad" },
     { imagen: "assets/logofolio/kroma-bb-aplicaciones.webp", alt: t("Página de aplicaciones del manual de marca de Kroma Living", "Applications page of the Kroma Living brand book"), pie: t("Manual de 32 páginas", "32-page brand book"), fase: "papel" },
     { imagen: "assets/logofolio/kroma-botellas.webp", alt: t("Botellas con la marca Kroma Living", "Kroma Living branded bottles"), pie: t("Packaging", "Packaging"), fase: "espacio" },
     { imagen: "assets/logofolio/kroma-edificio.webp", alt: t("Fachada del edificio con la marca Kroma Living", "Building façade with the Kroma Living brand"), pie: t("Fachada", "Façade"), fase: "espacio" },

@@ -87,5 +87,5 @@ test("boot.js monta el manual y con movimiento reducido se queda quieto", () => 
   const js = readFileSync(join(raiz, "src", "scripts", "scenes", "manual3d.js"), "utf8");
   assert.match(js, /mv:motion/);
   const css = readFileSync(join(raiz, "src", "styles", "case.css"), "utf8");
-  assert.match(css, /html\[data-motion="reduced"\] \.man3d__page/);
+  assert.match(css, /html\[data-motion="reduced"\] \.man3d:not\(\.is-tap\) \.man3d__page/);
 });
