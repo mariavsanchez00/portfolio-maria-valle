@@ -50,7 +50,7 @@ export function initManual3D(gsap, ScrollTrigger) {
         const h = hojas[i];
         h.style.transform = `translateZ(var(--z)) rotateX(${a}deg)`;
         const s = Math.sin((a * Math.PI) / 180);
-        h.style.setProperty("--b", (1 - 0.3 * s).toFixed(3));
+        h.style.setProperty("--b", (1 - 0.12 * s).toFixed(3));
       });
     };
   };

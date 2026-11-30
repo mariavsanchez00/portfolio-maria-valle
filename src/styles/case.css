@@ -58,10 +58,10 @@
 
 /* ---- Objeto en 3D (Box3D.astro): caja hecha con las caras del arte final. Por defecto, sin JavaScript o con
    movimiento reducido, abierta en tres cuartos; con movimiento completo la mueve scenes/box3d.js. ---- */
-.box3d{--w:clamp(200px,22vw,340px);--h:calc(var(--w) * 1.012);--d:calc(var(--w) * .244);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.box3d{--w:clamp(180px,min(22vw,calc((100svh - 120px) * .55)),340px);--h:calc(var(--w) * 1.012);--d:calc(var(--w) * .244);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
 .box3d__title{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;color:var(--fg);margin:0 0 16px}
 .box3d__text{font-size:clamp(17px,1.3vw,19px);line-height:1.55;max-width:40ch;margin:0;color:var(--fg)}
-.box3d__foto{display:block;width:min(100%,260px);aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md);margin-top:clamp(20px,3vh,32px)}
+.box3d__foto{display:block;width:clamp(140px,calc((100svh - 420px) * .8),260px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md);margin-top:clamp(20px,3vh,32px)}
 .box3d__stage{position:relative;display:grid;place-items:center;min-height:calc(var(--h) * 1.6);perspective:calc(var(--w) * 4.2)}
 .box3d__shadow{position:absolute;left:50%;top:calc(50% + var(--h) / 2 - 18px);width:calc(var(--w) * 1.5);height:60px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(60,40,30,.32),transparent);filter:blur(8px)}
 /* Desplazada a la derecha: abierta, la puerta izquierda y su lengüeta ocupan más que la derecha. */
@@ -96,12 +96,14 @@ html[data-motion="reduced"] .box3d__door--d{transform:rotateY(140deg)!important}
 
 /* ---- Manual de marca en 3D (Manual3D.astro): cuaderno apaisado con espiral arriba. Por defecto, sin JavaScript
    o con movimiento reducido, cerrado en la portada; con movimiento completo scenes/manual3d.js pasa sus hojas. ---- */
-.man3d{--w:clamp(240px,32vw,500px);--h:calc(var(--w) * .7067);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+/* El ancho también depende del alto de la pantalla: con una hoja levantada, el conjunto ocupa unas dos veces el
+   alto del cuaderno, y anclado tiene que caber entero bajo la cabecera. */
+.man3d{--w:clamp(220px,min(32vw,calc((100svh - 120px) * .7)),500px);--h:calc(var(--w) * .7067);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
 .man3d__title{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;color:var(--fg);margin:0 0 16px}
 .man3d__text{font-size:clamp(17px,1.3vw,19px);line-height:1.55;max-width:40ch;margin:0;color:var(--fg)}
 .man3d__stage{position:relative;display:grid;place-items:center;min-height:calc(var(--h) * 2.1);perspective:calc(var(--w) * 3)}
 .man3d__shadow{position:absolute;left:50%;top:50%;width:calc(var(--w) * 1.2);height:calc(var(--h) * .9);transform:translate(-50%,-6%);background:radial-gradient(closest-side,rgba(60,40,30,.22),transparent);filter:blur(10px)}
-.man3d__book{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(38deg) rotateZ(-4deg);translate:0 calc(var(--h) * .35)}
+.man3d__book{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(38deg) rotateZ(-4deg);translate:0 calc(var(--h) * .45)}
 .man3d__page{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;transform:translateZ(var(--z))}
 .man3d__face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-radius:2px;background:#F3EFEA;filter:brightness(var(--b,1));box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .man3d__img{display:block;width:100%;height:100%;object-fit:cover}
