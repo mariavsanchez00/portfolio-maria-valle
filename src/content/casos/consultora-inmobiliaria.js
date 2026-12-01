@@ -25,10 +25,6 @@ export default {
       alt: t("Presentación de las redes de la consultora", "Overview of the consultancy’s social media"), pie: t("Presentación del proyecto", "Project overview"), fase: "idea",
     },
     { imagen: "assets/dossier/dossier-mockup.webp", alt: t("Dossier de servicios de la consultora", "The consultancy’s services brochure"), pie: t("Dossieres de servicios", "Service brochures"), fase: "papel" },
-    // Carpeta corporativa: fotos de María (noviembre de 2026), encuadradas y corregidas de color, sin IA.
-    { imagen: "assets/carpeta/carpeta-portada.webp", alt: t("Carpeta corporativa de la consultora, cerrada, con el logo en la portada", "The consultancy’s corporate folder, closed, with the logo on the cover"), pie: t("Carpeta · portada", "Folder · cover"), fase: "papel" },
-    { imagen: "assets/carpeta/carpeta-interior.webp", alt: t("Carpeta corporativa abierta: la trama de la marca por dentro y un bolsillo negro troquelado", "The corporate folder open: the brand pattern inside and a black die-cut pocket"), pie: t("Carpeta · interior", "Folder · inside"), fase: "papel" },
-    { imagen: "assets/carpeta/carpeta-trasera.webp", alt: t("Trasera negra de la carpeta, con la web y las redes de la consultora", "The folder’s black back cover, with the consultancy’s website and social media"), pie: t("Carpeta · trasera", "Folder · back cover"), fase: "papel" },
     { imagen: "assets/periodico/periodico-portada-impresa.webp", alt: t("Portada del periódico de lanzamiento impreso", "Front page of the printed launch newspaper"), pie: t("Periódico de lanzamiento · 8 páginas", "Launch newspaper · 8 pages"), fase: "papel" },
     { imagen: "assets/periodico/periodico-doble-pagina-impresa.webp", alt: t("Doble página del periódico de lanzamiento", "Spread from the launch newspaper"), pie: t("Doble página", "Spread"), fase: "papel" },
     { imagen: "assets/rrss/consultora-car-1.webp", alt: t("Portada de un carrusel de fin de obra", "Cover of a project-completion carousel"), pie: t("Carrusel · fin de obra", "Carousel · project completion"), fase: "redes" },
@@ -41,6 +37,13 @@ export default {
       "Una caja regalo para clientes que se abre en dos puertas. Dentro, la botella, dos copas y los accesorios encajan en un troquel a medida; en las puertas, la historia de los 30 años y los servicios de la consultora.",
       "A client gift box that opens like two doors. Inside, the bottle, two glasses and the accessories sit in a custom die-cut insert; the doors carry the 30-year story and the consultancy’s services.",
     ),
+    // Con el selector «Caja / Carpeta» (Box3D.astro): carpeta en 3D hecha con su arte final.
+    carpeta: {
+      texto: t(
+        "Una carpeta corporativa para entregar dossieres y documentos: el logo sobre crema en la portada, la trama de la marca por dentro y un bolsillo negro troquelado. En la trasera, la web y las redes.",
+        "A corporate folder for handing over brochures and documents: the logo on cream on the cover, the brand pattern inside and a black die-cut pocket. On the back, the website and social media.",
+      ),
+    },
     foto: {
       src: "assets/packaging/caja-cerrada.webp",
       alt: t("La caja regalo cerrada, con el logo sobre la lengüeta que une las dos puertas", "The closed gift box, with the logo on the tab that joins the two doors"),

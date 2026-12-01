@@ -85,6 +85,29 @@ test("la caja tiene título y texto en los dos idiomas y una foto real con alt e
   assert.ok(existsSync(join(raiz, "dist", src)), `no existe dist/${src}`);
 });
 
+test("bajo el título, un selector «Caja / Carpeta» cambia el objeto en 3D; la caja sale por defecto", () => {
+  const html = leerDist(caso);
+  const bloque = html.match(/<div class="box3d"[\s\S]*?<!-- \/box3d -->/)[0];
+  assert.match(bloque, /<div class="box3d" data-ver="caja"/);
+  const sel = bloque.match(/<div class="box3d__sel"[\s\S]*?<\/div>/)?.[0];
+  assert.ok(sel, "falta el selector");
+  const botones = [...sel.matchAll(/<button type="button" data-ver="(caja|carpeta)" aria-pressed="(true|false)"[^>]*>([\s\S]*?)<\/button>/g)];
+  assert.deepEqual(botones.map((b) => [b[1], b[2]]), [["caja", "true"], ["carpeta", "false"]]);
+  for (const b of botones) assert.match(b[3], /lang="es"[\s\S]*lang="en"/);
+  assert.ok(bloque.indexOf("box3d__sel") > bloque.indexOf("<h3"), "el selector va debajo del título");
+  // Las cuatro caras de la carpeta existen y su texto va en los dos idiomas.
+  const carpeta = bloque.match(/<div class="box3d__stage box3d__stage--carpeta"[\s\S]*?<\/div><\/div><\/div><\/div>/)?.[0] ?? bloque;
+  for (const n of ["carpeta-portada", "carpeta-trasera", "carpeta-dentro-izq", "carpeta-dentro-der"]) {
+    assert.match(carpeta, new RegExp(`assets/packaging/${n}\\.webp`), `falta ${n}`);
+    assert.ok(existsSync(join(raiz, "dist", "assets", "packaging", `${n}.webp`)), n);
+  }
+  assert.match(bloque, /<p class="box3d__text" data-ver="carpeta" lang="es">/);
+  assert.match(bloque, /<p class="box3d__text" data-ver="carpeta" lang="en">/);
+  const js = readFileSync(join(raiz, "src", "scripts", "scenes", "box3d.js"), "utf8");
+  assert.match(js, /aria-pressed/);
+  assert.match(js, /dataset\.ver/);
+});
+
 test("boot.js monta la caja y la escena respeta el movimiento reducido", () => {
   const boot = readFileSync(join(raiz, "src", "scripts", "boot.js"), "utf8");
   assert.match(boot, /mount\(\(\) => initBox3D\(gsap, ScrollTrigger\)\)/);

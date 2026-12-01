@@ -78,6 +78,25 @@
 .box3d__title{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;color:var(--fg);margin:0 0 16px}
 .box3d__text{font-size:clamp(17px,1.3vw,19px);line-height:1.55;max-width:40ch;margin:0;color:var(--fg)}
 .box3d__foto{display:block;width:clamp(140px,calc((100svh - 420px) * .8),260px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md);margin-top:clamp(20px,3vh,32px)}
+/* Selector «Caja / Carpeta» y los dos escenarios superpuestos en la misma celda (cambiar no mueve la página). */
+.box3d__sel{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;border:1px solid var(--line);border-radius:999px}
+.box3d__sel button{min-height:36px;padding:6px 18px;border:0;border-radius:999px;background:transparent;color:var(--fg);font:600 14px/1 var(--font-body);cursor:pointer;transition:background var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
+.box3d__sel button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.box3d__sel button:focus-visible{outline:3px solid var(--mv-coral);outline-offset:2px}
+.box3d[data-ver="caja"] [data-ver="carpeta"]:not(button),.box3d[data-ver="carpeta"] [data-ver="caja"]:not(button){display:none}
+.box3d[data-ver="carpeta"] .box3d__foto{display:none}
+.box3d__stages{display:grid}
+.box3d__stages>.box3d__stage{grid-area:1/1;transition:opacity .45s var(--ease-in-out)}
+.box3d[data-ver="caja"] [data-objeto="carpeta"],.box3d[data-ver="carpeta"] [data-objeto="caja"]{opacity:0;visibility:hidden}
+/* Carpeta: dos tapas casi planas unidas por el lomo; la portada gira sobre él. */
+.box3d__folder{--d:6px;width:calc(var(--w) * .74);height:calc(var(--w) * .74 * 1.43)}
+.box3d__stage--carpeta .box3d__shadow{top:calc(50% + var(--w) * .53 - 18px);width:calc(var(--w) * 1.2)}
+.box3d__fback{--b:.84;transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
+.box3d__finside{transform:translateZ(calc(var(--d) / -2 + 1px))}
+.box3d__fspine{width:var(--d);left:calc(var(--d) / -2);background-color:#8E2A45;transform:rotateY(-90deg)}
+.box3d__hinge--full{left:0;width:100%}
+.box3d__cover{transform-origin:0 50%;transform:rotateY(-150deg)}
+html[data-motion="reduced"] .box3d__cover{transform:rotateY(-150deg)!important}
 .box3d__stage{position:relative;display:grid;place-items:center;min-height:calc(var(--h) * 1.6);perspective:calc(var(--w) * 4.2)}
 .box3d__shadow{position:absolute;left:50%;top:calc(50% + var(--h) / 2 - 18px);width:calc(var(--w) * 1.5);height:60px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(60,40,30,.32),transparent);filter:blur(8px)}
 /* Desplazada a la derecha: abierta, la puerta izquierda y su lengüeta ocupan más que la derecha. */

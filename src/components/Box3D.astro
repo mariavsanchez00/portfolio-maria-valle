@@ -1,45 +1,73 @@
 ---
-// Caja en 3D hecha con las caras del arte final (public/assets/packaging/) y transformaciones CSS. La anima
-// src/scripts/scenes/box3d.js; sin JavaScript o con movimiento reducido se queda abierta en tres cuartos.
-// El escenario es decorativo (aria-hidden): lo que cuenta la caja está en el texto y en la foto real.
+// Objetos en 3D hechos con las caras del arte final (public/assets/packaging/) y transformaciones CSS: la caja del
+// 30 aniversario y, con el selector de debajo del título, la carpeta corporativa. Los anima
+// src/scripts/scenes/box3d.js; sin JavaScript o con movimiento reducido se quedan abiertos en tres cuartos.
+// Los escenarios son decorativos (aria-hidden): lo que cuentan está en el texto y en la foto real.
 interface Props {
   objeto: any;
 }
 const { objeto } = Astro.props;
 const cara = (n: string) => `background-image:url(assets/packaging/${n}.webp)`;
+const carpeta = objeto.carpeta;
 ---
-<div class="box3d">
+<div class="box3d" data-ver="caja">
   <div class="box3d__txt">
     <h3 class="box3d__title"><span lang="es">{objeto.titulo.es}</span><span lang="en">{objeto.titulo.en}</span></h3>
-    <p class="box3d__text" lang="es">{objeto.texto.es}</p>
-    <p class="box3d__text" lang="en">{objeto.texto.en}</p>
+    {carpeta && (
+      <div class="box3d__sel" role="group" aria-label="Objeto">
+        <button type="button" data-ver="caja" aria-pressed="true"><span lang="es">Caja</span><span lang="en">Box</span></button>
+        <button type="button" data-ver="carpeta" aria-pressed="false"><span lang="es">Carpeta</span><span lang="en">Folder</span></button>
+      </div>
+    )}
+    <p class="box3d__text" data-ver="caja" lang="es">{objeto.texto.es}</p>
+    <p class="box3d__text" data-ver="caja" lang="en">{objeto.texto.en}</p>
+    {carpeta && <p class="box3d__text" data-ver="carpeta" lang="es">{carpeta.texto.es}</p>}
+    {carpeta && <p class="box3d__text" data-ver="carpeta" lang="en">{carpeta.texto.en}</p>}
     <img class="box3d__foto" src={objeto.foto.src} alt={objeto.foto.alt.es} data-alt-es={objeto.foto.alt.es} data-alt-en={objeto.foto.alt.en} loading="lazy" />
   </div>
-  <div class="box3d__stage" aria-hidden="true">
-    <div class="box3d__shadow"></div>
-    <div class="box3d__box">
-      <div class="box3d__f box3d__back" data-normal="180" style={cara("caja-trasera")}></div>
-      <div class="box3d__f box3d__inside" data-normal="0" style={cara("caja-interior")}></div>
-      <div class="box3d__f box3d__side box3d__side--i" data-normal="-90"></div>
-      <div class="box3d__f box3d__side box3d__side--d" data-normal="90"></div>
-      <div class="box3d__f box3d__lid box3d__lid--top"></div>
-      <div class="box3d__f box3d__lid box3d__lid--bottom"></div>
-      <div class="box3d__hinge box3d__hinge--i">
-        <div class="box3d__door box3d__door--i">
-          <div class="box3d__f box3d__out" data-normal="0" data-puerta="i" style={cara("caja-puerta-izq")}></div>
-          <div class="box3d__f box3d__core" data-normal="180" data-puerta="i"></div>
-          <div class="box3d__f box3d__in" data-normal="180" data-puerta="i" style={cara("caja-puerta-izq-dentro")}></div>
-          <div class="box3d__f box3d__tab" data-normal="0" data-puerta="i" style={cara("caja-lengueta")}></div>
-          <div class="box3d__f box3d__tab box3d__tab--back" data-normal="180" data-puerta="i" style="-webkit-mask-image:url(assets/packaging/caja-lengueta-dorso.webp);mask-image:url(assets/packaging/caja-lengueta-dorso.webp)"></div>
+  <div class="box3d__stages">
+    <div class="box3d__stage" data-objeto="caja" aria-hidden="true">
+      <div class="box3d__shadow"></div>
+      <div class="box3d__box">
+        <div class="box3d__f box3d__back" data-normal="180" style={cara("caja-trasera")}></div>
+        <div class="box3d__f box3d__inside" data-normal="0" style={cara("caja-interior")}></div>
+        <div class="box3d__f box3d__side box3d__side--i" data-normal="-90"></div>
+        <div class="box3d__f box3d__side box3d__side--d" data-normal="90"></div>
+        <div class="box3d__f box3d__lid box3d__lid--top"></div>
+        <div class="box3d__f box3d__lid box3d__lid--bottom"></div>
+        <div class="box3d__hinge box3d__hinge--i">
+          <div class="box3d__door box3d__door--i" data-abre="-150">
+            <div class="box3d__f box3d__out" data-normal="0" style={cara("caja-puerta-izq")}></div>
+            <div class="box3d__f box3d__core" data-normal="180"></div>
+            <div class="box3d__f box3d__in" data-normal="180" style={cara("caja-puerta-izq-dentro")}></div>
+            <div class="box3d__f box3d__tab" data-normal="0" style={cara("caja-lengueta")}></div>
+            <div class="box3d__f box3d__tab box3d__tab--back" data-normal="180" style="-webkit-mask-image:url(assets/packaging/caja-lengueta-dorso.webp);mask-image:url(assets/packaging/caja-lengueta-dorso.webp)"></div>
+          </div>
         </div>
-      </div>
-      <div class="box3d__hinge box3d__hinge--d">
-        <div class="box3d__door box3d__door--d">
-          <div class="box3d__f box3d__out" data-normal="0" data-puerta="d" style={cara("caja-puerta-der")}></div>
-          <div class="box3d__f box3d__in" data-normal="180" data-puerta="d" style={cara("caja-puerta-der-dentro")}></div>
+        <div class="box3d__hinge box3d__hinge--d">
+          <div class="box3d__door box3d__door--d" data-abre="150">
+            <div class="box3d__f box3d__out" data-normal="0" style={cara("caja-puerta-der")}></div>
+            <div class="box3d__f box3d__in" data-normal="180" style={cara("caja-puerta-der-dentro")}></div>
+          </div>
         </div>
       </div>
     </div>
+    {carpeta && (
+      <div class="box3d__stage box3d__stage--carpeta" data-objeto="carpeta" aria-hidden="true">
+        <div class="box3d__shadow"></div>
+        <div class="box3d__box box3d__folder">
+          <div class="box3d__f box3d__fback" data-normal="180" style={cara("carpeta-trasera")}></div>
+          <div class="box3d__f box3d__finside" data-normal="0" style={cara("carpeta-dentro-der")}></div>
+          <div class="box3d__f box3d__fspine" data-normal="-90"></div>
+          <div class="box3d__hinge box3d__hinge--full">
+            <div class="box3d__door box3d__cover" data-abre="-176">
+              <div class="box3d__f box3d__out" data-normal="0" style={cara("carpeta-portada")}></div>
+              <div class="box3d__f box3d__in" data-normal="180" style={cara("carpeta-dentro-izq")}></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
   </div>
 </div>
 <!-- /box3d -->

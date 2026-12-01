@@ -7,7 +7,6 @@ import { readMotionMode } from "../motion.js";
 
 export const GIRO_INICIAL = -28;
 const GIRO_FINAL = 344; // casi de frente, un poco girada para ver el canto
-const ABRE = 150; // grados que se abre cada puerta
 const LUZ = -35; // la luz viene de delante a la izquierda
 
 const suave = (t) => t * t * (3 - 2 * t);
@@ -35,34 +34,44 @@ const ANCLAR = "(min-width: 820px) and (min-height: 640px)";
 export function initBox3D(gsap, ScrollTrigger) {
   const bloque = document.querySelector(".box3d");
   if (!bloque) return () => {};
-  const caja = bloque.querySelector(".box3d__box");
-  const puertas = { i: bloque.querySelector(".box3d__door--i"), d: bloque.querySelector(".box3d__door--d") };
+  // Caja y carpeta: cada objeto gira igual; cada puerta se abre los grados de su data-abre.
+  const objetos = [...bloque.querySelectorAll(".box3d__box")];
+  const puertas = [...bloque.querySelectorAll("[data-abre]")];
   const caras = [...bloque.querySelectorAll("[data-normal]")];
   const raiz = document.documentElement;
   const completo = () => (raiz.dataset.motion ?? readMotionMode()) === "full";
 
   const pintar = (progreso) => {
     const e = estadoCaja(progreso);
-    caja.style.transform = `rotateX(${e.inclinacion}deg) rotateY(${e.giro}deg)`;
-    puertas.i.style.transform = `rotateY(${-ABRE * e.apertura}deg)`;
-    puertas.d.style.transform = `rotateY(${ABRE * e.apertura}deg)`;
+    for (const o of objetos) o.style.transform = `rotateX(${e.inclinacion}deg) rotateY(${e.giro}deg)`;
+    for (const p of puertas) p.style.transform = `rotateY(${Number(p.dataset.abre) * e.apertura}deg)`;
     for (const c of caras) {
-      const extra = c.dataset.puerta === "i" ? -ABRE * e.apertura : c.dataset.puerta === "d" ? ABRE * e.apertura : 0;
+      const puerta = c.closest("[data-abre]");
+      const extra = puerta ? Number(puerta.dataset.abre) * e.apertura : 0;
       c.style.setProperty("--b", brillo(Number(c.dataset.normal) + e.giro + extra, LUZ).toFixed(3));
     }
   };
   const limpiar = () => {
     bloque.classList.remove("is-live");
-    for (const el of [caja, puertas.i, puertas.d]) el.style.transform = "";
+    for (const el of [...objetos, ...puertas]) el.style.transform = "";
     for (const c of caras) c.style.removeProperty("--b");
   };
+
+  // Selector «Caja / Carpeta»: funciona siempre, también con movimiento reducido.
+  const botones = [...bloque.querySelectorAll(".box3d__sel button")];
+  const elegir = (e) => {
+    const ver = e.currentTarget.dataset.ver;
+    bloque.dataset.ver = ver;
+    botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ver === ver)));
+  };
+  botones.forEach((b) => b.addEventListener("click", elegir));
 
   const mm = gsap.matchMedia();
   const montar = () => {
     mm.add({ ancho: ANCLAR, estrecho: `not all and ${ANCLAR}` }, (ctx) => {
       if (!completo()) return undefined;
       bloque.classList.add("is-live");
-      const escenario = bloque.querySelector(".box3d__stage");
+      const escenario = bloque.querySelector(".box3d__stages");
       const disparador = ctx.conditions.ancho
         ? ScrollTrigger.create({ trigger: bloque, start: "top top", end: "+=180%", pin: true, anticipatePin: 1, scrub: true, onUpdate: (s) => pintar(s.progress), onRefresh: (s) => pintar(s.progress) })
         : // En móvil el bloque entero no cabe en pantalla: se ancla solo el escenario, centrado, para ver la vuelta y
@@ -86,6 +95,7 @@ export function initBox3D(gsap, ScrollTrigger) {
 
   return () => {
     document.removeEventListener("mv:motion", alCambiarModo);
+    botones.forEach((b) => b.removeEventListener("click", elegir));
     mm.revert();
     limpiar();
   };

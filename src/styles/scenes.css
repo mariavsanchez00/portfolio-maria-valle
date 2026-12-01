@@ -96,6 +96,7 @@
 .archive__year{text-align:right;font-variant-numeric:tabular-nums}
 .archive__row:hover .archive__name,.archive__row:focus-visible .archive__name{transform:translateX(8px)}
 .archive__peek{display:none}
-.archive__list.has-peek .archive__peek{display:block;position:fixed;left:auto;right:clamp(120px,16vw,280px);top:0;z-index:30;width:clamp(150px,13vw,210px);aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-md);box-shadow:var(--shadow-lg);pointer-events:none;opacity:0;transform:translateY(var(--py,0)) scale(.94);transition:opacity .3s var(--ease-in-out),transform .45s var(--ease-out)}
+/* Alto fijo y ancho según la proporción de cada imagen (--pr): las horizontales salen más anchas y nada se recorta. */
+.archive__list.has-peek .archive__peek{display:block;position:fixed;left:auto;right:clamp(120px,16vw,280px);top:0;z-index:30;height:clamp(200px,17vw,280px);width:auto;max-width:min(420px,30vw);aspect-ratio:var(--pr);object-fit:cover;border-radius:var(--r-md);box-shadow:var(--shadow-lg);pointer-events:none;opacity:0;transform:translateY(var(--py,0)) scale(.94);transition:opacity .3s var(--ease-in-out),transform .45s var(--ease-out)}
 .archive__list.has-peek .archive__row.is-peek .archive__peek{opacity:1;transform:translateY(var(--py,0)) scale(1)}
 @media (max-width:620px){.archive__row{grid-template-columns:1fr auto}.archive__disc{grid-row:2;grid-column:1/-1}}
