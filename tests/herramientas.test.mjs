@@ -4,11 +4,12 @@ import { leerDist } from "./helpers/html.mjs";
 import { destacados } from "../src/data/casos.js";
 
 // Las herramientas de cada caso, recuperadas de sus fichas anteriores (tests/legacy/). Melendo no las tenía.
+// Figma en Kroma y ArrayGo: las webs las diseñó María en Figma (2 de diciembre de 2026).
 const ESPERADAS = {
-  "kroma-living": "Illustrator · InDesign · Claude · Vercel · GitHub",
+  "kroma-living": "Illustrator · InDesign · Figma · Claude · Vercel · GitHub",
   "residencial-bora": "Illustrator · InDesign · Canva · WordPress",
   "blink-malaga": "Figma · WordPress · Canva · Illustrator · Metricool",
-  arraygo: "Illustrator · InDesign · Canva · Claude · Vercel · GitHub",
+  arraygo: "Illustrator · InDesign · Figma · Canva · Claude · Vercel · GitHub",
   "consultora-inmobiliaria": "InDesign · Illustrator · Canva · Claude · Metricool",
 };
 

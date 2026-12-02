@@ -26,8 +26,8 @@ export const CASOS = [
     portadaHover: { src: "assets/logofolio/kroma-botellas.webp", alt: t("Kroma Living: botellas con la marca", "Kroma Living: branded bottles") },
     disciplinas: t("Identidad · Manual · Web · Redes", "Identity · Brand book · Web · Social"),
     anio: "2026",
-    herramientas: "Illustrator · InDesign · Claude · Vercel · GitHub",
-    rol: t("Identidad completa, manual de marca, web y línea de redes.", "Full identity, brand guidelines, website and social media line."),
+    herramientas: "Illustrator · InDesign · Figma · Claude · Vercel · GitHub",
+    rol: t("Identidad completa, manual de marca, diseño web y línea de redes.", "Full identity, brand guidelines, web design and social media line."),
     sector: t("Inmobiliario · living", "Real estate · living"),
   },
   {
@@ -62,8 +62,8 @@ export const CASOS = [
     portadaHover: { src: "assets/logofolio/array-tarjetas.webp", alt: t("ArrayGo: tarjetas de visita", "ArrayGo: business cards") },
     disciplinas: t("Identidad · Brand book · Web", "Identity · Brand book · Web"),
     anio: "2026",
-    herramientas: "Illustrator · InDesign · Canva · Claude · Vercel · GitHub",
-    rol: t("Identidad y web.", "Identity and website."),
+    herramientas: "Illustrator · InDesign · Figma · Canva · Claude · Vercel · GitHub",
+    rol: t("Identidad y diseño web.", "Identity and web design."),
     sector: null,
   },
   {

@@ -3,7 +3,7 @@ const t = (es, en) => ({ es, en });
 
 export default {
   origen: ["arraygo"],
-  linea: t("Identidad completa, papelería, merch y web para ArrayGo Campus.", "Full identity, stationery, merch and website for ArrayGo Campus."),
+  linea: t("Identidad completa, papelería, merch y diseño web para ArrayGo Campus.", "Full identity, stationery, merch and web design for ArrayGo Campus."),
   encargo: t(
     "ArrayGo Campus necesitaba una marca con energía, reconocible a distancia y fácil de llevar a papelería, merch, redes y web.",
     "ArrayGo Campus needed an energetic brand, recognisable from a distance and easy to carry into stationery, merch, social media and web.",
@@ -34,8 +34,8 @@ export default {
   web: {
     titulo: t("La web", "The website"),
     texto: t(
-      "La energía de la marca, llevada a una web entera: rosa, negro y la trama de barras en cada sección. La diseñé y la construí de principio a fin, con buscador de residencias, una página por residencia, promociones y área de cliente.",
-      "The brand’s energy, carried into a whole website: pink, black and the bar pattern in every section. I designed and built it from start to finish, with a residence search, a page for each residence, promotions and a customer area.",
+      "La energía de la marca, llevada a una web entera: rosa, negro y la trama de barras en cada sección. La diseñé en Figma: el buscador de residencias, la página de cada residencia, las promociones y el área de cliente. Hoy la mantengo yo, con Claude conectado al CMS.",
+      "The brand’s energy, carried into a whole website: pink, black and the bar pattern in every section. I designed it in Figma: the residence search, each residence’s page, promotions and the customer area. Today I maintain it myself, with Claude connected to the CMS.",
     ),
     cifras: [
       { n: "5", l: t("idiomas", "languages") },

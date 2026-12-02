@@ -33,8 +33,8 @@ export default {
   web: {
     titulo: t("La web", "The website"),
     texto: t(
-      "La marca no se queda en el papel: la web lleva el mismo degradado y la misma calma a cada pantalla. La diseñé y la construí entera, con buscador de estancias, una página por residencia, reservas y área de cliente.",
-      "The brand doesn’t stay on paper: the website carries the same gradient and the same calm to every screen. I designed and built all of it, with a stay search, a page for each residence, bookings and a customer area.",
+      "La marca no se queda en el papel: la web lleva el mismo degradado y la misma calma a cada pantalla. La diseñé en Figma: el buscador de estancias, la página de cada residencia, las reservas y el área de cliente. Hoy la mantengo yo, con Claude conectado al CMS.",
+      "The brand doesn’t stay on paper: the website carries the same gradient and the same calm to every screen. I designed it in Figma: the stay search, each residence’s page, bookings and the customer area. Today I maintain it myself, with Claude connected to the CMS.",
     ),
     cifras: [
       { n: "5", l: t("idiomas", "languages") },
