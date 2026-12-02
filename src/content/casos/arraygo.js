@@ -28,6 +28,9 @@ export default {
     { imagen: "assets/logofolio/array-coffee.webp", alt: t("Packaging de café de ArrayGo", "ArrayGo coffee packaging"), pie: t("Packaging", "Packaging"), fase: "espacio" },
     { imagen: "assets/logofolio/array-sudadera.webp", alt: t("Sudadera con la marca ArrayGo", "ArrayGo branded sweatshirt"), pie: t("Merch", "Merch"), fase: "espacio" },
     { imagen: "assets/logofolio/array-edificio.webp", alt: t("La marca ArrayGo en el edificio", "The ArrayGo brand on the building"), pie: t("Edificio", "Building"), fase: "espacio" },
+    // Capturas de dev.arraygocampus.com (diciembre de 2026): la web aún está en desarrollo.
+    { imagen: "assets/webs/arraygo-escritorio.webp", alt: t("Web de ArrayGo en escritorio: «Start today. What comes next…?» y el buscador de residencias", "ArrayGo website on desktop: “Start today. What comes next…?” and the residence search"), pie: t("Web · en desarrollo", "Website · in development"), fase: "web" },
+    { imagen: "assets/webs/arraygo-movil.webp", alt: t("Web de ArrayGo en el móvil", "ArrayGo website on mobile"), pie: t("Web en móvil", "Mobile website"), fase: "web" },
   ],
   // Manual de marca en 3D (Manual3D.astro): páginas sacadas de logofolio/arraygo-brandbook.pdf.
   manual: {

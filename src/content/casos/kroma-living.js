@@ -27,6 +27,9 @@ export default {
     { imagen: "assets/logofolio/kroma-bb-aplicaciones.webp", alt: t("Página de aplicaciones del manual de marca de Kroma Living", "Applications page of the Kroma Living brand book"), pie: t("Manual de 32 páginas", "32-page brand book"), fase: "papel" },
     { imagen: "assets/logofolio/kroma-botellas.webp", alt: t("Botellas con la marca Kroma Living", "Kroma Living branded bottles"), pie: t("Packaging", "Packaging"), fase: "espacio" },
     { imagen: "assets/logofolio/kroma-edificio.webp", alt: t("Fachada del edificio con la marca Kroma Living", "Building façade with the Kroma Living brand"), pie: t("Fachada", "Façade"), fase: "espacio" },
+    // Capturas de dev.kromaliving.com (diciembre de 2026): la web aún está en desarrollo.
+    { imagen: "assets/webs/kroma-escritorio.webp", alt: t("Web de Kroma Living en escritorio: «Diseñado para sentirse» y el buscador de estancias", "Kroma Living website on desktop: “Designed to be felt” and the stay search"), pie: t("Web · en desarrollo", "Website · in development"), fase: "web" },
+    { imagen: "assets/webs/kroma-movil.webp", alt: t("Web de Kroma Living en el móvil", "Kroma Living website on mobile"), pie: t("Web en móvil", "Mobile website"), fase: "web" },
   ],
   // Manual de marca en 3D (Manual3D.astro): páginas sacadas de logofolio/kroma-brandbook.pdf.
   manual: {
