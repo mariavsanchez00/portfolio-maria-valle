@@ -41,6 +41,8 @@ export default {
       { n: "3", l: t("residencias con página propia", "residences with their own page") },
     ],
     dominio: "kromaliving.com",
+    // Mientras la web nueva no se publique en kromaliving.com, el botón lleva a la versión en desarrollo.
+    url: "https://dev.kromaliving.com",
     paginas: [
       { nombre: t("Inicio", "Home"), ruta: "/es/inicio", src: "assets/webs/kroma-inicio.webp", alt: t("Página de inicio de la web de Kroma Living, de arriba abajo: «Diseñado para sentirse», la rueda de estancias, tipologías, Kroma Business y preguntas frecuentes", "Kroma Living home page, top to bottom: “Designed to be felt”, the stay wheel, apartment types, Kroma Business and FAQs") },
       { nombre: t("Una residencia", "A residence"), ruta: "/es/kroma-valdebebas", src: "assets/webs/kroma-residencia.webp", alt: t("Página de Kroma Valdebebas: apartamentos, zonas comunes, mapa, reseñas y la app", "Kroma Valdebebas page: apartments, common areas, map, reviews and the app") },
@@ -62,5 +64,5 @@ export default {
     { cifra: t("2 meses", "2 months"), etiqueta: t("aprox. de la primera idea a marca, web y redes publicadas", "approx. from the first idea to published brand, website and social media") },
     { cifra: t("32", "32"), etiqueta: t("páginas de manual de marca, con aplicaciones", "pages of brand guidelines, with applications") },
   ],
-  enlaces: [{ href: "https://kromaliving.com", texto: t("Ver la web", "Visit the website") }],
+  enlaces: [{ href: "https://dev.kromaliving.com", texto: t("Ver la web", "Visit the website") }],
 };

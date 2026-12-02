@@ -79,6 +79,7 @@ for (const slug of CON_WEB) {
       assert.match(img, /data-alt-es="[^"]+" data-alt-en="[^"]+"/);
     }
     assert.match(bloque, /class="webshow__url"/);
+    assert.match(bloque, /<a class="btn btn--solid webshow__link" href="https:\/\/[^"]+" target="_blank" rel="noopener"><span lang="es">Visitar la web<\/span><span lang="en">Visit the website<\/span>/);
     assert.match(bloque, /class="webshow__nota"><span lang="es">[^<]+<\/span><span lang="en">[^<]+<\/span>/);
   });
 }
@@ -92,4 +93,10 @@ test("la escena se ancla con el scroll (suavizado), se maneja con pestañas con 
   assert.match(boot, /mount\(\(\) => initWebShow\(gsap, ScrollTrigger\)\)/);
   const css = readFileSync(join(raiz, "src", "styles", "case.css"), "utf8");
   assert.match(css, /\.webshow__screen\{[^}]*overflow-y:auto/, "sin JavaScript se puede bajar por la página dentro del marco");
+});
+
+test("la portada vuelve a tener la cinta de herramientas que pasa sola, como «Sobre mí»", () => {
+  const html = leerDist("index");
+  assert.match(html, /<section class="tools"[^>]*>[\s\S]*?<h2 lang="es">[^<]+<\/h2><h2 lang="en">[^<]+<\/h2>[\s\S]*?<div class="marquee" aria-hidden="true"><div class="marquee__track" id="tools-track"><\/div><\/div>/);
+  assert.ok(html.indexOf('class="tools"') < html.indexOf('id="contacto"'), "antes del contacto");
 });

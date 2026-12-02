@@ -42,6 +42,8 @@ export default {
       { n: "3", l: t("ciudades", "cities") },
     ],
     dominio: "arraygocampus.com",
+    // Mientras la web nueva no se publique en arraygocampus.com, el botón lleva a la versión en desarrollo.
+    url: "https://dev.arraygocampus.com",
     paginas: [
       { nombre: t("Inicio", "Home"), ruta: "/es/inicio", src: "assets/webs/arraygo-inicio.webp", alt: t("Página de inicio de la web de ArrayGo, de arriba abajo: «Start today. What comes next…?», promociones, ubicaciones, servicios, espacios, familias, la app y preguntas frecuentes", "ArrayGo home page, top to bottom: “Start today. What comes next…?”, promotions, locations, services, spaces, families, the app and FAQs") },
       { nombre: t("Una residencia", "A residence"), ruta: "/es/sevilla/la-cartuja", src: "assets/webs/arraygo-residencia.webp", alt: t("Página de la residencia de La Cartuja, en Sevilla: habitaciones, espacios, mapa, equipo y reseñas", "La Cartuja residence page, Seville: rooms, spaces, map, team and reviews") },
@@ -62,5 +64,5 @@ export default {
   resultado: [
     { cifra: t("27", "27"), etiqueta: t("páginas de brand book, con aplicaciones en papelería, merchandising y redes sociales", "pages of brand book, with applications in stationery, merchandise and social media") },
   ],
-  enlaces: [{ href: "https://arraygocampus.com", texto: t("Ver la web", "Visit the website") }],
+  enlaces: [{ href: "https://dev.arraygocampus.com", texto: t("Ver la web", "Visit the website") }],
 };
