@@ -1,7 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import contenido from "../content/pages/valldaura-66.html?raw";
-import "../styles/case.css"; // carrusel de piezas, como en los casos completos
+import "../styles/case.css"; // botón «Ver en grande»
+import "../styles/campaign.css";
+import CampaignScene from "../components/CampaignScene.astro";
+import { partirPorSlots } from "../lib/slots.js";
+const { antes, slots } = partirPorSlots(contenido, ["campana"]);
 const meta = {
   "title": "Valldaura 66 — María Valle",
   "description": "Campañas para Meta y Google Ads y flyers para Valldaura 66, en Barcelona.",
@@ -11,5 +15,7 @@ const meta = {
 };
 ---
 <Base {...meta}>
-  <Fragment set:html={contenido} />
+  <Fragment set:html={antes} />
+  <CampaignScene slug="valldaura-66" />
+  <Fragment set:html={slots.campana} />
 </Base>

@@ -27,6 +27,7 @@ import { initWorkGallery } from "./scenes/work-gallery.js";
 import { initCasePage } from "./scenes/case-page.js";
 import { initBox3D } from "./scenes/box3d.js";
 import { initManual3D } from "./scenes/manual3d.js";
+import { initCampaign } from "./scenes/campaign.js";
 import { initBrandChain } from "./scenes/brand-chain.js";
 import { initArchivePeek } from "./scenes/archive-peek.js";
 import { initAbout } from "./scenes/about.js";
@@ -60,6 +61,7 @@ mount(() => initCarousels());
 mount(() => initToolsMarquee());
 mount(() => initWorkGallery(gsap, ScrollTrigger));
 mount(() => initCasePage(gsap, ScrollTrigger));
+mount(() => initCampaign(gsap, ScrollTrigger));
 mount(() => initManual3D(gsap, ScrollTrigger)); // después de las piezas: su anclaje va debajo
 mount(() => initBox3D(gsap, ScrollTrigger));
 mount(() => initBrandChain(gsap, ScrollTrigger));

@@ -1,0 +1,52 @@
+/* Campaña en una pantalla (src/components/CampaignScene.astro). Por defecto, sin JavaScript o con movimiento
+   reducido: una fila con scroll horizontal y snap, todo visible. Con .is-live (scenes/campaign.js) la sección se
+   ancla a pantalla completa y el scroll mueve la pista en horizontal. */
+.camp__crumbs{padding-top:calc(var(--hdr-h, 64px) + 12px)}
+.camp{position:relative;--camp-h:min(56vh,560px)}
+.camp__pin{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;padding:clamp(16px,3vh,32px) 0 clamp(28px,5vh,48px)}
+.camp__track{display:flex;align-items:center;gap:clamp(28px,4vw,72px);width:max-content;padding-inline:clamp(20px,4vw,56px)}
+.camp__item,.camp__intro,.camp__end{flex:0 0 auto;scroll-snap-align:center}
+
+/* Portada de la escena: nombre, línea y datos */
+.camp__intro{width:min(84vw,560px);align-self:center}
+.camp__title{font-family:var(--font-display);font-weight:600;font-size:clamp(48px,6.4vw,104px);line-height:.92;letter-spacing:-.04em;color:var(--fg);margin:0 0 20px;text-wrap:balance}
+.camp__line{font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:34ch;margin:0 0 22px;color:var(--fg)}
+.camp__intro .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0;padding-top:16px;border-top:1px solid var(--line)}
+.camp__intro .facts dt{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.camp__intro .facts dd{margin:0;font-size:14px;line-height:1.4;color:var(--fg)}
+.camp__hint{display:inline-block;margin-top:22px;font:600 13px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* Creatividades: misma altura, cada una en su proporción y un poco desplazada arriba o abajo */
+.camp__media{position:relative;margin:0;height:var(--camp-h);aspect-ratio:var(--r);max-width:84vw;border-radius:var(--r-md);overflow:hidden;background:var(--bg-sunken);translate:0 var(--y,0);box-shadow:0 18px 40px rgba(26,21,53,.14)}
+.camp__media img,.camp__media video{display:block;width:100%;height:100%;object-fit:cover}
+.camp__media--wide{height:calc(var(--camp-h) * .78)}
+
+/* Frases cortas en grande */
+.camp__texto{width:min(80vw,640px);margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(40px,5.4vw,88px);line-height:.98;letter-spacing:-.035em;color:var(--fg);text-wrap:balance}
+.camp__w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.camp__w>span{display:inline-block}
+
+/* Cifras */
+.camp__cifra{display:flex;flex-direction:column;gap:10px;width:min(72vw,420px)}
+.camp__n{font-family:var(--font-display);font-weight:600;font-size:clamp(72px,10vw,168px);line-height:.85;letter-spacing:-.05em;color:var(--mv-coral, #F1997B);font-variant-numeric:tabular-nums}
+.camp__l{font-size:clamp(16px,1.3vw,19px);line-height:1.4;max-width:26ch;color:var(--fg)}
+
+.camp__end{width:min(80vw,420px)}
+.camp__end .case__links{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0}
+
+/* Barra de progreso: solo con la escena anclada */
+.camp__meter{display:none}
+
+/* Escena anclada */
+.camp.is-live .camp__pin{box-sizing:border-box;height:100vh;height:100svh;overflow:hidden;scroll-snap-type:none;display:flex;align-items:center;padding:calc(var(--hdr-h, 64px) + 8px) 0 40px}
+.camp.is-live .camp__track{will-change:transform}
+.camp.is-live .camp__meter{display:block;position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:22px;height:2px;background:var(--line);overflow:hidden}
+.camp.is-live .camp__fill{position:absolute;inset:0;background:var(--fg);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+@media (max-width:820px){
+  .camp{--camp-h:min(46vh,420px)}
+  .camp__intro .facts{grid-template-columns:1fr;gap:8px}
+  .camp__intro .facts dd{font-size:13px}
+  .camp__title{font-size:clamp(40px,11vw,56px)}
+  .camp__line{font-size:16px;margin-bottom:14px}
+}

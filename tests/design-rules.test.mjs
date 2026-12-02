@@ -196,7 +196,9 @@ test("la aparición antigua (.reveal) ya no existe en ninguna página: una sola 
 test("cada ficha: título con máscara o destapado, medios que se destapan, cifras que cuentan y «anterior/siguiente» que entran", () => {
   let fichasConCifras = 0;
   // Los casos completos no llevan «anterior/siguiente» sino «siguiente caso» (case-page.test.mjs).
-  for (const p of fichas.filter((f) => !rediseñadas.includes(f))) {
+  // Las campañas en escena horizontal entran con su propio sistema (campana.test.mjs).
+  const campanas = ["yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid"];
+  for (const p of fichas.filter((f) => !rediseñadas.includes(f) && !campanas.includes(f))) {
     const html = leerDist(p);
     const titulo = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? "";
     assert.match(titulo, /data-reveal="(lines|clip)"/, `${p}: el título no entra con el sistema común`);
@@ -211,7 +213,8 @@ test("cada ficha: título con máscara o destapado, medios que se destapan, cifr
       if (/res__n[^>]*data-reveal="count"|res__n[^>]*><span[^>]*data-reveal="count"/.test(html)) fichasConCifras++;
     }
   }
-  assert.ok(fichasConCifras >= 5, `solo ${fichasConCifras} fichas con cifras que cuentan`);
+  // Las cifras de las campañas cuentan dentro de su escena (campana.test.mjs).
+  assert.ok(fichasConCifras >= 3, `solo ${fichasConCifras} fichas con cifras que cuentan`);
 });
 
 test("Trabajo: título con máscara, y las 6 tarjetas y las 8 filas del archivo entran sin la aparición antigua", () => {

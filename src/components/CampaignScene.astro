@@ -1,0 +1,72 @@
+---
+// Campaña en una sola pantalla: la página se ancla y el scroll recorre en horizontal una secuencia de creatividades,
+// cifras y frases cortas en grande, que entran con efectos según avanza (src/scripts/scenes/campaign.js). Sin
+// JavaScript o con movimiento reducido es una fila con scroll horizontal y todo visible. Datos en
+// src/content/campanas/<slug>.js.
+import { medidas } from "../lib/medidas.js";
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const modulos = import.meta.glob("../content/campanas/*.js", { eager: true });
+const c = (modulos[`../content/campanas/${slug}.js`] as any)?.default;
+if (!c) throw new Error(`CampaignScene: falta src/content/campanas/${slug}.js`);
+// Ritmo: cada creatividad sube o baja un poco respecto a la línea central.
+const DESVIOS = [-5, 4, -2, 6, -6, 2];
+let n = 0;
+const desvio = () => `--y:${DESVIOS[n++ % DESVIOS.length]}vh`;
+const prop = (src: string) => {
+  const m = medidas(src);
+  return `--r:${m.ancho}/${m.alto}`;
+};
+const zoom = (es: string, en: string, tes: string, ten: string) =>
+  `<button class="piece__zoom" type="button" data-ampliar data-src-es="${es}" data-src-en="${en}" data-titulo-es="${tes.replace(/"/g, "&quot;")}" data-titulo-en="${ten.replace(/"/g, "&quot;")}"><span aria-hidden="true">⤢</span><span lang="es">Ver en grande</span><span lang="en">Watch full size</span></button>`;
+---
+<section class="camp" aria-labelledby="camp-titulo">
+  <div class="camp__pin">
+    <div class="camp__track">
+      <div class="camp__intro">
+        <h1 class="camp__title" id="camp-titulo" data-reveal="lines">{c.titulo}</h1>
+        <p class="camp__line" lang="es">{c.linea.es}</p>
+        <p class="camp__line" lang="en">{c.linea.en}</p>
+        <Fragment set:html={c.facts.replace(' data-reveal="fade"', "")} />
+        <span class="camp__hint" aria-hidden="true"><span lang="es">Sigue bajando</span><span lang="en">Keep scrolling</span> →</span>
+      </div>
+      {c.secuencia.map((e: any) => {
+        if (e.tipo === "texto")
+          return <p class="camp__item camp__texto"><span lang="es">{e.es}</span><span lang="en">{e.en}</span></p>;
+        if (e.tipo === "cifra")
+          return (
+            <div class="camp__item camp__cifra">
+              <span class="camp__n"><span lang="es">{e.cifra.es}</span><span lang="en">{e.cifra.en}</span></span>
+              <span class="camp__l"><span lang="es">{e.etiqueta.es}</span><span lang="en">{e.etiqueta.en}</span></span>
+            </div>
+          );
+        if (e.tipo === "presentacion")
+          return (
+            <figure class="camp__item camp__media camp__media--wide" style={`${prop(e.es.poster)};${desvio()}`}>
+              <video lang="es" class="pv" muted loop playsinline preload="none" poster={e.es.poster} aria-label={e.es.label}><source src={e.es.src} type="video/mp4" /></video>
+              <video lang="en" class="pv" muted loop playsinline preload="none" poster={e.en.poster} aria-label={e.en.label}><source src={e.en.src} type="video/mp4" /></video>
+              <Fragment set:html={zoom(e.es.src, e.en.src, e.es.label, e.en.label)} />
+            </figure>
+          );
+        if (e.tipo === "video")
+          return (
+            <figure class="camp__item camp__media" style={`${prop(e.src)};${desvio()}`}>
+              <video lang="es" class="pv" muted loop playsinline preload="none" aria-label={e.alt.es}><source src={e.src} type="video/mp4" /></video>
+              <video lang="en" class="pv" muted loop playsinline preload="none" aria-label={e.alt.en}><source src={e.src} type="video/mp4" /></video>
+              <Fragment set:html={zoom(e.src, e.src, e.alt.es, e.alt.en)} />
+            </figure>
+          );
+        return (
+          <figure class="camp__item camp__media" style={`${prop(e.src)};${desvio()}`}>
+            <img src={e.src} alt={e.alt.es} data-alt-es={e.alt.es} data-alt-en={e.alt.en} loading="lazy" />
+          </figure>
+        );
+      })}
+      <div class="camp__end"><Fragment set:html={c.enlaces.replace(' data-reveal="fade"', "")} /></div>
+    </div>
+  </div>
+  <div class="camp__meter" aria-hidden="true"><span class="camp__fill"></span></div>
+</section>

@@ -5,7 +5,8 @@ import { archivoRehecho } from "./helpers/paginas.mjs";
 import { medidas } from "../src/lib/medidas.js";
 
 // Las fichas del archivo cuya galería pasó al carrusel de los casos (piezas a la misma altura, sin recortes).
-const CON_CARRUSEL = ["ride-the-wave", "yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid"];
+// Yugo, Gregal, Valldaura y Únio pasaron después a la escena de campaña (campana.test.mjs).
+const CON_CARRUSEL = ["ride-the-wave"];
 
 test("las fichas con carrusel ya no se comparan con la web anterior", () => {
   for (const p of CON_CARRUSEL) assert.ok(archivoRehecho.includes(p), p);
