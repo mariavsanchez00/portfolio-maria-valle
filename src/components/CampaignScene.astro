@@ -31,7 +31,7 @@ const zoom = (es: string, en: string, tes: string, ten: string) =>
         <p class="camp__line" lang="es">{c.linea.es}</p>
         <p class="camp__line" lang="en">{c.linea.en}</p>
         <Fragment set:html={c.facts.replace(' data-reveal="fade"', "")} />
-        <span class="camp__hint" aria-hidden="true"><span lang="es">Sigue bajando</span><span lang="en">Keep scrolling</span> →</span>
+        <span class="camp__hint" aria-hidden="true"><span lang="es">Sigue viendo</span><span lang="en">Keep looking</span> →</span>
       </div>
       {c.secuencia.map((e: any) => {
         if (e.tipo === "texto")

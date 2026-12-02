@@ -1,0 +1,50 @@
+---
+// La web del caso: un navegador con varias páginas enteras de la web (capturas de arriba abajo) y el móvil al lado.
+// Lo anima src/scripts/scenes/webshow.js: con el scroll baja por cada página; con movimiento reducido, pestañas y
+// scroll dentro del marco. Sin JavaScript se ve la primera página y se baja por dentro del marco.
+import { medidas } from "../lib/medidas.js";
+
+interface Props {
+  web: any;
+}
+const { web } = Astro.props;
+const tam = (src: string) => medidas(src);
+---
+<div class="webshow">
+  <div class="webshow__txt">
+    <h3 class="webshow__title"><span lang="es">{web.titulo.es}</span><span lang="en">{web.titulo.en}</span></h3>
+    <p class="webshow__text" lang="es">{web.texto.es}</p>
+    <p class="webshow__text" lang="en">{web.texto.en}</p>
+    <ul class="webshow__cifras">
+      {web.cifras.map((c: any) => (
+        <li><span class="webshow__n"><span lang="es" data-reveal="count">{c.n}</span><span lang="en" data-reveal="count">{c.n}</span></span><span class="webshow__l"><span lang="es">{c.l.es}</span><span lang="en">{c.l.en}</span></span></li>
+      ))}
+    </ul>
+  </div>
+  <div class="webshow__visual">
+    <div class="webshow__tabs" role="group" aria-label="Páginas de la web">
+      {web.paginas.map((p: any, i: number) => (
+        <button type="button" class="webshow__tab" data-pag={i} aria-pressed={i === 0 ? "true" : "false"}><span lang="es">{p.nombre.es}</span><span lang="en">{p.nombre.en}</span></button>
+      ))}
+    </div>
+    <div class="webshow__stage">
+      <div class="webshow__browser">
+        <div class="webshow__bar" aria-hidden="true"><i></i><i></i><i></i><span class="webshow__url">{web.dominio + web.paginas[0].ruta}</span></div>
+        <div class="webshow__screen" tabindex="0" aria-label="Captura de la web">
+          {web.paginas.map((p: any, i: number) => (
+            <div class={`webshow__page${i === 0 ? " is-on" : ""}`} data-url={web.dominio + p.ruta}>
+              <img class="webshow__img" src={p.src} alt={p.alt.es} data-alt-es={p.alt.es} data-alt-en={p.alt.en} width={tam(p.src).ancho} height={tam(p.src).alto} loading="lazy" decoding="async" />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="webshow__phone">
+        <div class="webshow__phonescreen">
+          <img class="webshow__img" src={web.movil.src} alt={web.movil.alt.es} data-alt-es={web.movil.alt.es} data-alt-en={web.movil.alt.en} width={tam(web.movil.src).ancho} height={tam(web.movil.src).alto} loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+    <p class="webshow__nota"><span lang="es">{web.nota.es}</span><span lang="en">{web.nota.en}</span></p>
+  </div>
+</div>
+<!-- /webshow -->

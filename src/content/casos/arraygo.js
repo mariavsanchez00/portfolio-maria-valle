@@ -3,7 +3,7 @@ const t = (es, en) => ({ es, en });
 
 export default {
   origen: ["arraygo"],
-  linea: t("Identidad completa, papelería, merch y landing para ArrayGo Campus.", "Full identity, stationery, merch and landing page for ArrayGo Campus."),
+  linea: t("Identidad completa, papelería, merch y web para ArrayGo Campus.", "Full identity, stationery, merch and website for ArrayGo Campus."),
   encargo: t(
     "ArrayGo Campus necesitaba una marca con energía, reconocible a distancia y fácil de llevar a papelería, merch, redes y web.",
     "ArrayGo Campus needed an energetic brand, recognisable from a distance and easy to carry into stationery, merch, social media and web.",
@@ -28,10 +28,28 @@ export default {
     { imagen: "assets/logofolio/array-coffee.webp", alt: t("Packaging de café de ArrayGo", "ArrayGo coffee packaging"), pie: t("Packaging", "Packaging"), fase: "espacio" },
     { imagen: "assets/logofolio/array-sudadera.webp", alt: t("Sudadera con la marca ArrayGo", "ArrayGo branded sweatshirt"), pie: t("Merch", "Merch"), fase: "espacio" },
     { imagen: "assets/logofolio/array-edificio.webp", alt: t("La marca ArrayGo en el edificio", "The ArrayGo brand on the building"), pie: t("Edificio", "Building"), fase: "espacio" },
-    // Capturas de dev.arraygocampus.com (diciembre de 2026): la web aún está en desarrollo.
-    { imagen: "assets/webs/arraygo-escritorio.webp", alt: t("Web de ArrayGo en escritorio: «Start today. What comes next…?» y el buscador de residencias", "ArrayGo website on desktop: “Start today. What comes next…?” and the residence search"), pie: t("Web · en desarrollo", "Website · in development"), fase: "web" },
-    { imagen: "assets/webs/arraygo-movil.webp", alt: t("Web de ArrayGo en el móvil", "ArrayGo website on mobile"), pie: t("Web en móvil", "Mobile website"), fase: "web" },
   ],
+  // La web (WebShow.astro): páginas enteras de dev.arraygocampus.com, capturadas en diciembre de 2026 (en desarrollo).
+  // Idiomas y ciudades, de su menú y su título: es, en, fr, ca, eu; Pamplona, Sevilla y Salamanca.
+  web: {
+    titulo: t("La web", "The website"),
+    texto: t(
+      "La energía de la marca, llevada a una web entera: rosa, negro y la trama de barras en cada sección. La diseñé y la construí de principio a fin, con buscador de residencias, una página por residencia, promociones y área de cliente.",
+      "The brand’s energy, carried into a whole website: pink, black and the bar pattern in every section. I designed and built it from start to finish, with a residence search, a page for each residence, promotions and a customer area.",
+    ),
+    cifras: [
+      { n: "5", l: t("idiomas", "languages") },
+      { n: "3", l: t("ciudades", "cities") },
+    ],
+    dominio: "arraygocampus.com",
+    paginas: [
+      { nombre: t("Inicio", "Home"), ruta: "/es/inicio", src: "assets/webs/arraygo-inicio.webp", alt: t("Página de inicio de la web de ArrayGo, de arriba abajo: «Start today. What comes next…?», promociones, ubicaciones, servicios, espacios, familias, la app y preguntas frecuentes", "ArrayGo home page, top to bottom: “Start today. What comes next…?”, promotions, locations, services, spaces, families, the app and FAQs") },
+      { nombre: t("Una residencia", "A residence"), ruta: "/es/sevilla/la-cartuja", src: "assets/webs/arraygo-residencia.webp", alt: t("Página de la residencia de La Cartuja, en Sevilla: habitaciones, espacios, mapa, equipo y reseñas", "La Cartuja residence page, Seville: rooms, spaces, map, team and reviews") },
+      { nombre: t("Familias", "Families"), ruta: "/es/familias", src: "assets/webs/arraygo-familias.webp", alt: t("Página para familias de la web de ArrayGo", "ArrayGo website page for families") },
+    ],
+    movil: { src: "assets/webs/arraygo-movil.webp", alt: t("Inicio de la web de ArrayGo en el móvil", "ArrayGo home page on mobile") },
+    nota: t("Capturas de la versión en desarrollo, diciembre de 2026", "Screenshots of the version in development, December 2026"),
+  },
   // Manual de marca en 3D (Manual3D.astro): páginas sacadas de logofolio/arraygo-brandbook.pdf.
   manual: {
     titulo: t("El manual de marca", "The brand book"),

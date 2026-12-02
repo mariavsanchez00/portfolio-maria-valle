@@ -159,6 +159,42 @@ html[data-motion="reduced"] .man3d:not(.is-tap) .man3d__page{transform:translate
   .man3d.is-live{min-height:100vh;min-height:100svh;padding-top:var(--hdr-h, 64px);box-sizing:border-box}
 }
 
+/* ---- La web (WebShow.astro, Kroma y ArrayGo): navegador con páginas enteras y móvil al lado ---- */
+.webshow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center}
+.webshow__title{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.2vw,48px);line-height:1;letter-spacing:-.03em;color:var(--fg);margin:0 0 16px}
+.webshow__text{font-size:clamp(17px,1.3vw,19px);line-height:1.55;max-width:38ch;margin:0;color:var(--fg)}
+.webshow__cifras{list-style:none;display:flex;flex-wrap:wrap;gap:clamp(20px,2.6vw,36px);margin:clamp(24px,4vh,40px) 0 0;padding:0}
+.webshow__cifras li{display:flex;flex-direction:column;gap:6px;max-width:14ch}
+.webshow__n{font-family:var(--font-display);font-weight:600;font-size:clamp(44px,4.6vw,72px);line-height:.9;letter-spacing:-.04em;color:var(--c-acc,var(--fg))}
+.webshow__l{font-size:14px;line-height:1.35;color:var(--muted)}
+.webshow__visual{container-type:inline-size}
+.webshow__tabs{display:none;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.webshow.is-live .webshow__tabs,.webshow.is-tap .webshow__tabs{display:flex}
+.webshow__tab{min-height:36px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);font:600 14px/1 var(--font-body);cursor:pointer;transition:background-color .25s,color .25s}
+.webshow__tab[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.webshow__tab:focus-visible,.webshow__screen:focus-visible{outline:3px solid var(--mv-coral);outline-offset:2px}
+.webshow__stage{position:relative;margin-bottom:clamp(20px,4vh,40px)}
+.webshow__browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(20,15,40,.35),0 8px 20px -12px rgba(20,15,40,.2)}
+.webshow__bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:#EDEBE6;border-bottom:1px solid rgba(0,0,0,.08)}
+.webshow__bar i{width:10px;height:10px;border-radius:50%;background:#CFCBC3}
+.webshow__url{margin-left:10px;padding:4px 14px;border-radius:999px;background:#fff;font:500 12px/1.2 var(--font-body);color:#4a4752;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+/* Alto del marco: proporción de pantalla, sin pasarse del alto disponible para que quepa entero al anclarse. */
+.webshow__screen{position:relative;height:min(58cqi,calc(100svh - var(--hdr-h, 64px) - 190px));min-height:200px;overflow-y:auto;overscroll-behavior:contain;background:#fff}
+.webshow__page{display:none}
+.webshow__page.is-on{display:block}
+.webshow__img{display:block;width:100%;height:auto}
+.webshow__phone{position:absolute;right:clamp(-28px,-2vw,-8px);bottom:clamp(-40px,-4vh,-16px);width:clamp(96px,19cqi,190px);aspect-ratio:9/19;padding:5px;border-radius:24px;background:#16151a;box-shadow:0 24px 40px -20px rgba(0,0,0,.5)}
+.webshow__phonescreen{height:100%;border-radius:19px;overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:none}
+.webshow__nota{margin:0;font-size:13px;color:var(--muted)}
+/* Con el scroll: las páginas se superponen y cambian con un fundido; las imágenes las mueve webshow.js. */
+.webshow.is-live .webshow__screen,.webshow.is-live .webshow__phonescreen{overflow:hidden}
+.webshow.is-live .webshow__page{display:block;position:absolute;inset:0 0 auto 0;opacity:0;transition:opacity .45s var(--ease-out, ease-out)}
+.webshow.is-live .webshow__page.is-on{opacity:1}
+.webshow.is-live .webshow__img{will-change:transform}
+@media (min-width:820px) and (min-height:640px){
+  .webshow.is-live{min-height:100vh;min-height:100svh;padding-top:calc(var(--hdr-h, 64px) + 12px);box-sizing:border-box}
+}
+
 /* ---- Fichas del archivo que usan el carrusel de piezas (Ride the Wave) ---- */
 .rtw-cover{max-width:calc(80vh * 2000 / 1429);margin-inline:auto}
 /* Se ancla con su borde arriba del todo: deja libre el alto de la cabecera fija para que no tape las piezas. */
@@ -209,6 +245,10 @@ html[data-motion="reduced"] .man3d:not(.is-tap) .man3d__page{transform:translate
   .box3d__box,.box3d__shadow{translate:calc(var(--w) * .08) 0}
   .man3d{--w:clamp(200px,74vw,420px);grid-template-columns:minmax(0,1fr)}
   .man3d__stage{overflow:hidden;min-height:calc(var(--h) * 1.9)}
+  .webshow{grid-template-columns:minmax(0,1fr)}
+  .webshow__screen{height:min(92cqi,calc(100svh - var(--hdr-h, 64px) - 250px))}
+  .webshow__phone{right:8px;width:clamp(96px,32cqi,170px)}
+  .webshow__url{max-width:75%}
 }
 @media (max-width:620px){
   .case-results{grid-template-columns:1fr}

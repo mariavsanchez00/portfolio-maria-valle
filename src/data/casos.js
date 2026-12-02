@@ -27,7 +27,7 @@ export const CASOS = [
     disciplinas: t("Identidad · Manual · Web · Redes", "Identity · Brand book · Web · Social"),
     anio: "2026",
     herramientas: "Illustrator · InDesign · Claude · Vercel · GitHub",
-    rol: t("Identidad completa, manual de marca, landing y línea de redes.", "Full identity, brand guidelines, landing page and social media line."),
+    rol: t("Identidad completa, manual de marca, web y línea de redes.", "Full identity, brand guidelines, website and social media line."),
     sector: t("Inmobiliario · living", "Real estate · living"),
   },
   {
@@ -60,10 +60,10 @@ export const CASOS = [
     logo: null,
     portada: { src: "assets/portadas/arraygo.webp", alt: t("ArrayGo: la portada del manual de marca impresa sobre una mesa de piedra", "ArrayGo: the brand book cover printed on a stone table"), posicion: "50% 65%" },
     portadaHover: { src: "assets/logofolio/array-tarjetas.webp", alt: t("ArrayGo: tarjetas de visita", "ArrayGo: business cards") },
-    disciplinas: t("Identidad · Brand book · Landing", "Identity · Brand book · Landing"),
+    disciplinas: t("Identidad · Brand book · Web", "Identity · Brand book · Web"),
     anio: "2026",
     herramientas: "Illustrator · InDesign · Canva · Claude · Vercel · GitHub",
-    rol: t("Identidad y landing.", "Identity and landing page."),
+    rol: t("Identidad y web.", "Identity and website."),
     sector: null,
   },
   {

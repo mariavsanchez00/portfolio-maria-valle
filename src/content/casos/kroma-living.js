@@ -27,10 +27,28 @@ export default {
     { imagen: "assets/logofolio/kroma-bb-aplicaciones.webp", alt: t("Página de aplicaciones del manual de marca de Kroma Living", "Applications page of the Kroma Living brand book"), pie: t("Manual de 32 páginas", "32-page brand book"), fase: "papel" },
     { imagen: "assets/logofolio/kroma-botellas.webp", alt: t("Botellas con la marca Kroma Living", "Kroma Living branded bottles"), pie: t("Packaging", "Packaging"), fase: "espacio" },
     { imagen: "assets/logofolio/kroma-edificio.webp", alt: t("Fachada del edificio con la marca Kroma Living", "Building façade with the Kroma Living brand"), pie: t("Fachada", "Façade"), fase: "espacio" },
-    // Capturas de dev.kromaliving.com (diciembre de 2026): la web aún está en desarrollo.
-    { imagen: "assets/webs/kroma-escritorio.webp", alt: t("Web de Kroma Living en escritorio: «Diseñado para sentirse» y el buscador de estancias", "Kroma Living website on desktop: “Designed to be felt” and the stay search"), pie: t("Web · en desarrollo", "Website · in development"), fase: "web" },
-    { imagen: "assets/webs/kroma-movil.webp", alt: t("Web de Kroma Living en el móvil", "Kroma Living website on mobile"), pie: t("Web en móvil", "Mobile website"), fase: "web" },
   ],
+  // La web (WebShow.astro): páginas enteras de dev.kromaliving.com, capturadas en diciembre de 2026 (en desarrollo).
+  // Idiomas y residencias, contados en su menú: es, en, fr, ca, eu; Valdebebas, Sant Cugat y Bilbao.
+  web: {
+    titulo: t("La web", "The website"),
+    texto: t(
+      "La marca no se queda en el papel: la web lleva el mismo degradado y la misma calma a cada pantalla. La diseñé y la construí entera, con buscador de estancias, una página por residencia, reservas y área de cliente.",
+      "The brand doesn’t stay on paper: the website carries the same gradient and the same calm to every screen. I designed and built all of it, with a stay search, a page for each residence, bookings and a customer area.",
+    ),
+    cifras: [
+      { n: "5", l: t("idiomas", "languages") },
+      { n: "3", l: t("residencias con página propia", "residences with their own page") },
+    ],
+    dominio: "kromaliving.com",
+    paginas: [
+      { nombre: t("Inicio", "Home"), ruta: "/es/inicio", src: "assets/webs/kroma-inicio.webp", alt: t("Página de inicio de la web de Kroma Living, de arriba abajo: «Diseñado para sentirse», la rueda de estancias, tipologías, Kroma Business y preguntas frecuentes", "Kroma Living home page, top to bottom: “Designed to be felt”, the stay wheel, apartment types, Kroma Business and FAQs") },
+      { nombre: t("Una residencia", "A residence"), ruta: "/es/kroma-valdebebas", src: "assets/webs/kroma-residencia.webp", alt: t("Página de Kroma Valdebebas: apartamentos, zonas comunes, mapa, reseñas y la app", "Kroma Valdebebas page: apartments, common areas, map, reviews and the app") },
+      { nombre: t("Para empresas", "For companies"), ruta: "/es/kroma-business", src: "assets/webs/kroma-business.webp", alt: t("Página de Kroma Business: alojamiento para equipos que se mueven", "Kroma Business page: housing for teams on the move") },
+    ],
+    movil: { src: "assets/webs/kroma-movil.webp", alt: t("Inicio de la web de Kroma Living en el móvil", "Kroma Living home page on mobile") },
+    nota: t("Capturas de la versión en desarrollo, diciembre de 2026", "Screenshots of the version in development, December 2026"),
+  },
   // Manual de marca en 3D (Manual3D.astro): páginas sacadas de logofolio/kroma-brandbook.pdf.
   manual: {
     titulo: t("El manual de marca", "The brand book"),

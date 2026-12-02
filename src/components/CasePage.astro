@@ -5,6 +5,7 @@
 import Base from "../layouts/Base.astro";
 import Box3D from "./Box3D.astro";
 import Manual3D from "./Manual3D.astro";
+import WebShow from "./WebShow.astro";
 import { medidas } from "../lib/medidas.js";
 import sobreMi from "../content/pages/sobre-mi.html?raw";
 import { CASOS, destacados, siguiente, colorTexto } from "../data/casos.js";
@@ -114,6 +115,12 @@ const web = "https://maria-valle-portfolio.vercel.app/";
             ))}
           </ul>
         </section>
+
+        {c.web && (
+          <section id="web" class="case-part" aria-label={c.web.titulo.es}>
+            <WebShow web={c.web} />
+          </section>
+        )}
 
         <section id="piezas" class="case-part case-part--wide">
           <h2 class="case-part__title"><span class="case-part__n">{parte.piezas.n}</span> <span lang="es">{parte.piezas.es}</span><span lang="en">{parte.piezas.en}</span></h2>
