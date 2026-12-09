@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import contenido from "../content/pages/en-papel.html?raw";
+import "../styles/case.css"; // botón «Ver en grande»
+import "../styles/campaign.css";
+import CampaignScene from "../components/CampaignScene.astro";
+import { partirPorSlots } from "../lib/slots.js";
+const { antes, slots } = partirPorSlots(contenido, ["campana"]);
+const meta = {
+  "title": "En papel — María Valle",
+  "description": "Diseño para imprimir: roll-ups, tarjetas, carteles, flyers, carpetas, dossieres, un periódico, manuales, papelería y packaging.",
+  "canonical": "https://maria-valle-portfolio.vercel.app/en-papel",
+  "headerActive": "trabajo",
+  "home": false
+};
+---
+<Base {...meta}>
+  <Fragment set:html={antes} />
+  <CampaignScene slug="en-papel" />
+  <Fragment set:html={slots.campana} />
+</Base>

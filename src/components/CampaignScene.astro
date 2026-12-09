@@ -12,10 +12,18 @@ const { slug } = Astro.props;
 const modulos = import.meta.glob("../content/campanas/*.js", { eager: true });
 const c = (modulos[`../content/campanas/${slug}.js`] as any)?.default;
 if (!c) throw new Error(`CampaignScene: falta src/content/campanas/${slug}.js`);
-// Ritmo: cada creatividad sube o baja un poco respecto a la línea central.
+// Ritmo: cada creatividad sube o baja un poco respecto a la línea central. Una pieza puede traer su propio desvío
+// (`y`, en vh) y su altura (`s`, sobre la altura base) para romper más la fila (en-papel.js).
 const DESVIOS = [-5, 4, -2, 6, -6, 2];
 let n = 0;
-const desvio = () => `--y:${DESVIOS[n++ % DESVIOS.length]}vh`;
+const desvio = (e: any = {}) => {
+  const y = e.y ?? DESVIOS[n % DESVIOS.length];
+  n++;
+  if (!e.s) return `--y:${y}vh`;
+  // --a: proporción en número, para que en pantallas estrechas la pieza baje de alto en vez de recortarse.
+  const m = medidas(e.src);
+  return `--y:${y}vh;--s:${e.s};--a:${(m.ancho / m.alto).toFixed(3)}`;
+};
 const prop = (src: string) => {
   const m = medidas(src);
   return `--r:${m.ancho}/${m.alto}`;
@@ -27,7 +35,9 @@ const zoom = (es: string, en: string, tes: string, ten: string) =>
   <div class="camp__pin">
     <div class="camp__track">
       <div class="camp__intro">
-        <h1 class="camp__title" id="camp-titulo" data-reveal="lines">{c.titulo}</h1>
+        {typeof c.titulo === "string"
+          ? <h1 class="camp__title" id="camp-titulo" data-reveal="lines">{c.titulo}</h1>
+          : <h1 class="camp__title" id="camp-titulo"><span lang="es" data-reveal="lines">{c.titulo.es}</span><span lang="en" data-reveal="lines">{c.titulo.en}</span></h1>}
         <p class="camp__line" lang="es">{c.linea.es}</p>
         <p class="camp__line" lang="en">{c.linea.en}</p>
         <Fragment set:html={c.facts.replace(' data-reveal="fade"', "")} />
@@ -60,7 +70,7 @@ const zoom = (es: string, en: string, tes: string, ten: string) =>
             </figure>
           );
         return (
-          <figure class="camp__item camp__media" style={`${prop(e.src)};${desvio()}`}>
+          <figure class="camp__item camp__media" style={`${prop(e.src)};${desvio(e)}`}>
             <img src={e.src} alt={e.alt.es} data-alt-es={e.alt.es} data-alt-en={e.alt.en} loading="lazy" />
           </figure>
         );

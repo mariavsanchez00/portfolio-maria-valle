@@ -15,7 +15,7 @@ const casos = archivo();
       {casos.map((c) => (
         <li>
           <a class="archive__row" href={c.slug} data-reveal="fade">
-            <h3 class="archive__name">{c.nombre}</h3>
+            <h3 class="archive__name">{typeof c.nombre === "string" ? c.nombre : <Fragment><span lang="es">{c.nombre.es}</span><span lang="en">{c.nombre.en}</span></Fragment>}</h3>
             <span class="archive__disc"><span lang="es">{c.disciplinas.es}</span><span lang="en">{c.disciplinas.en}</span></span>
             <span class="archive__year">{c.anio ?? ""}</span>
             <img class="archive__peek" src={c.peek} alt="" loading="lazy" decoding="async" style={`--pr:${medidas(c.peek).ancho}/${medidas(c.peek).alto}`} />

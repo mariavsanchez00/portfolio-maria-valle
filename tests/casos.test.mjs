@@ -16,15 +16,16 @@ test("los seis destacados, en su orden", () => {
   assert.deepEqual(destacados().map((c) => c.slug), ["kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"]);
 });
 
-test("los ocho del archivo, en su orden", () => {
-  assert.deepEqual(archivo().map((c) => c.slug), ["yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid", "lavidda", "la-nucia-one", "helia", "ride-the-wave"]);
+test("los nueve del archivo, en su orden", () => {
+  assert.deepEqual(archivo().map((c) => c.slug), ["en-papel", "yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid", "lavidda", "la-nucia-one", "helia", "ride-the-wave"]);
 });
 
 test("el siguiente caso recorre su propio grupo en bucle", () => {
   assert.equal(siguiente("kroma-living").slug, "residencial-bora");
   assert.equal(siguiente("consultora-inmobiliaria").slug, "kroma-living");
   assert.equal(siguiente("yugo-la-cartuja").slug, "residencial-gregal");
-  assert.equal(siguiente("ride-the-wave").slug, "yugo-la-cartuja");
+  assert.equal(siguiente("ride-the-wave").slug, "en-papel");
+  assert.equal(siguiente("en-papel").slug, "yugo-la-cartuja");
 });
 
 test("toda imagen de los datos existe en public/", () => {

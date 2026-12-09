@@ -197,7 +197,7 @@ test("cada ficha: título con máscara o destapado, medios que se destapan, cifr
   let fichasConCifras = 0;
   // Los casos completos no llevan «anterior/siguiente» sino «siguiente caso» (case-page.test.mjs).
   // Las campañas en escena horizontal entran con su propio sistema (campana.test.mjs).
-  const campanas = ["yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid"];
+  const campanas = ["yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid", "en-papel"];
   for (const p of fichas.filter((f) => !rediseñadas.includes(f) && !campanas.includes(f))) {
     const html = leerDist(p);
     const titulo = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? "";
@@ -217,11 +217,11 @@ test("cada ficha: título con máscara o destapado, medios que se destapan, cifr
   assert.ok(fichasConCifras >= 3, `solo ${fichasConCifras} fichas con cifras que cuentan`);
 });
 
-test("Trabajo: título con máscara, y las 6 tarjetas y las 8 filas del archivo entran sin la aparición antigua", () => {
+test("Trabajo: título con máscara, y las 6 tarjetas y las 9 filas del archivo entran sin la aparición antigua", () => {
   const html = leerDist("trabajo");
   assert.equal((html.match(/<h1[^>]*data-reveal="lines"/g) ?? []).length, 2);
   const tarjetas = [...html.matchAll(/<a[^>]*class="(?:card[\s"]|archive__row")[^>]*>/g)].map((m) => m[0]);
-  assert.equal(tarjetas.length, 14);
+  assert.equal(tarjetas.length, 15);
   for (const t of tarjetas) assert.match(t, /data-reveal="fade"/);
 });
 

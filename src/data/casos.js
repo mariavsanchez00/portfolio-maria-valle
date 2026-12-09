@@ -92,6 +92,16 @@ export const CASOS = [
 
   // ── Archivo ──
   {
+    // Recopilación de las piezas impresas de todo el portfolio (src/content/campanas/en-papel.js), la primera del
+    // archivo para que una imprenta la encuentre enseguida.
+    slug: "en-papel", nombre: t("En papel", "In print"), destacado: false, orden: 0,
+    colores: { fondo: "#1C2035", tinta: "#1C2035", acento: "#F1997B" }, logo: null,
+    portada: { src: "assets/impresos/iberhogar-tarjetas.webp", alt: t("En papel: tarjetas de visita de IberHogar", "In print: IberHogar business cards"), posicion: "50% 50%" },
+    peek: "assets/impresos/iberhogar-rollup.webp", portadaHover: null, disciplinas: t("Papel · Cartelería · Papelería", "Print · Posters · Stationery"), anio: "2025–26",
+    rol: t("Diseño de piezas impresas: cartelería, papelería, editorial y packaging.", "Print design: posters, stationery, editorial and packaging."),
+    sector: null,
+  },
+  {
     slug: "yugo-la-cartuja", nombre: "Yugo La Cartuja", destacado: false, orden: 1,
     colores: { fondo: "#5A3E85", tinta: "#5A3E85", acento: "#F1997B" }, logo: null,
     portada: { src: "assets/yugo/promo-flashweek-1.webp", alt: t("Yugo La Cartuja: creatividad de campaña", "Yugo La Cartuja: campaign creative"), posicion: "50% 50%" },

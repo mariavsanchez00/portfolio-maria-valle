@@ -11,7 +11,7 @@ export const legado = [
 /** Fichas que se unieron a otra: ya no existen y redirigen (vercel.json). */
 export const fusionadas = ["blink-web", "marca-en-papel", "redes-consultora-inmobiliaria"];
 /** Páginas rediseñadas: ya no se comparan con la web anterior (las prueban sus propios tests). */
-export const rediseñadas = ["index", "trabajo", "kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria"];
+export const rediseñadas = ["index", "trabajo", "kroma-living", "residencial-bora", "blink-malaga", "arraygo", "melendo", "consultora-inmobiliaria", "en-papel"];
 /** Fichas del archivo con la galería rehecha: siguen siendo fichas, pero ya no se comparan con la web anterior. */
 export const archivoRehecho = ["ride-the-wave", "yugo-la-cartuja", "residencial-gregal", "valldaura-66", "unio-madrid"];
 /** Las fichas publicadas ahora. */

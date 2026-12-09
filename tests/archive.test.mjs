@@ -16,7 +16,7 @@ test("peekPosition: la miniatura se centra en la fila y no se sale de la pantall
 const filas = (html) => [...html.matchAll(/<a class="archive__row"[^>]*href="([^"#]+)"/g)].map((m) => m[1]);
 
 for (const p of ["index", "trabajo"]) {
-  test(`${p}: «Más trabajo» lleva las ocho fichas del archivo en su orden, con miniatura decorativa`, () => {
+  test(`${p}: «Más trabajo» lleva las nueve fichas del archivo en su orden, con miniatura decorativa`, () => {
     const html = leerDist(p);
     assert.deepEqual(filas(html), archivo().map((c) => c.slug));
     assert.match(html, /Más trabajo/);
