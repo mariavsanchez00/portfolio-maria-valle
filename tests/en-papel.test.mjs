@@ -43,8 +43,11 @@ test("En papel: escena horizontal con título en los dos idiomas, datos, frases,
     assert.ok(Math.abs(Number(a) - m.ancho / m.alto) < 0.001, `${src}: proporción ${a}, no la suya; en móvil se recortaría`);
     assert.match(dentro, /data-alt-es="[^"]+" data-alt-en="[^"]+"/, src);
   }
-  for (const nuevo of ["iberhogar-rollup", "iberhogar-tarjetas", "ridethewave-carteles", "bora-valldaura-carteles", "consultora-carpeta", "kroma-manual"])
+  for (const nuevo of ["iberhogar-rollup", "iberhogar-tarjetas", "ridethewave-carteles", "bora-valldaura-carteles", "consultora-carpeta", "kroma-manual", "iberhogar-lona", "ambra-lona", "skypark-flyer", "lavidda-valldaura-flyers", "blink-flyer-triptico", "blink-triptico-tarjetas"])
     assert.match(escena, new RegExp(`assets/impresos/${nuevo}\\.webp`), `falta el mockup ${nuevo}`);
+  assert.doesNotMatch(escena, /logofolio\/array-/, "la papelería de ArrayGo no se imprimió: no va aquí");
+  assert.match(escena, /<span class="camp__n"><span lang="es">10<\/span><span lang="en">10<\/span><\/span>\s*<span class="camp__l"><span lang="es">marcas/);
+  assert.match(escena, /<span class="camp__n"><span lang="es">11<\/span><span lang="en">11<\/span><\/span>\s*<span class="camp__l"><span lang="es">formatos/);
   assert.match(escena, /class="case__links"/);
 });
 
