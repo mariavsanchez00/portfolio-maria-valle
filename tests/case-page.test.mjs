@@ -74,8 +74,9 @@ test("las URLs fusionadas y las antiguas redirigen en un solo salto a una págin
   const sources = new Set(redirects.map((r) => r.source));
   for (const r of redirects) {
     assert.ok(!sources.has(r.destination), `cadena: ${r.source} → ${r.destination} → …`);
-    // Direcciones limpias (cleanUrls): «/kroma-living» se sirve desde dist/kroma-living.html.
-    assert.ok(existsSync(join(raiz, "dist", `${r.destination.replace(/^\//, "")}.html`)), `${r.source} lleva a ${r.destination}, que no existe`);
+    // Direcciones limpias (cleanUrls): «/kroma-living» se sirve desde dist/kroma-living.html. Un PDF, desde su propia ruta.
+    const archivo = r.destination.replace(/^\//, "");
+    assert.ok(existsSync(join(raiz, "dist", archivo.endsWith(".pdf") ? archivo : `${archivo}.html`)), `${r.source} lleva a ${r.destination}, que no existe`);
   }
 });
 

@@ -34,8 +34,8 @@ export default {
   web: {
     titulo: t("La web", "The website"),
     texto: t(
-      "La energía de la marca, llevada a una web entera: rosa, negro y la trama de barras en cada sección. La diseñé en Figma: el buscador de residencias, la página de cada residencia, las promociones y el área de cliente. Hoy la mantengo yo, con Claude conectado al CMS.",
-      "The brand’s energy, carried into a whole website: pink, black and the bar pattern in every section. I designed it in Figma: the residence search, each residence’s page, promotions and the customer area. Today I maintain it myself, with Claude connected to the CMS.",
+      "La energía de la marca, llevada a una web entera: rosa, negro y la trama de barras en cada sección. La diseñé en Figma: el buscador de residencias, la página de cada residencia, las promociones y el área de cliente. El flujo de reserva lo diseñé en equipo.",
+      "The brand’s energy, carried into a whole website: pink, black and the bar pattern in every section. I designed it in Figma: the residence search, each residence’s page, promotions and the customer area. I designed the booking flow as part of a team.",
     ),
     cifras: [
       { n: "5", l: t("idiomas", "languages") },

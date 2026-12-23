@@ -214,7 +214,8 @@ test("cada ficha: título con máscara o destapado, medios que se destapan, cifr
     }
   }
   // Las cifras de las campañas cuentan dentro de su escena (campana.test.mjs).
-  assert.ok(fichasConCifras >= 3, `solo ${fichasConCifras} fichas con cifras que cuentan`);
+  // Eran tres: La Nucía ONE ya no lleva resultados (sin confirmar, 23-12-2026).
+  assert.ok(fichasConCifras >= 2, `solo ${fichasConCifras} fichas con cifras que cuentan`);
 });
 
 test("Trabajo: título con máscara, y las 6 tarjetas y las 9 filas del archivo entran sin la aparición antigua", () => {

@@ -19,6 +19,8 @@ export const EXCEPCIONES = {
     // recorre solo el archivo (archive-pages.test.mjs lo comprueba).
     /<nav class="crumbs"[\s\S]*?<\/nav>/g,
     /<nav class="wrap pn"[\s\S]*?<\/nav>/g,
+    // La Nucía ONE: el bloque «Resultados» sale porque sus cifras no están confirmadas (María, 23-12-2026).
+    /<section class="bb-res bb-sec[^"]*"[\s\S]*?<\/section>/g,
   ],
   // Solo existen en la web nueva (se quitan de dist/ antes de comparar).
   soloAhora: [
@@ -50,6 +52,10 @@ export const ENLACES_FUSIONADOS = {
 // portada); en las dos versiones se comparan ya así.
 const limpiaEnlace = (v) => v.replace(/^([a-z0-9-]+)\.html(#.*)?$/, (_, n, frag = "") => (n === "index" ? "./" : n) + frag);
 
+// Excepción: el botón «CV» descarga el currículum de UX/UI (María, 23-12-2026).
+const CV_ANTERIOR = "assets/CV-Maria-Valle-Diseno-y-Branding.pdf";
+const CV_ACTUAL = "assets/CV-Maria-Valle-UX-UI.pdf";
+
 const ATRIBUTOS = ["alt", "data-alt-es", "data-alt-en", "aria-label", "href", "src", "poster", "data-src", "lang", "title"];
 
 // Excepción: los niveles de encabezado (h1–h6) se arreglaron a propósito; su orden lo vigila design-rules.test.mjs.
@@ -65,6 +71,7 @@ export function firma(html, { legacy }) {
     else if (t.tipo === "abre" && t.nombre !== "script") for (const a of ATRIBUTOS) {
         if (!(a in t.attrs)) continue;
         let valor = legacy && a === "href" ? (ENLACES_FUSIONADOS[t.attrs[a]] ?? t.attrs[a]) : t.attrs[a];
+        if (legacy && valor === CV_ANTERIOR) valor = CV_ACTUAL;
         if (a === "href") valor = limpiaEnlace(valor);
         atributos.push(`${/^h[1-6]$/.test(t.nombre) ? "h" : t.nombre}[${a}]=${valor}`);
       }

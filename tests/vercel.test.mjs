@@ -17,6 +17,7 @@ test("vercel.json usa direcciones limpias (sin .html) y las redirecciones antigu
   const fuentes = new Set(cfg.redirects.map((r) => r.source));
   for (const r of cfg.redirects) {
     assert.doesNotMatch(r.destination, /\.html$/, `${r.source} → ${r.destination}`);
+    if (r.source.endsWith(".pdf")) continue; // un archivo no tiene versión con y sin .html
     const gemela = r.source.endsWith(".html") ? r.source.slice(0, -5) : `${r.source}.html`;
     assert.ok(fuentes.has(gemela), `falta la redirección gemela de ${r.source}`);
   }

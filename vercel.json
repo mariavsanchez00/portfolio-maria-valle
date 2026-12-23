@@ -5,6 +5,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/assets/CV-Maria-Valle-Diseno-y-Branding.pdf",
+      "destination": "/assets/CV-Maria-Valle-UX-UI.pdf",
+      "permanent": false
+    },
+    {
       "source": "/proyectos/ride-the-wave.html",
       "destination": "/ride-the-wave",
       "permanent": false

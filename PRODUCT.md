@@ -46,7 +46,7 @@ Periodismo y diseño en la misma persona: primero entiende la historia que quier
 
 - 16 casos publicados con resultados: Kroma Living, Yugo La Cartuja, ArrayGo, La Nucía ONE, Melendo, Marca en papel, Residencial Gregal, Ride the Wave, Residencial Bora, Hëlia, Blink Málaga (web y redes), Consultora inmobiliaria (redes), Lavidda (redes), Valldaura 66 y Únio Madrid. Imágenes, vídeos y brand books viven en `assets/`.
 - Cifras que María muestra en la portada: +15 clientes a la vez; 4 marcas creadas desde cero + 1 rebranding; 5–10 campañas activas a la vez con sus creatividades.
-- CV en PDF (`assets/CV-Maria-Valle-Diseno-y-Branding.pdf`), formación y idiomas en `sobre-mi.html`.
+- CV en PDF (`assets/CV-Maria-Valle-UX-UI.pdf`), formación y idiomas en `sobre-mi.html`.
 - No hay (y no se inventan): testimonios de clientes, premios o sellos, precios o tarifas, blog, formulario de contacto.
 
 ## Product Principles
